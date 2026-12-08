@@ -1,5 +1,9 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""Replay the November 23 G7e guide recipes against the pinned engine."""
+"""Replay the November 23 G7e guide recipes against the engine in ../manifest.json.
+
+Same protocol as bench/g7e/guide-26b5caba; only the engine commit and the
+harness location (test/performance since #2766) differ.
+"""
 
 import argparse
 import csv
@@ -16,8 +20,11 @@ from urllib.parse import urlsplit
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parents[1] / "common"))
 import replay as shared  # noqa: E402
+from worker import HARNESS  # noqa: E402
 
-PIN = "26b5caba3e2c96290fdc63d4cf40ac42572eaab8"
+# The engine pin lives in ../manifest.json with the rest of the pinned setup.
+MANIFEST = json.loads((HERE.parent / "manifest.json").read_text())
+PIN = MANIFEST["engine"]["commit"]
 
 
 def recipe(sf, profile):
@@ -28,7 +35,7 @@ def recipe(sf, profile):
     session = "SET enable_duckdb_fallback = false;"
     if sf >= 1000:
         session += " SET threads = 24;"
-    return HERE / "configs" / f"{family}-{suffix}.yaml", session + "\n"
+    return HERE.parent / "config" / f"{family}-{suffix}.yaml", session + "\n"
 
 
 def plan(sf, profile, selected, iterations):
@@ -123,7 +130,7 @@ def main(argv=None):
     )
     parser.add_argument("--profile", choices=("cold", "hot", "pinned"), required=True)
     parser.add_argument(
-        "--source-dir", type=Path, required=True, help="Built 26b5caba checkout"
+        "--source-dir", type=Path, required=True, help=f"Built {PIN[:8]} checkout"
     )
     parser.add_argument(
         "--input", required=True, help="Same-region S3 prefix, including manifest.json"
@@ -174,7 +181,7 @@ def main(argv=None):
         != PIN
     ):
         parser.error(
-            "Use the built 26b5caba checkout; the runner checkout stays separate"
+            f"Use the built {PIN[:8]} checkout; the runner checkout stays separate"
         )
     subprocess.run(
         ["git", "-C", str(source), "diff", "--exit-code", "HEAD"],
@@ -215,7 +222,7 @@ def main(argv=None):
             config,
             extension,
             native,
-            source / "test/tpch_performance/performance_test.py",
+            source / HARNESS / "performance_test.py",
         )
     }
     runner.save(
@@ -234,7 +241,7 @@ def main(argv=None):
         },
     )
     resource.setrlimit(resource.RLIMIT_CORE, (0, 0))
-    sys.path.insert(0, str(source / "test/tpch_performance"))
+    sys.path.insert(0, str(source / HARNESS))
     module = importlib.import_module("performance_test")
     measured, proofs, records, errors = {}, [], [], []
     try:
@@ -296,7 +303,7 @@ def main(argv=None):
                     not provenance["independent_cpu"]
                     or sha256(ref / "result.txt") != provenance["sha256"]
                     or provenance["matching_sql_sha256"]
-                    != sha256(source / "test/tpch_performance/queries.py")
+                    != sha256(source / HARNESS / "queries.py")
                 ):
                     raise ValueError(
                         "CPU reference provenance does not match this workload"

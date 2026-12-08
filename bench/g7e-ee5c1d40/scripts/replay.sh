@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 set -euo pipefail
-here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
+here=$(cd "$(dirname "${BASH_SOURCE[0]}")/../core" && pwd)
 engine=
 dry_run=false
 arguments=("$@")

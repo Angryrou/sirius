@@ -18,6 +18,9 @@ import time
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "common"))
 
+# The engine's TPC-H harness; it moved from test/tpch_performance in #2766.
+HARNESS = "test/performance"
+
 PREFIX = "@@CORE_RC_EVENT "
 
 
@@ -101,7 +104,7 @@ def main():
     (args.output / "storage-preflight.json").write_text(
         json.dumps(storage, indent=2) + "\n"
     )
-    sys.path.insert(0, str(args.engine_root / "test/tpch_performance"))
+    sys.path.insert(0, str(args.engine_root / HARNESS))
     os.environ["SIRIUS_BUILD_PATH"] = str(
         args.engine_root / "sirius-duckdb/build/release"
     )
@@ -154,7 +157,7 @@ def main():
         original_write(directory, name, query, rows)
         event("answer_saved", query=query, iteration=iteration)
 
-    def observed_time(con, query, sql, use_gpu, profile_path=None):
+    def observed_time(con, query, sql, use_gpu, profile_path=None, **kwargs):
         phase = state["phase"]
         iteration = 0 if phase == "warmup" else state["iteration"].get(query, 0) + 1
         if phase != "warmup":
@@ -162,7 +165,7 @@ def main():
         event("query_begin", phase=phase, query=query, iteration=iteration, gpu=use_gpu)
         try:
             elapsed, rows = original_time(
-                con, query, sql, use_gpu, profile_path=profile_path
+                con, query, sql, use_gpu, profile_path=profile_path, **kwargs
             )
         except BaseException as error:
             event(
@@ -198,11 +201,15 @@ def main():
         return result
 
     def open_connection(
-        source, gpu_execution=False, data_source="parquet", s3_input=None
+        source, gpu_execution=False, data_source="parquet", s3_input=None, **kwargs
     ):
         if not gpu_execution:
             con = original_open(
-                source, gpu_execution=False, data_source=data_source, s3_input=s3_input
+                source,
+                gpu_execution=False,
+                data_source=data_source,
+                s3_input=s3_input,
+                **kwargs,
             )
             if args.cpu_temp:
                 args.cpu_temp.mkdir(parents=True, exist_ok=True)
@@ -215,7 +222,11 @@ def main():
                 event("reference_scratch", budget_bytes=budget)
             return con
         con = original_open(
-            source, gpu_execution=True, data_source=data_source, s3_input=s3_input
+            source,
+            gpu_execution=True,
+            data_source=data_source,
+            s3_input=s3_input,
+            **kwargs,
         )
         event("engine_started", pid=os.getpid(), warmup=False)
         return con
@@ -227,7 +238,7 @@ def main():
     m.queries_for_scale_factor = queries
     m.open_connection = open_connection
     sys.argv = [
-        str(args.engine_root / "test/tpch_performance/performance_test.py"),
+        str(args.engine_root / HARNESS / "performance_test.py"),
         "--input",
         args.input,
         "--scale-factor",

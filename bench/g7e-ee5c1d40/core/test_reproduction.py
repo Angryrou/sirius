@@ -2,7 +2,6 @@
 """CPU-only checks for pinned recipe selection and measurement boundaries."""
 
 import contextlib
-import csv
 from datetime import datetime, timezone
 import hashlib
 import importlib.util
@@ -10,11 +9,14 @@ import io
 import json
 from pathlib import Path
 import subprocess
+import sys
 import tempfile
 import unittest
 from unittest.mock import patch
 
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent  # bench/g7e-ee5c1d40
+MANIFEST = json.loads((ROOT / "manifest.json").read_text())
 spec = importlib.util.spec_from_file_location("guide_reproduction", HERE / "replay.py")
 reproduction = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reproduction)
@@ -105,7 +107,7 @@ class Recipes(unittest.TestCase):
             result = subprocess.run(
                 [
                     "bash",
-                    str(HERE / "replay.sh"),
+                    str(ROOT / "scripts/replay.sh"),
                     "--sf",
                     "3000",
                     "--profile",
@@ -144,34 +146,38 @@ class Recipes(unittest.TestCase):
                 ]
             )
 
-    def test_public_entrypoints_select_the_same_guide_recipe(self):
-        repo = HERE.parents[2]
-        common = [
-            "--source-dir",
-            "/unused-engine",
-            "--input",
-            "s3://unused/data/",
-            "--dry-run",
-        ]
-        commands = [
-            ["bash", str(repo / "bench/g7e/replay.sh"), "3000", "hot", *common],
-            ["bash", str(repo / "bench/replay.sh"), "g7e", "3000", "hot", *common],
-        ]
-        plans = [
-            json.loads(subprocess.check_output(cmd, text=True)) for cmd in commands
-        ]
-        self.assertEqual(plans[0], plans[1])
-        self.assertEqual(Path(plans[0]["config"]).name, "balanced-hot.yaml")
-        self.assertEqual(len(plans[0]["steps"]), 22)
-        self.assertTrue(
-            all(s["config"] == plans[0]["config"] for s in plans[0]["steps"])
+    def test_own_entrypoint_targets_the_manifest_engine(self):
+        plan = json.loads(
+            subprocess.check_output(
+                [
+                    "bash",
+                    str(ROOT / "scripts/replay.sh"),
+                    "--sf",
+                    "3000",
+                    "--profile",
+                    "hot",
+                    "--source-dir",
+                    "/unused-engine",
+                    "--input",
+                    "s3://unused/data/",
+                    "--dry-run",
+                ],
+                text=True,
+            )
         )
+        self.assertEqual(plan["engine_commit"], MANIFEST["engine"]["commit"])
+        self.assertEqual(Path(plan["config"]).parent, ROOT / "config")
+        self.assertEqual(Path(plan["config"]).name, "balanced-hot.yaml")
+        self.assertEqual(len(plan["steps"]), 22)
+        self.assertTrue(all(s["config"] == plan["config"] for s in plan["steps"]))
 
     def test_custom_config_override_is_rejected(self):
         command = [
             "bash",
-            str(HERE.parent / "replay.sh"),
+            str(ROOT / "scripts/replay.sh"),
+            "--sf",
             "3000",
+            "--profile",
             "cold",
             "--source-dir",
             "/unused-engine",
@@ -184,39 +190,6 @@ class Recipes(unittest.TestCase):
         result = subprocess.run(command, capture_output=True, text=True)
         self.assertEqual(result.returncode, 2)
         self.assertIn("unrecognized arguments: --config", result.stderr)
-
-    def test_no_competing_g7e_config_or_result_folders(self):
-        self.assertFalse((HERE.parent / "configs").exists())
-        self.assertEqual(
-            {p.name for p in (HERE.parent / "results").iterdir()},
-            {"guide-ktls-20261123"},
-        )
-
-    def test_selected_results_match_all_22_rows_and_exact_config_hashes(self):
-        snapshot = HERE.parent / "results/guide-ktls-20261123"
-        manifest = json.loads((snapshot / "manifest.json").read_text())
-        with (snapshot / "per-query.csv").open() as stream:
-            rows = list(csv.DictReader(stream))
-        self.assertEqual(len(rows), 550)
-        for cell in manifest["selected"]:
-            selected = [
-                r
-                for r in rows
-                if int(r["scale_factor"]) == cell["scale_factor"]
-                and r["profile"] == cell["profile"]
-                and int(r["iteration"]) == cell["iteration"]
-            ]
-            self.assertEqual({int(r["query"]) for r in selected}, set(range(1, 23)))
-            self.assertTrue(all(r["cpu_validated"] == "True" for r in selected))
-            self.assertAlmostEqual(
-                sum(float(r["seconds"]) for r in selected), cell["sum_s"]
-            )
-            self.assertEqual(
-                hashlib.sha256(
-                    (snapshot / cell["configuration"]).read_bytes()
-                ).hexdigest(),
-                cell["config_sha256"],
-            )
 
     def test_gpu_evidence_uses_each_iteration_window(self):
         from collect import gpu_evidence
@@ -251,6 +224,36 @@ class Recipes(unittest.TestCase):
             self.assertTrue(gpu_evidence(worker, 1, 2, journal)["correct"])
             log.write_text("".join(lines[:2]))
             self.assertFalse(gpu_evidence(worker, 1, 2, journal)["correct"])
+
+    def test_pin_fallback_detects_current_main_message(self):
+        sys.path.insert(0, str(HERE.parents[2] / "test/performance"))
+        from collect import pinned_evidence
+
+        epoch = int(datetime(2026, 12, 8, tzinfo=timezone.utc).timestamp() * 1e9)
+        journal = [
+            {
+                "event": "pin_begin",
+                "sql": "CALL pin_table(tier='host', name='lineitem')",
+            },
+            {"event": "pin_end"},
+            {"event": "query_begin", "iteration": 1, "wall_ns": epoch},
+            {"event": "query_end", "iteration": 1, "wall_ns": epoch + 10_000_000},
+        ]
+        with tempfile.TemporaryDirectory() as tmp:
+            worker = Path(tmp)
+            log = worker / "benchmark/tpch_run/log_dir/native.log"
+            log.parent.mkdir(parents=True)
+            served = (
+                "[2026-12-08 00:00:00.002] [info] [sirius_scan_manager] "
+                "assigned pinned entry 'lineitem' to operator '3'\n"
+            )
+            log.write_text(served)
+            self.assertTrue(pinned_evidence(worker, 6, journal, 1)["correct"])
+            log.write_text(
+                served + "[2026-12-08 00:00:00.005] [error] [sirius_scan_manager] "
+                "pinned entry 'lineitem' cannot serve operator '4', trying the next\n"
+            )
+            self.assertFalse(pinned_evidence(worker, 6, journal, 1)["correct"])
 
     def test_ktls_requires_new_connections_and_no_fallback(self):
         from ktls_guard import validate
@@ -307,10 +310,42 @@ class Recipes(unittest.TestCase):
             ):
                 with self.assertRaises(KeyboardInterrupt):
                     supervisor.run_worker(
-                        3000, "hot", [1], HERE / "configs/balanced-hot.yaml"
+                        3000, "hot", [1], ROOT / "config/balanced-hot.yaml"
                     )
             self.assertEqual(len(children), 1)
             self.assertIsNotNone(children[0].poll())
+
+
+class Manifest(unittest.TestCase):
+    """manifest.json is the pinned description of this setup; keep it true."""
+
+    def test_folder_name_matches_engine_pin(self):
+        self.assertEqual(ROOT.name, f"g7e-{MANIFEST['engine']['commit'][:8]}")
+        self.assertEqual(reproduction.PIN, MANIFEST["engine"]["commit"])
+
+    def test_config_hashes_match_and_cover_every_yaml(self):
+        on_disk = {f"config/{p.name}" for p in (ROOT / "config").glob("*.yaml")}
+        self.assertEqual(set(MANIFEST["configs"]), on_disk)
+        for path, digest in MANIFEST["configs"].items():
+            self.assertEqual(
+                hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path
+            )
+
+    def test_recipes_match_the_runner(self):
+        for sf, profiles in MANIFEST["recipes"].items():
+            for profile, path in profiles.items():
+                config, session = reproduction.recipe(int(sf), profile)
+                self.assertEqual(config, ROOT / path, (sf, profile))
+                self.assertIn(MANIFEST["session_sql"]["all"], session)
+                self.assertEqual(
+                    MANIFEST["session_sql"]["sf1000_and_above"] in session,
+                    int(sf) >= 1000,
+                )
+
+    def test_worker_reads_the_manifest_harness(self):
+        import worker
+
+        self.assertEqual(worker.HARNESS, MANIFEST["engine"]["harness"])
 
 
 if __name__ == "__main__":

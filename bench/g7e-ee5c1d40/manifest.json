@@ -1,0 +1,102 @@
+{
+  "configs": {
+    "config/balanced-cold.yaml": "b33dc1f656ee5efd0c546fab6e3464cc6bb78c6b87884e95ea91811b75a6a776",
+    "config/balanced-hot.yaml": "b0954b1d2670fcefda8d92c7fc9293a443e10335d17dbe71c2abd63f27a87247",
+    "config/cpu-budget-cold.yaml": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "config/cpu-budget-hot.yaml": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642"
+  },
+  "dataset": {
+    "format": "TPC-H Parquet with a generation manifest.json at the S3 prefix",
+    "location": "same-region S3 prefix (--input); pinned runs also need a byte-identical local copy (--host-input)"
+  },
+  "description": "November 23 G7e guide protocol (bench/g7e/guide-26b5caba) replayed against Sirius main at ee5c1d40.",
+  "engine": {
+    "build_command": "pixi run make",
+    "commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+    "commit_date": "2026-12-08",
+    "commit_subject": "refactor(transparent): share CPU fallback rules during prepare (#2837)",
+    "extension": "sirius-duckdb/build/release/extension/sirius/sirius.duckdb_extension",
+    "harness": "test/performance",
+    "native_library": "build/release/install/lib64/libsirius.so.0.0.0",
+    "reference_build": {
+      "extension_sha256": "6c45138efddfa1be791021491379be66dc99ba40c9bd5b4a09c648f9ee008be7",
+      "native_library_sha256": "17e53d9fc1dbef37cdd201c8e8a37b791aa3e12e886cd02deccf6c1039582ecf",
+      "note": "Hashes of the 2026-12-08 build on the reference machine; a rebuild is not guaranteed to be byte-identical."
+    },
+    "repository": "https://github.com/sirius-db/sirius",
+    "submodules": {
+      "cucascade": "672f02e97e0662d38258fc40380cf726248dd673",
+      "duckdb": "8d78114e90a53823803660bf821f6073ac87da8c",
+      "sirius-duckdb/duckdb": "8d78114e90a53823803660bf821f6073ac87da8c",
+      "sirius-duckdb/extension-ci-tools": "55e9f697b4fb70f357cc1bd4d1893cbf217ee359",
+      "substrait": "922489d3c8c77140b189ad3847554de141378b04"
+    }
+  },
+  "machine": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (97887 MiB)",
+    "instance_type": "g7e.8xlarge",
+    "kernel": "6.12.115-140.210.amzn2023.x86_64",
+    "kernel_tls": "sudo modprobe tls",
+    "memory_gib": 249,
+    "nvidia_driver": "595.112.07",
+    "os": "Amazon Linux 2023.12.20261119",
+    "vcpus": 32
+  },
+  "name": "g7e-ee5c1d40",
+  "protocol_source": "bench/g7e/guide-26b5caba",
+  "recipes": {
+    "100": {
+      "cold": "config/cpu-budget-cold.yaml",
+      "hot": "config/cpu-budget-hot.yaml",
+      "pinned": "config/cpu-budget-hot.yaml"
+    },
+    "1000": {
+      "cold": "config/cpu-budget-cold.yaml",
+      "hot": "config/cpu-budget-hot.yaml",
+      "pinned": "config/cpu-budget-hot.yaml"
+    },
+    "10000": {
+      "cold": "config/balanced-cold.yaml",
+      "hot": "config/balanced-hot.yaml",
+      "pinned": "config/balanced-hot.yaml"
+    },
+    "300": {
+      "cold": "config/cpu-budget-cold.yaml",
+      "hot": "config/cpu-budget-hot.yaml",
+      "pinned": "config/cpu-budget-hot.yaml"
+    },
+    "3000": {
+      "cold": "config/balanced-cold.yaml",
+      "hot": "config/balanced-hot.yaml",
+      "pinned": "config/balanced-hot.yaml"
+    }
+  },
+  "results": [],
+  "schedule": {
+    "cold": "one fresh process per (query, iteration), harness --mode isolated",
+    "default_iterations": "2; 1 for SF3000 cold",
+    "hot": "one fresh process per query running all its iterations, harness --mode grouped",
+    "os_page_cache": "drop_caches=3 before every process",
+    "pinned": "as hot, with the query's columns pinned on host before timing (--pin host)",
+    "warmup": false
+  },
+  "session_sql": {
+    "all": "SET enable_duckdb_fallback = false;",
+    "sf1000_and_above": "SET threads = 24;"
+  },
+  "spill": {
+    "config_alias": "/opt/dlami/nvme -> /mnt/datasets",
+    "device_model": "Amazon EC2 NVMe Instance Storage",
+    "filesystem": "xfs",
+    "mount": "/mnt/datasets",
+    "path": "/mnt/datasets/spill",
+    "setup": "sudo bash bench/g7e-ee5c1d40/scripts/setup_nvme_spill.sh /dev/nvme1n1"
+  },
+  "toolchain": {
+    "conda_override_cuda": "13.5",
+    "duckdb_python": "2.0.1",
+    "nvcc": "13.5.37",
+    "pixi": "0.86.0",
+    "python": "3.14.10"
+  }
+}

@@ -158,9 +158,14 @@ def pinned_evidence(worker, q, journal, it):
                 match = re.search(r"assigned pinned entry '([^']+)'", line)
                 if match:
                     assigned.add(match.group(1))
+                # Main since #2811 logs "pinned entry '<t>' cannot serve
+                # operator '<op>', trying the next" where 26b5caba logged
+                # "error while trying to assign cached entries". Any of these
+                # means a scan did not read from its host pin.
                 if (
                     "error while trying to assign cached entries" in line
                     or "not all the columns are pinned" in line
+                    or "cannot serve operator" in line
                 ):
                     fallback.append(line)
     return {
