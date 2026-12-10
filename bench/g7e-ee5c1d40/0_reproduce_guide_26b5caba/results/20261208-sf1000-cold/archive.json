@@ -1,0 +1,9 @@
+{
+  "bytes": 24284323,
+  "members": [
+    "sf1000-cold",
+    "sf1000-cold.console.log"
+  ],
+  "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf1000-cold.tar.zst",
+  "sha256": "cffc03a701d9b95044367fc9c3760c759471c217f829df02b4018930bf8aa7e7"
+}

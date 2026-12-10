@@ -1,0 +1,191 @@
+{
+  "files": [
+    {
+      "bytes": 3228109831,
+      "path": "customer/part.0.parquet",
+      "rows": 45000000,
+      "sha256": "3fa74ee78e6afeeaeff3fb6e011cb233c5df8d3a18a2dc95412a1ef513bbcc51"
+    },
+    {
+      "bytes": 2909161263,
+      "path": "lineitem/part.0.parquet",
+      "rows": 99988837,
+      "sha256": "edaff7acf67954b311e07d1365968759223e7f8f1e0db8639a4f83d90829102f"
+    },
+    {
+      "bytes": 2908751306,
+      "path": "lineitem/part.1.parquet",
+      "rows": 100011089,
+      "sha256": "548a54292e8491add01f932564985f9becf9504047d360a0fd838114b394fb5a"
+    },
+    {
+      "bytes": 2909660600,
+      "path": "lineitem/part.10.parquet",
+      "rows": 100000541,
+      "sha256": "4e12a6860f6532ab9b146ce3710f597431a7afef2ab8cd9d7c7db7b11e406f15"
+    },
+    {
+      "bytes": 2909488148,
+      "path": "lineitem/part.11.parquet",
+      "rows": 99995646,
+      "sha256": "faed89f8170d9dae4f3c00626adf3c983ac18f6e00992ea24cd0fef905e0fb36"
+    },
+    {
+      "bytes": 2908847976,
+      "path": "lineitem/part.12.parquet",
+      "rows": 100012600,
+      "sha256": "f09240a2a16ad07280283186317f2911b23f1efbd11a76e1edff06df104d5e48"
+    },
+    {
+      "bytes": 2909364364,
+      "path": "lineitem/part.13.parquet",
+      "rows": 99991797,
+      "sha256": "0b0570cb29a642e264587b7070d72d072f1a3400f8aa691bf8fa4d11c7f58dbe"
+    },
+    {
+      "bytes": 2909344104,
+      "path": "lineitem/part.14.parquet",
+      "rows": 99977434,
+      "sha256": "030d5574afdbd96498ab071d11a5dcf017ba3351b16534a86c46202ec730e3bd"
+    },
+    {
+      "bytes": 2909034434,
+      "path": "lineitem/part.15.parquet",
+      "rows": 100013300,
+      "sha256": "a493b3de2e3a7e7b55ce5921a0fe1d353be497c3dfd4d3d8c1dca5936fec64be"
+    },
+    {
+      "bytes": 2909770865,
+      "path": "lineitem/part.16.parquet",
+      "rows": 99993210,
+      "sha256": "7383e37e0149d266a640a8a02ecfd29ad89c5d2402d8a55f30daf19b14beac85"
+    },
+    {
+      "bytes": 2908393504,
+      "path": "lineitem/part.17.parquet",
+      "rows": 99984303,
+      "sha256": "d4d4cb331459c19226829d46c0291fbda76cd39e24bbccff8f0e3b640d21c920"
+    },
+    {
+      "bytes": 2909853188,
+      "path": "lineitem/part.2.parquet",
+      "rows": 100005393,
+      "sha256": "8538d737e04d192f551744f0b9101381703dc0911b5e4b57990c6597e6730577"
+    },
+    {
+      "bytes": 2908903133,
+      "path": "lineitem/part.3.parquet",
+      "rows": 100013561,
+      "sha256": "f27d0cadd07086fdc55d4e339008cb02427f940084656947149bfdb938a1ce3b"
+    },
+    {
+      "bytes": 2909653979,
+      "path": "lineitem/part.4.parquet",
+      "rows": 100007339,
+      "sha256": "5107cd98fc89e5e17aa8fa7c14dfe41ed9940d4d6b1a3805f792aa71d517189e"
+    },
+    {
+      "bytes": 2908717010,
+      "path": "lineitem/part.5.parquet",
+      "rows": 100010619,
+      "sha256": "85703b21dd8f95a278f0248f7cf9f597aad0ab2562090505545fefcbd17f18d3"
+    },
+    {
+      "bytes": 2908826849,
+      "path": "lineitem/part.6.parquet",
+      "rows": 100002324,
+      "sha256": "a6d84243c2e5af9f49b1ca83fe0156bbb5d33104579857c3e5eab57ecc4ff410"
+    },
+    {
+      "bytes": 2908293344,
+      "path": "lineitem/part.7.parquet",
+      "rows": 100001814,
+      "sha256": "e842d2834af5d2a4d6539c720b54b2e4c16650c5fd9d18f6dba9bf3eed539cb8"
+    },
+    {
+      "bytes": 2908645877,
+      "path": "lineitem/part.8.parquet",
+      "rows": 99992698,
+      "sha256": "e33d28d6d70d65d85340d79a347fe2cf1f13fc838a37c1d09b978d631db7be03"
+    },
+    {
+      "bytes": 2909442498,
+      "path": "lineitem/part.9.parquet",
+      "rows": 99986586,
+      "sha256": "c8dbfb6e3504ac328f18564a26140a33bb712e9ef145a378536addd5ec483376"
+    },
+    {
+      "bytes": 2250,
+      "path": "nation/part.0.parquet",
+      "rows": 25,
+      "sha256": "b8f135fb75c7b560de6af7482436952ec59a5c8ec57b20accbf36b9623ed4312"
+    },
+    {
+      "bytes": 3091608027,
+      "path": "orders/part.0.parquet",
+      "rows": 89999943,
+      "sha256": "23117d0e862379fa26411524e70ae0048716a729b7a6de052bfc231d4944621c"
+    },
+    {
+      "bytes": 3091533745,
+      "path": "orders/part.1.parquet",
+      "rows": 89999943,
+      "sha256": "3b78d6a3c85b98c4e1c6e94615f7fc3c0560d40c0a7eec350db77ece7c3c4629"
+    },
+    {
+      "bytes": 3091371199,
+      "path": "orders/part.2.parquet",
+      "rows": 89999943,
+      "sha256": "2ef4caf5f7b708f3764c1bee2a2e2c641fbf7547d7c883d8ed64541a9c61ffea"
+    },
+    {
+      "bytes": 3091650762,
+      "path": "orders/part.3.parquet",
+      "rows": 89999943,
+      "sha256": "47cd6a64a0e104e84fe2433957775be0aae3f9daf4d3494e861273fb87989464"
+    },
+    {
+      "bytes": 3091623686,
+      "path": "orders/part.4.parquet",
+      "rows": 90000228,
+      "sha256": "6e1f00e11ab6a8317a93edaf4f2a64b2989cc7bf90cc49cb0dcded3ec449ec81"
+    },
+    {
+      "bytes": 1523531420,
+      "path": "part/part.0.parquet",
+      "rows": 60000000,
+      "sha256": "f834c49fa873ab44af34c7ce0576df0082e0c0f38ef5b306cfdd7927ff5c967c"
+    },
+    {
+      "bytes": 3787928438,
+      "path": "partsupp/part.0.parquet",
+      "rows": 79999920,
+      "sha256": "f4f4a8274fa4db107b481798d3ad0a8c92102b8a37dc0cc4be1bb6361fbb11d6"
+    },
+    {
+      "bytes": 3788981203,
+      "path": "partsupp/part.1.parquet",
+      "rows": 79999920,
+      "sha256": "e434c560cdf4ad654fd5a9fe75d281262b8ce6e96b2e9197e4be280ff7da56e5"
+    },
+    {
+      "bytes": 3787913681,
+      "path": "partsupp/part.2.parquet",
+      "rows": 80000160,
+      "sha256": "1e662a3f53cc35f1300441d250bf2dae74442c357f8497a1f243279c9b099858"
+    },
+    {
+      "bytes": 1103,
+      "path": "region/part.0.parquet",
+      "rows": 5,
+      "sha256": "912ff77ef1dd7c1178e88defdbb8abeb7989753e953050ab05df5756ed77c9d2"
+    },
+    {
+      "bytes": 206152717,
+      "path": "supplier/part.0.parquet",
+      "rows": 3000000,
+      "sha256": "731db3c9319bff75692848e6b60fa6fb295efc8c9ad693493f7fe9634e6aefd2"
+    }
+  ],
+  "scale_factor": 300
+}

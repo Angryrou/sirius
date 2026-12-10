@@ -1,0 +1,4490 @@
+[
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker001/runs/sf100/cold/q01",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "1",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker001/runs/sf100/cold/q01/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker001/runs/sf100/cold/q01",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker001/runs/sf100/cold/q01/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:33:50.810392+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 3667,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 3667
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:33:50.810525+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 3144,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 3144
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:33:35.329732+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:33:49.462935+00:00",
+      "wall_ns": 1796772829462934445
+    },
+    "pid": 442438,
+    "scale_factor": 100,
+    "selected": [
+      1
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:33:34.593019+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker002/runs/sf100/cold/q02",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "2",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker002/runs/sf100/cold/q02/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker002/runs/sf100/cold/q02",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker002/runs/sf100/cold/q02/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:34:06.022233+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 4183,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 4183
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:06.022377+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 3667,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 3667
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:33:50.977635+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 516,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 516
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 516,
+      "new_kernel_tls_tx_connections": 516,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:34:04.736536+00:00",
+      "wall_ns": 1796772844736535559
+    },
+    "pid": 443406,
+    "scale_factor": 100,
+    "selected": [
+      2
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:33:50.823415+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker003/runs/sf100/cold/q03",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "3",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker003/runs/sf100/cold/q03/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker003/runs/sf100/cold/q03",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker003/runs/sf100/cold/q03/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:34:21.780488+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 4705,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 4705
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:21.780650+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 4183,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 4183
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:06.234784+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:34:20.433848+00:00",
+      "wall_ns": 1796772860433848092
+    },
+    "pid": 443885,
+    "scale_factor": 100,
+    "selected": [
+      3
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:34:06.036190+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker004/runs/sf100/cold/q04",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "4",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker004/runs/sf100/cold/q04/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker004/runs/sf100/cold/q04",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker004/runs/sf100/cold/q04/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:34:36.417167+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 5228,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 5228
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:36.417312+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 4705,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 4705
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:21.995008+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:34:35.129885+00:00",
+      "wall_ns": 1796772875129885119
+    },
+    "pid": 444730,
+    "scale_factor": 100,
+    "selected": [
+      4
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:34:21.793425+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker005/runs/sf100/cold/q05",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "5",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker005/runs/sf100/cold/q05/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker005/runs/sf100/cold/q05",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker005/runs/sf100/cold/q05/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:34:56.114133+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 5751,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 5751
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:56.114265+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 5228,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 5228
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:36.641086+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:34:54.876852+00:00",
+      "wall_ns": 1796772894876852354
+    },
+    "pid": 445510,
+    "scale_factor": 100,
+    "selected": [
+      5
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:34:36.429169+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker006/runs/sf100/cold/q06",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "6",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker006/runs/sf100/cold/q06/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker006/runs/sf100/cold/q06",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker006/runs/sf100/cold/q06/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:35:10.564580+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 6274,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 6274
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:35:10.564706+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 5751,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 5751
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:34:56.320073+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:35:09.255057+00:00",
+      "wall_ns": 1796772909255057028
+    },
+    "pid": 446584,
+    "scale_factor": 100,
+    "selected": [
+      6
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:34:56.127701+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker007/runs/sf100/cold/q07",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "7",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker007/runs/sf100/cold/q07/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker007/runs/sf100/cold/q07",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker007/runs/sf100/cold/q07/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:35:26.154639+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 6797,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 6797
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:35:26.154777+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 6274,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 6274
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:35:10.791616+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:35:24.868603+00:00",
+      "wall_ns": 1796772924868602697
+    },
+    "pid": 447471,
+    "scale_factor": 100,
+    "selected": [
+      7
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:35:10.578280+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker008/runs/sf100/cold/q08",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "8",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker008/runs/sf100/cold/q08/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker008/runs/sf100/cold/q08",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker008/runs/sf100/cold/q08/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:35:45.390416+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 7319,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 7319
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:35:45.390556+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 6797,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 6797
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:35:26.381806+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:35:44.094019+00:00",
+      "wall_ns": 1796772944094018558
+    },
+    "pid": 448613,
+    "scale_factor": 100,
+    "selected": [
+      8
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:35:26.167625+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker009/runs/sf100/cold/q09",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "9",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker009/runs/sf100/cold/q09/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker009/runs/sf100/cold/q09",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker009/runs/sf100/cold/q09/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:36:09.932407+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 7842,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 7842
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:09.932558+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 7319,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 7319
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:35:45.625012+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:36:08.576816+00:00",
+      "wall_ns": 1796772968576815790
+    },
+    "pid": 449574,
+    "scale_factor": 100,
+    "selected": [
+      9
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:35:45.404039+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker010/runs/sf100/cold/q10",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "10",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker010/runs/sf100/cold/q10/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker010/runs/sf100/cold/q10",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker010/runs/sf100/cold/q10/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:36:25.254048+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 8364,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 8364
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:25.254183+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 7842,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 7842
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:10.140182+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:36:23.963628+00:00",
+      "wall_ns": 1796772983963627878
+    },
+    "pid": 450685,
+    "scale_factor": 100,
+    "selected": [
+      10
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:36:09.946058+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker011/runs/sf100/cold/q11",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "11",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker011/runs/sf100/cold/q11/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker011/runs/sf100/cold/q11",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker011/runs/sf100/cold/q11/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:36:39.881340+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 8880,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 8880
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:39.881478+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 8364,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 8364
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:25.483116+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 516,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 516
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 516,
+      "new_kernel_tls_tx_connections": 516,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:36:38.606520+00:00",
+      "wall_ns": 1796772998606519495
+    },
+    "pid": 451593,
+    "scale_factor": 100,
+    "selected": [
+      11
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:36:25.268045+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker012/runs/sf100/cold/q12",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "12",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker012/runs/sf100/cold/q12/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker012/runs/sf100/cold/q12",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker012/runs/sf100/cold/q12/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:36:54.841792+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 9403,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 9403
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:54.841933+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 8880,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 8880
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:40.119662+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:36:53.541850+00:00",
+      "wall_ns": 1796773013541849566
+    },
+    "pid": 452078,
+    "scale_factor": 100,
+    "selected": [
+      12
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:36:39.894208+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker013/runs/sf100/cold/q13",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "13",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker013/runs/sf100/cold/q13/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker013/runs/sf100/cold/q13",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker013/runs/sf100/cold/q13/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:37:09.494186+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 9920,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 9920
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:09.494327+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 9403,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 9403
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:36:55.055500+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 517,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 517
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 517,
+      "new_kernel_tls_tx_connections": 517,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:37:08.240181+00:00",
+      "wall_ns": 1796773028240180082
+    },
+    "pid": 453011,
+    "scale_factor": 100,
+    "selected": [
+      13
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:36:54.855355+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker014/runs/sf100/cold/q14",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "14",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker014/runs/sf100/cold/q14/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker014/runs/sf100/cold/q14",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker014/runs/sf100/cold/q14/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:37:24.349963+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 10443,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 10443
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:24.350087+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 9920,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 9920
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:09.705418+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:37:23.056913+00:00",
+      "wall_ns": 1796773043056913022
+    },
+    "pid": 453786,
+    "scale_factor": 100,
+    "selected": [
+      14
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:37:09.508233+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker015/runs/sf100/cold/q15",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "15",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker015/runs/sf100/cold/q15/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker015/runs/sf100/cold/q15",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker015/runs/sf100/cold/q15/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:37:39.208810+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 10966,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 10966
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:39.208955+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 10443,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 10443
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:24.580797+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:37:37.925787+00:00",
+      "wall_ns": 1796773057925786906
+    },
+    "pid": 454674,
+    "scale_factor": 100,
+    "selected": [
+      15
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:37:24.363326+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker016/runs/sf100/cold/q16",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "16",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker016/runs/sf100/cold/q16/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker016/runs/sf100/cold/q16",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker016/runs/sf100/cold/q16/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:37:53.638231+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 11482,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 11482
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:53.638372+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 10966,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 10966
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:39.439535+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 516,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 516
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 516,
+      "new_kernel_tls_tx_connections": 516,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:37:52.364724+00:00",
+      "wall_ns": 1796773072364723609
+    },
+    "pid": 455476,
+    "scale_factor": 100,
+    "selected": [
+      16
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:37:39.220112+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker017/runs/sf100/cold/q17",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "17",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker017/runs/sf100/cold/q17/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker017/runs/sf100/cold/q17",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker017/runs/sf100/cold/q17/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:38:08.506753+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 12005,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 12005
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:08.506896+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 11482,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 11482
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:37:53.837131+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:38:07.216513+00:00",
+      "wall_ns": 1796773087216512965
+    },
+    "pid": 456105,
+    "scale_factor": 100,
+    "selected": [
+      17
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:37:53.650910+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker018/runs/sf100/cold/q18",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "18",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker018/runs/sf100/cold/q18/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker018/runs/sf100/cold/q18",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker018/runs/sf100/cold/q18/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:38:23.493598+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 12529,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 12529
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:23.493742+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 12005,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 12005
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:08.719755+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 524,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 524
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 524,
+      "new_kernel_tls_tx_connections": 524,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:38:22.205190+00:00",
+      "wall_ns": 1796773102205189347
+    },
+    "pid": 456914,
+    "scale_factor": 100,
+    "selected": [
+      18
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:38:08.521086+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker019/runs/sf100/cold/q19",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "19",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker019/runs/sf100/cold/q19/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker019/runs/sf100/cold/q19",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker019/runs/sf100/cold/q19/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:38:38.459482+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 13056,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 13056
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:38.459630+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 1,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 12529,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 12529
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:23.711229+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 2,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 527,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 527
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 527,
+      "new_kernel_tls_tx_connections": 527,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:38:37.216003+00:00",
+      "wall_ns": 1796773117216002119
+    },
+    "pid": 457666,
+    "scale_factor": 100,
+    "selected": [
+      19
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:38:23.507876+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker020/runs/sf100/cold/q20",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "20",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker020/runs/sf100/cold/q20/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker020/runs/sf100/cold/q20",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker020/runs/sf100/cold/q20/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:38:53.712826+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 13581,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 13581
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:53.712969+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 13056,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 13056
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:38.690041+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 525,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 525
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 525,
+      "new_kernel_tls_tx_connections": 525,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:38:52.421861+00:00",
+      "wall_ns": 1796773132421860507
+    },
+    "pid": 458540,
+    "scale_factor": 100,
+    "selected": [
+      20
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:38:38.472646+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker021/runs/sf100/cold/q21",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "21",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker021/runs/sf100/cold/q21/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker021/runs/sf100/cold/q21",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker021/runs/sf100/cold/q21/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:39:09.098179+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 14104,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 14104
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:09.098321+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 13581,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 13581
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:38:53.940056+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:39:07.797258+00:00",
+      "wall_ns": 1796773147797257137
+    },
+    "pid": 459469,
+    "scale_factor": 100,
+    "selected": [
+      21
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:38:53.725310+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker022/runs/sf100/cold/q22",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "22",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker022/runs/sf100/cold/q22/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker022/runs/sf100/cold/q22",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker022/runs/sf100/cold/q22/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:39:23.592558+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 14620,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 14620
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:23.592702+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 14104,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 14104
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:09.313018+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 516,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 516
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 516,
+      "new_kernel_tls_tx_connections": 516,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:39:22.316215+00:00",
+      "wall_ns": 1796773162316214911
+    },
+    "pid": 460361,
+    "scale_factor": 100,
+    "selected": [
+      22
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:39:09.112607+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker023/runs/sf100/cold/q01",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "1",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker023/runs/sf100/cold/q01/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker023/runs/sf100/cold/q01",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker023/runs/sf100/cold/q01/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:39:37.991792+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 15143,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 15143
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:37.991944+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 14620,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 14620
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:23.830171+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:39:36.701646+00:00",
+      "wall_ns": 1796773176701645764
+    },
+    "pid": 460890,
+    "scale_factor": 100,
+    "selected": [
+      1
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:39:23.606721+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker024/runs/sf100/cold/q02",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "2",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker024/runs/sf100/cold/q02/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker024/runs/sf100/cold/q02",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker024/runs/sf100/cold/q02/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:39:52.739817+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 15659,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 15659
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:52.739948+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 15143,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 15143
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:38.200503+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 516,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 516
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 516,
+      "new_kernel_tls_tx_connections": 516,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:39:51.454969+00:00",
+      "wall_ns": 1796773191454968421
+    },
+    "pid": 461755,
+    "scale_factor": 100,
+    "selected": [
+      2
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:39:38.005408+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker025/runs/sf100/cold/q03",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "3",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker025/runs/sf100/cold/q03/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker025/runs/sf100/cold/q03",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker025/runs/sf100/cold/q03/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:40:07.849184+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 16183,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 16183
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:07.849330+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 15659,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 15659
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:39:52.971271+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 524,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 524
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 524,
+      "new_kernel_tls_tx_connections": 524,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:40:06.555850+00:00",
+      "wall_ns": 1796773206555849935
+    },
+    "pid": 462246,
+    "scale_factor": 100,
+    "selected": [
+      3
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:39:52.754461+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker026/runs/sf100/cold/q04",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "4",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker026/runs/sf100/cold/q04/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker026/runs/sf100/cold/q04",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker026/runs/sf100/cold/q04/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:40:22.272037+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 16706,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 16706
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:22.272194+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 16183,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 16183
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:08.061259+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:40:20.980761+00:00",
+      "wall_ns": 1796773220980760740
+    },
+    "pid": 463130,
+    "scale_factor": 100,
+    "selected": [
+      4
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:40:07.862430+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker027/runs/sf100/cold/q05",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "5",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker027/runs/sf100/cold/q05/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker027/runs/sf100/cold/q05",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker027/runs/sf100/cold/q05/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:40:37.617189+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 17228,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 17228
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:37.617355+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 16706,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 16706
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:22.493811+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:40:36.317484+00:00",
+      "wall_ns": 1796773236317484076
+    },
+    "pid": 464024,
+    "scale_factor": 100,
+    "selected": [
+      5
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:40:22.285101+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker028/runs/sf100/cold/q06",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "6",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker028/runs/sf100/cold/q06/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker028/runs/sf100/cold/q06",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker028/runs/sf100/cold/q06/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:40:51.791167+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 17751,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 17751
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:51.791312+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 17228,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 17228
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:37.828255+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:40:50.485971+00:00",
+      "wall_ns": 1796773250485970618
+    },
+    "pid": 464979,
+    "scale_factor": 100,
+    "selected": [
+      6
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:40:37.630919+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker029/runs/sf100/cold/q07",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "7",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker029/runs/sf100/cold/q07/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker029/runs/sf100/cold/q07",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker029/runs/sf100/cold/q07/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:41:07.154158+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 18272,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 18272
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:07.154287+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 17751,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 17751
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:40:52.008769+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 521,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 521
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 521,
+      "new_kernel_tls_tx_connections": 521,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:41:05.921620+00:00",
+      "wall_ns": 1796773265921619498
+    },
+    "pid": 465781,
+    "scale_factor": 100,
+    "selected": [
+      7
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:40:51.803985+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker030/runs/sf100/cold/q08",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "8",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker030/runs/sf100/cold/q08/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker030/runs/sf100/cold/q08",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker030/runs/sf100/cold/q08/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:41:22.838948+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 5,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 18799,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 18799
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:22.839088+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 3,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 18272,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 18272
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:07.364027+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 2,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 527,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 527
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 527,
+      "new_kernel_tls_tx_connections": 527,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:41:21.583121+00:00",
+      "wall_ns": 1796773281583120934
+    },
+    "pid": 466767,
+    "scale_factor": 100,
+    "selected": [
+      8
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:41:07.167303+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker031/runs/sf100/cold/q09",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "9",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker031/runs/sf100/cold/q09/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker031/runs/sf100/cold/q09",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker031/runs/sf100/cold/q09/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:41:39.973748+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 9,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 19326,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 19326
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:39.973894+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 5,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 18799,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 18799
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:23.057288+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 4,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 527,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 527
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 527,
+      "new_kernel_tls_tx_connections": 527,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:41:38.717067+00:00",
+      "wall_ns": 1796773298717066612
+    },
+    "pid": 467673,
+    "scale_factor": 100,
+    "selected": [
+      9
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:41:22.852151+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker032/runs/sf100/cold/q10",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "10",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker032/runs/sf100/cold/q10/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker032/runs/sf100/cold/q10",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker032/runs/sf100/cold/q10/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:41:55.231252+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 9,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 19850,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 19850
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:55.231396+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 9,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 19326,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 19326
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:40.203377+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 524,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 524
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 524,
+      "new_kernel_tls_tx_connections": 524,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:41:53.899031+00:00",
+      "wall_ns": 1796773313899030171
+    },
+    "pid": 468633,
+    "scale_factor": 100,
+    "selected": [
+      10
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:41:39.986893+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker033/runs/sf100/cold/q11",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "11",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker033/runs/sf100/cold/q11/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker033/runs/sf100/cold/q11",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker033/runs/sf100/cold/q11/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:42:09.975885+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 10,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 20367,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 20367
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:09.976026+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 9,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 19850,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 19850
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:41:55.437598+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 1,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 517,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 517
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 517,
+      "new_kernel_tls_tx_connections": 517,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:42:08.646356+00:00",
+      "wall_ns": 1796773328646355063
+    },
+    "pid": 469554,
+    "scale_factor": 100,
+    "selected": [
+      11
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:41:55.244901+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker034/runs/sf100/cold/q12",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "12",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker034/runs/sf100/cold/q12/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker034/runs/sf100/cold/q12",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker034/runs/sf100/cold/q12/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:42:24.898123+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 10,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 20889,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 20889
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:24.898251+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 10,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 20367,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 20367
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:10.206705+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:42:23.659188+00:00",
+      "wall_ns": 1796773343659187577
+    },
+    "pid": 470034,
+    "scale_factor": 100,
+    "selected": [
+      12
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:42:09.989304+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker035/runs/sf100/cold/q13",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "13",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker035/runs/sf100/cold/q13/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker035/runs/sf100/cold/q13",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker035/runs/sf100/cold/q13/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:42:39.385611+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 10,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 21406,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 21406
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:39.385758+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 10,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 20889,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 20889
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:25.134143+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 517,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 517
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 517,
+      "new_kernel_tls_tx_connections": 517,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:42:38.135269+00:00",
+      "wall_ns": 1796773358135268693
+    },
+    "pid": 470850,
+    "scale_factor": 100,
+    "selected": [
+      13
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:42:24.912218+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker036/runs/sf100/cold/q14",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "14",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker036/runs/sf100/cold/q14/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker036/runs/sf100/cold/q14",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker036/runs/sf100/cold/q14/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:42:54.245325+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 19,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 21940,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 21940
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:54.245471+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 10,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 21406,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 21406
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:39.616851+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 9,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 534,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 534
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 534,
+      "new_kernel_tls_tx_connections": 534,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:42:52.951294+00:00",
+      "wall_ns": 1796773372951293442
+    },
+    "pid": 471743,
+    "scale_factor": 100,
+    "selected": [
+      14
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:42:39.398802+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker037/runs/sf100/cold/q15",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "15",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker037/runs/sf100/cold/q15/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker037/runs/sf100/cold/q15",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker037/runs/sf100/cold/q15/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:43:08.849697+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 19,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 22462,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 22462
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:08.849838+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 19,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 21940,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 21940
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:42:54.455931+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:43:07.559391+00:00",
+      "wall_ns": 1796773387559390607
+    },
+    "pid": 472603,
+    "scale_factor": 100,
+    "selected": [
+      15
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:42:54.258946+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker038/runs/sf100/cold/q16",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "16",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker038/runs/sf100/cold/q16/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker038/runs/sf100/cold/q16",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker038/runs/sf100/cold/q16/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:43:23.513349+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 24,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 22977,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 22977
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:23.513506+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 19,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 22462,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 22462
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:09.064081+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 5,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 515,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 515
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 515,
+      "new_kernel_tls_tx_connections": 515,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:43:22.241735+00:00",
+      "wall_ns": 1796773402241734701
+    },
+    "pid": 473481,
+    "scale_factor": 100,
+    "selected": [
+      16
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:43:08.863367+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker039/runs/sf100/cold/q17",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "17",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker039/runs/sf100/cold/q17/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker039/runs/sf100/cold/q17",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker039/runs/sf100/cold/q17/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:43:38.407145+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 24,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 23500,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 23500
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:38.407316+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 24,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 22977,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 22977
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:23.753299+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 523,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 523
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 523,
+      "new_kernel_tls_tx_connections": 523,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:43:37.119791+00:00",
+      "wall_ns": 1796773417119790237
+    },
+    "pid": 473951,
+    "scale_factor": 100,
+    "selected": [
+      17
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:43:23.527353+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker040/runs/sf100/cold/q18",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "18",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker040/runs/sf100/cold/q18/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker040/runs/sf100/cold/q18",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker040/runs/sf100/cold/q18/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:43:53.317496+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 24,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 24022,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 24022
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:53.317635+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 24,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 23500,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 23500
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:38.640519+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:43:52.042347+00:00",
+      "wall_ns": 1796773432042346485
+    },
+    "pid": 474726,
+    "scale_factor": 100,
+    "selected": [
+      18
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:43:38.420144+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker041/runs/sf100/cold/q19",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "19",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker041/runs/sf100/cold/q19/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker041/runs/sf100/cold/q19",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker041/runs/sf100/cold/q19/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:44:08.304416+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 24548,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 24548
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:08.304591+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 24,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 24022,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 24022
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:43:53.550819+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 2,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 526,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 526
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 526,
+      "new_kernel_tls_tx_connections": 526,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:44:06.958709+00:00",
+      "wall_ns": 1796773446958708748
+    },
+    "pid": 475435,
+    "scale_factor": 100,
+    "selected": [
+      19
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:43:53.332176+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker042/runs/sf100/cold/q20",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "20",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker042/runs/sf100/cold/q20/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker042/runs/sf100/cold/q20",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker042/runs/sf100/cold/q20/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:44:23.652122+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 25070,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 25070
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:23.652273+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 24548,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 24548
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:08.526099+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:44:22.411220+00:00",
+      "wall_ns": 1796773462411219281
+    },
+    "pid": 476380,
+    "scale_factor": 100,
+    "selected": [
+      20
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:44:08.320188+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker043/runs/sf100/cold/q21",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "21",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker043/runs/sf100/cold/q21/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker043/runs/sf100/cold/q21",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker043/runs/sf100/cold/q21/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:44:38.950926+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 25592,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 25592
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:38.951064+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 25070,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 25070
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:23.867235+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 522,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 522
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 522,
+      "new_kernel_tls_tx_connections": 522,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:44:37.643740+00:00",
+      "wall_ns": 1796773477643739316
+    },
+    "pid": 477318,
+    "scale_factor": 100,
+    "selected": [
+      21
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:44:23.665868+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  {
+    "command": [
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208/.pixi/envs/default/bin/python",
+      "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/core/worker.py",
+      "--engine-root",
+      "/mnt/sirius-data/pin-ee5c1d40-main-20261208",
+      "--output",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker044/runs/sf100/cold/q22",
+      "--input",
+      "s3://clyu-duckdb-sirius-bench-us-west-2/datasets/tpch_sf100_regenerated/",
+      "--sf",
+      "100",
+      "--kind",
+      "cold",
+      "--iterations",
+      "1",
+      "--queries",
+      "22",
+      "--config",
+      "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker044/runs/sf100/cold/q22/effective-config.yaml"
+    ],
+    "directory": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker044/runs/sf100/cold/q22",
+    "environment": {
+      "SIRIUS_BUILD_PATH": "/mnt/sirius-data/pin-ee5c1d40-main-20261208/sirius-duckdb/build/release",
+      "SIRIUS_CONFIG_FILE": "/mnt/sirius-data/g7e-ee5c1d40-runs/20261208-sf100-cold/worker044/runs/sf100/cold/q22/effective-config.yaml",
+      "SIRIUS_LOG_BACKEND": "spdlog",
+      "SIRIUS_LOG_LEVEL": "info",
+      "SIRIUS_PRE_SQL": "SET enable_duckdb_fallback = false;\n"
+    },
+    "exit_code": 0,
+    "finished_utc": "2026-12-08T23:44:53.518107+00:00",
+    "kernel_tls": {
+      "after": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 26108,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 26108
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:53.518251+00:00"
+      },
+      "before": {
+        "counters": {
+          "TlsCurrRxDevice": 0,
+          "TlsCurrRxSw": 0,
+          "TlsCurrTxDevice": 0,
+          "TlsCurrTxSw": 0,
+          "TlsDecryptError": 0,
+          "TlsDecryptRetry": 26,
+          "TlsRxDevice": 0,
+          "TlsRxDeviceResync": 0,
+          "TlsRxNoPadViolation": 0,
+          "TlsRxSw": 25592,
+          "TlsTxDevice": 0,
+          "TlsTxSw": 25592
+        },
+        "kernel": "6.12.115-140.210.amzn2023.x86_64",
+        "module_loaded": true,
+        "utc": "2026-12-08T23:44:39.185078+00:00"
+      },
+      "correct": true,
+      "counter_deltas": {
+        "TlsDecryptError": 0,
+        "TlsDecryptRetry": 0,
+        "TlsRxDevice": 0,
+        "TlsRxDeviceResync": 0,
+        "TlsRxNoPadViolation": 0,
+        "TlsRxSw": 516,
+        "TlsTxDevice": 0,
+        "TlsTxSw": 516
+      },
+      "native_logs_checked": 1,
+      "new_kernel_tls_rx_connections": 516,
+      "new_kernel_tls_tx_connections": 516,
+      "user_space_fallback_messages": []
+    },
+    "kind": "cold",
+    "last_event": {
+      "event": "worker_complete",
+      "utc": "2026-12-08T23:44:52.187057+00:00",
+      "wall_ns": 1796773492187056168
+    },
+    "pid": 478071,
+    "scale_factor": 100,
+    "selected": [
+      22
+    ],
+    "source_config_sha256": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "started_utc": "2026-12-08T23:44:38.965185+00:00",
+    "timed_out": false,
+    "worker_sha256": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  }
+]

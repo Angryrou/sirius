@@ -45,7 +45,9 @@ if [[ -z $current ]]; then
     mount -o noatime "$device" "$mount_point"
 fi
 
-install -d -o "$owner" "$mount_point/spill"
+# The benchmark user owns the dedicated disk: spill/ and pinned-inputs/ live here.
+chown "$owner" "$mount_point"
+install -d -o "$owner" "$mount_point/spill" "$mount_point/pinned-inputs"
 mkdir -p "$(dirname "$alias_path")"
 if [[ -e $alias_path && ! -L $alias_path ]]; then
     echo "$alias_path exists and is not a symlink; leaving it alone" >&2

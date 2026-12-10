@@ -1,0 +1,59 @@
+{
+  "config_sha256": "b33dc1f656ee5efd0c546fab6e3464cc6bb78c6b87884e95ea91811b75a6a776",
+  "cpu_validation_requested": false,
+  "dataset": {
+    "bucket": "clyu-duckdb-sirius-bench-us-west-2",
+    "region": "us-west-2",
+    "tables_present": [
+      "region",
+      "nation",
+      "supplier",
+      "customer",
+      "part",
+      "partsupp",
+      "orders",
+      "lineitem"
+    ]
+  },
+  "ec2": {
+    "architecture": "x86_64",
+    "availabilityZone": "us-west-2d",
+    "imageId": "ami-0ef61de44b7e32b17",
+    "instanceType": "g7e.8xlarge",
+    "region": "us-west-2"
+  },
+  "extension_sha256": "6c45138efddfa1be791021491379be66dc99ba40c9bd5b4a09c648f9ee008be7",
+  "manifest_sha256": "1f94dcd153879cf059c8d91cf760e2463621e6a32037a7e969f8965fbc61f2c8",
+  "native_library_sha256": "17e53d9fc1dbef37cdd201c8e8a37b791aa3e12e886cd02deccf6c1039582ecf",
+  "runner_sha256": {
+    "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+    "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+    "replay.py": "54f38fe9c1ee6cf6cc2ac4727f99e2473f95b1b70f83d637b39bacfb46acad44",
+    "supervisor.py": "e42ffa05aa4b013ac5c69e273827ae4b69e0c9e7590165227a06263e2ce7422b",
+    "test_reproduction.py": "aabe3fa5593d4b920877ce33a42d6edaed067e20f855fdcba2b6a465f7906149",
+    "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+    "worker.py": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  "source_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+  "storage": {
+    "disk_spill_enabled": true,
+    "mounts": [
+      {
+        "allow_ebs": false,
+        "devices": [
+          {
+            "model": "Amazon EC2 NVMe Instance Storage",
+            "name": "/dev/nvme1n1",
+            "type": "disk"
+          }
+        ],
+        "free_bytes": 1489966157824,
+        "mount": {
+          "source": "/dev/nvme1n1",
+          "target": "/mnt/datasets"
+        },
+        "path": "/mnt/datasets/spill"
+      }
+    ]
+  }
+}

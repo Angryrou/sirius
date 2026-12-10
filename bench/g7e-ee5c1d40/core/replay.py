@@ -1,8 +1,10 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""Replay the November 23 G7e guide recipes against the engine in ../manifest.json.
+"""Run one study cell against the engine pinned in ../manifest.json.
 
-Same protocol as bench/g7e/guide-26b5caba; only the engine commit and the
-harness location (test/performance since #2766) differ.
+A study is a folder beside core/ whose study.py supplies recipe(sf, profile), the
+config and session SQL of a cell, and default_iterations(sf, profile). The process
+protocol is bench/g7e/guide-26b5caba's; only the engine commit and the harness
+location (test/performance since #2766) differ.
 """
 
 import argparse
@@ -10,6 +12,7 @@ import csv
 from datetime import datetime, timezone
 import hashlib
 import importlib
+import importlib.util
 import json
 from pathlib import Path
 import resource
@@ -22,26 +25,33 @@ sys.path.insert(0, str(HERE.parents[1] / "common"))
 import replay as shared  # noqa: E402
 from worker import HARNESS  # noqa: E402
 
-# The engine pin lives in ../manifest.json with the rest of the pinned setup.
+# The engine pin lives in ../manifest.json with the rest of the shared setup.
 MANIFEST = json.loads((HERE.parent / "manifest.json").read_text())
 PIN = MANIFEST["engine"]["commit"]
 
 
-def recipe(sf, profile):
-    family = "balanced" if sf >= 3000 else "cpu-budget"
-    suffix = "pinned" if profile == "pinned" and family == "cpu-budget" else profile
-    if suffix == "pinned":
-        suffix = "hot"
-    session = "SET enable_duckdb_fallback = false;"
-    if sf >= 1000:
-        session += " SET threads = 24;"
-    return HERE.parent / "config" / f"{family}-{suffix}.yaml", session + "\n"
+def load_study(value):
+    """The study module of a folder name beside core/, or of a path to a study folder."""
+    folder = Path(value)
+    if not (folder / "study.py").is_file():
+        folder = HERE.parent / value
+    if not (folder / "study.py").is_file():
+        raise ValueError(f"{value}: not a study folder (no study.py)")
+    folder = folder.resolve()
+    spec = importlib.util.spec_from_file_location(
+        f"study_{folder.name}", folder / "study.py"
+    )
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    module.FOLDER = folder
+    return module
 
 
-def plan(sf, profile, selected, iterations):
-    config, session = recipe(sf, profile)
+def plan(study, sf, profile, selected, iterations):
+    config, session = study.recipe(sf, profile)
     steps = shared.schedule("g7e", profile, selected, iterations, sf, config=config)
     return {
+        "study": study.FOLDER.name,
         "engine_commit": PIN,
         "scale_factor": sf,
         "profile": profile,
@@ -126,6 +136,12 @@ def verify_host_input(root, manifest):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument(
+        "--study",
+        required=True,
+        help="Study folder name beside core/ (for example 0_reproduce_guide_26b5caba) "
+        "or a path to one",
+    )
+    parser.add_argument(
         "--sf", type=int, choices=(100, 300, 1000, 3000, 10000), required=True
     )
     parser.add_argument("--profile", choices=("cold", "hot", "pinned"), required=True)
@@ -146,14 +162,18 @@ def main(argv=None):
     parser.add_argument("--output", type=Path)
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args(argv)
+    try:
+        study = load_study(args.study)
+    except ValueError as error:
+        parser.error(str(error))
     if args.iterations is None:
-        args.iterations = 1 if args.sf == 3000 and args.profile == "cold" else 2
+        args.iterations = study.default_iterations(args.sf, args.profile)
     if args.iterations < 1:
         parser.error("--iterations must be positive")
     if args.profile == "pinned" and args.host_input is None:
         parser.error("--host-input is required: this engine cannot pin S3 URIs")
-    execution = plan(args.sf, args.profile, args.queries, args.iterations)
-    config, session = recipe(args.sf, args.profile)
+    execution = plan(study, args.sf, args.profile, args.queries, args.iterations)
+    config, session = study.recipe(args.sf, args.profile)
     if args.dry_run:
         print(json.dumps(execution, indent=2))
         return 0
@@ -237,6 +257,8 @@ def main(argv=None):
             "native_library_sha256": sha256(native),
             "storage": runner.storage_for(config),
             "runner_sha256": {p.name: sha256(p) for p in HERE.glob("*.py")},
+            "study": study.FOLDER.name,
+            "study_sha256": sha256(study.FOLDER / "study.py"),
             "cpu_validation_requested": args.references is not None,
         },
     )

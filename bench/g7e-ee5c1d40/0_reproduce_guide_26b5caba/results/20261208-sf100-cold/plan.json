@@ -1,0 +1,408 @@
+{
+  "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+  "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+  "harness_profile": null,
+  "profile": "cold",
+  "scale_factor": 100,
+  "session_sql": "SET enable_duckdb_fallback = false;\n",
+  "steps": [
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        1
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        2
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        3
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        4
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        5
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        6
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        7
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        8
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        9
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        10
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        11
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        12
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        13
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        14
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        15
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        16
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        17
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        18
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        19
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        20
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        21
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        22
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        1
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        2
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        3
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        4
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        5
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        6
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        7
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        8
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        9
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        10
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        11
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        12
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        13
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        14
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        15
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        16
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        17
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        18
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        19
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        20
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        21
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-ee5c1d40/config/cpu-budget-cold.yaml",
+      "iterations": [
+        2
+      ],
+      "queries": [
+        22
+      ]
+    }
+  ],
+  "warmup": false,
+  "worker_mode": "isolated"
+}

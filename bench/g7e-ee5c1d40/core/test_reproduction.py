@@ -1,5 +1,9 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""CPU-only checks for pinned recipe selection and measurement boundaries."""
+"""CPU-only checks of the common runner: scheduling, entry points and evidence.
+
+The guide reproduction study is the fixture; its own recipe and manifest checks are in
+../0_reproduce_guide_26b5caba/test_study.py.
+"""
 
 import contextlib
 from datetime import datetime, timezone
@@ -20,6 +24,9 @@ MANIFEST = json.loads((ROOT / "manifest.json").read_text())
 spec = importlib.util.spec_from_file_location("guide_reproduction", HERE / "replay.py")
 reproduction = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reproduction)
+STUDY_NAME = "0_reproduce_guide_26b5caba"
+STUDY_DIR = ROOT / STUDY_NAME
+STUDY = reproduction.load_study(STUDY_NAME)
 
 
 class Recipes(unittest.TestCase):
@@ -41,38 +48,8 @@ class Recipes(unittest.TestCase):
             )
             self.assertEqual(collector.events(worker), events)
 
-    def test_sf3k_uses_sf10k_config_and_threads(self):
-        cold, session = reproduction.recipe(3000, "cold")
-        self.assertEqual(cold, reproduction.recipe(10000, "cold")[0])
-        self.assertIn("threads = 24", session)
-        self.assertIn("fallback = false", session)
-        self.assertTrue(
-            all(
-                s["config"] == str(cold)
-                for s in reproduction.plan(3000, "cold", [1, 2], 1)["steps"]
-            )
-        )
-
-    def test_hot_changes_only_eviction(self):
-        cold, _ = reproduction.recipe(3000, "cold")
-        hot, _ = reproduction.recipe(3000, "hot")
-        self.assertEqual(
-            cold.read_bytes().replace(b"eviction: idle", b"eviction: lru"),
-            hot.read_bytes(),
-        )
-
-    def test_small_presets_keep_implicit_engine_defaults(self):
-        cold, session = reproduction.recipe(100, "cold")
-        self.assertNotIn("threads =", session)
-        self.assertNotIn("operator_params", cold.read_text())
-        self.assertEqual(cold.name, "cpu-budget-cold.yaml")
-        self.assertEqual(
-            reproduction.recipe(100, "pinned")[0].read_bytes(),
-            reproduction.recipe(100, "hot")[0].read_bytes(),
-        )
-
     def test_cold_is_one_process_per_query_iteration(self):
-        p = reproduction.plan(3000, "cold", [1, 3], 2)
+        p = reproduction.plan(STUDY, 3000, "cold", [1, 3], 2)
         self.assertEqual(
             [(s["queries"], s["iterations"]) for s in p["steps"]],
             [([1], [1]), ([3], [1]), ([1], [2]), ([3], [2])],
@@ -81,7 +58,7 @@ class Recipes(unittest.TestCase):
         self.assertIsNone(p["harness_profile"])
 
     def test_hot_is_one_process_per_query_with_paired_iterations(self):
-        p = reproduction.plan(3000, "hot", [1, 3], 2)
+        p = reproduction.plan(STUDY, 3000, "hot", [1, 3], 2)
         self.assertEqual(
             [(s["queries"], s["iterations"]) for s in p["steps"]],
             [([1], [1, 2]), ([3], [1, 2])],
@@ -108,6 +85,8 @@ class Recipes(unittest.TestCase):
                 [
                     "bash",
                     str(ROOT / "scripts/replay.sh"),
+                    "--study",
+                    STUDY_NAME,
                     "--sf",
                     "3000",
                     "--profile",
@@ -132,6 +111,8 @@ class Recipes(unittest.TestCase):
         with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(SystemExit):
             reproduction.main(
                 [
+                    "--study",
+                    STUDY_NAME,
                     "--sf",
                     "3000",
                     "--profile",
@@ -152,6 +133,8 @@ class Recipes(unittest.TestCase):
                 [
                     "bash",
                     str(ROOT / "scripts/replay.sh"),
+                    "--study",
+                    STUDY_NAME,
                     "--sf",
                     "3000",
                     "--profile",
@@ -166,15 +149,27 @@ class Recipes(unittest.TestCase):
             )
         )
         self.assertEqual(plan["engine_commit"], MANIFEST["engine"]["commit"])
-        self.assertEqual(Path(plan["config"]).parent, ROOT / "config")
+        self.assertEqual(Path(plan["config"]).parent, STUDY_DIR / "config")
+        self.assertEqual(plan["study"], STUDY_NAME)
         self.assertEqual(Path(plan["config"]).name, "balanced-hot.yaml")
         self.assertEqual(len(plan["steps"]), 22)
         self.assertTrue(all(s["config"] == plan["config"] for s in plan["steps"]))
+
+    def test_study_is_required_and_must_exist(self):
+        common = ["--sf", "3000", "--profile", "hot", "--source-dir", "/unused"]
+        common += ["--input", "s3://unused/data/", "--dry-run"]
+        for extra in ([], ["--study", "no-such-study"]):
+            with contextlib.redirect_stderr(io.StringIO()), self.assertRaises(
+                SystemExit
+            ):
+                reproduction.main(extra + common)
 
     def test_custom_config_override_is_rejected(self):
         command = [
             "bash",
             str(ROOT / "scripts/replay.sh"),
+            "--study",
+            STUDY_NAME,
             "--sf",
             "3000",
             "--profile",
@@ -310,37 +305,24 @@ class Recipes(unittest.TestCase):
             ):
                 with self.assertRaises(KeyboardInterrupt):
                     supervisor.run_worker(
-                        3000, "hot", [1], ROOT / "config/balanced-hot.yaml"
+                        3000, "hot", [1], STUDY_DIR / "config/balanced-hot.yaml"
                     )
             self.assertEqual(len(children), 1)
             self.assertIsNotNone(children[0].poll())
 
 
 class Manifest(unittest.TestCase):
-    """manifest.json is the pinned description of this setup; keep it true."""
+    """manifest.json is the pinned description of the shared setup; keep it true."""
 
     def test_folder_name_matches_engine_pin(self):
         self.assertEqual(ROOT.name, f"g7e-{MANIFEST['engine']['commit'][:8]}")
         self.assertEqual(reproduction.PIN, MANIFEST["engine"]["commit"])
 
-    def test_config_hashes_match_and_cover_every_yaml(self):
-        on_disk = {f"config/{p.name}" for p in (ROOT / "config").glob("*.yaml")}
-        self.assertEqual(set(MANIFEST["configs"]), on_disk)
-        for path, digest in MANIFEST["configs"].items():
-            self.assertEqual(
-                hashlib.sha256((ROOT / path).read_bytes()).hexdigest(), digest, path
-            )
-
-    def test_recipes_match_the_runner(self):
-        for sf, profiles in MANIFEST["recipes"].items():
-            for profile, path in profiles.items():
-                config, session = reproduction.recipe(int(sf), profile)
-                self.assertEqual(config, ROOT / path, (sf, profile))
-                self.assertIn(MANIFEST["session_sql"]["all"], session)
-                self.assertEqual(
-                    MANIFEST["session_sql"]["sf1000_and_above"] in session,
-                    int(sf) >= 1000,
-                )
+    def test_every_listed_study_loads(self):
+        for name in MANIFEST["studies"]:
+            study = reproduction.load_study(name)
+            self.assertEqual(study.FOLDER, ROOT / name)
+            self.assertTrue((ROOT / name / "manifest.json").is_file(), name)
 
     def test_worker_reads_the_manifest_harness(self):
         import worker

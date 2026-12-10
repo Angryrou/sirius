@@ -1,0 +1,5 @@
+scale_factor,profile,iteration,queries,sum_s,selected_iteration
+10000,cold,1,22,1766.90802,True
+10000,cold,2,22,1808.481955,False
+10000,hot,1,22,1769.075609,False
+10000,hot,2,22,1733.026538,True

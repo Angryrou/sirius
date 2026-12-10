@@ -1,0 +1,442 @@
+{
+  "configs": {
+    "config/balanced-cold.yaml": "b33dc1f656ee5efd0c546fab6e3464cc6bb78c6b87884e95ea91811b75a6a776",
+    "config/balanced-hot.yaml": "b0954b1d2670fcefda8d92c7fc9293a443e10335d17dbe71c2abd63f27a87247",
+    "config/cpu-budget-cold.yaml": "63b69623ff3a115bf3c58d1f6c05f7489d6fbb822a2fd94b24412ba3beff6f19",
+    "config/cpu-budget-hot.yaml": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642"
+  },
+  "description": "November 23 G7e guide protocol (bench/g7e/guide-26b5caba) replayed against Sirius main at ee5c1d40.",
+  "name": "0_reproduce_guide_26b5caba",
+  "protocol_source": "bench/g7e/guide-26b5caba",
+  "recipes": {
+    "100": {
+      "cold": "config/cpu-budget-cold.yaml",
+      "hot": "config/cpu-budget-hot.yaml",
+      "pinned": "config/cpu-budget-hot.yaml"
+    },
+    "1000": {
+      "cold": "config/cpu-budget-cold.yaml",
+      "hot": "config/cpu-budget-hot.yaml",
+      "pinned": "config/cpu-budget-hot.yaml"
+    },
+    "10000": {
+      "cold": "config/balanced-cold.yaml",
+      "hot": "config/balanced-hot.yaml",
+      "pinned": "config/balanced-hot.yaml"
+    },
+    "300": {
+      "cold": "config/cpu-budget-cold.yaml",
+      "hot": "config/cpu-budget-hot.yaml",
+      "pinned": "config/cpu-budget-hot.yaml"
+    },
+    "3000": {
+      "cold": "config/balanced-cold.yaml",
+      "hot": "config/balanced-hot.yaml",
+      "pinned": "config/balanced-hot.yaml"
+    }
+  },
+  "results": [
+    {
+      "archive": {
+        "bytes": 3312286,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf100-cold.tar.zst",
+        "sha256": "53c7d2cddfe07832d7c86af24488e6c59786bfe1d0b688948aa86f86afcc3b73"
+      },
+      "best_complete_iteration_sum_s": 45.302091,
+      "complete": true,
+      "config": "cpu-budget-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf100-cold",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf100-cold",
+      "scale_factor": 100,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 1815275,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf100-hot.tar.zst",
+        "sha256": "df6e96dce6b4f6b7189e8425a94a106e441f096c8cd5a0085d474a3f86c3869a"
+      },
+      "best_complete_iteration_sum_s": 11.2361,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf100-hot",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf100-hot",
+      "scale_factor": 100,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 1819778,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf100-pinned.tar.zst",
+        "sha256": "a409edd55f05ff92dc76302a655dae32400ced72e6468979a039669017bb8778"
+      },
+      "best_complete_iteration_sum_s": 2.6013479999999998,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf100-pinned",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "pinned",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf100-pinned",
+      "scale_factor": 100,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 8597681,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf300-cold.tar.zst",
+        "sha256": "674d5cb786cb006375c9c5cd36ee693ceb2dd5b0736217966cc1cbef7f0c57e3"
+      },
+      "best_complete_iteration_sum_s": 80.782695,
+      "complete": true,
+      "config": "cpu-budget-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf300-cold",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf300-cold",
+      "scale_factor": 300,
+      "selected_iteration": 1
+    },
+    {
+      "archive": {
+        "bytes": 7131253,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf300-hot.tar.zst",
+        "sha256": "16f31e0b2e7226b9227b6b391e4c0f4529532cd9a0971295380d6e4880fae881"
+      },
+      "best_complete_iteration_sum_s": 20.356126,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf300-hot",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf300-hot",
+      "scale_factor": 300,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 7106759,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf300-pinned.tar.zst",
+        "sha256": "a6f541f0d295a5a1db9ef3f2de7d076607f9838660a1a60027ce92c3be4b8992"
+      },
+      "best_complete_iteration_sum_s": 7.377845,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf300-pinned",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "pinned",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf300-pinned",
+      "scale_factor": 300,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 24284323,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf1000-cold.tar.zst",
+        "sha256": "cffc03a701d9b95044367fc9c3760c759471c217f829df02b4018930bf8aa7e7"
+      },
+      "best_complete_iteration_sum_s": 294.78928,
+      "complete": true,
+      "config": "cpu-budget-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf1000-cold",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf1000-cold",
+      "scale_factor": 1000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 24017666,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf1000-hot.tar.zst",
+        "sha256": "3eef042832121b42e82a947a87e697882fbb91e330ac312909ca0ae622a389fd"
+      },
+      "best_complete_iteration_sum_s": 50.382438,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf1000-hot",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf1000-hot",
+      "scale_factor": 1000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 23899691,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf1000-pinned.tar.zst",
+        "sha256": "1a3222b80eaee3d1881ed7d4cb8cc566fa988bdff7fb6c368cc4b812649111a4"
+      },
+      "best_complete_iteration_sum_s": 25.308822,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf1000-pinned",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "pinned",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf1000-pinned",
+      "scale_factor": 1000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 34556698,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf3000-cold.tar.zst",
+        "sha256": "ddd05716e998b630fcd5e16eb6d00c6c74bc017e38b775d44cf0202a3ccdbcbd"
+      },
+      "best_complete_iteration_sum_s": 443.218263,
+      "complete": true,
+      "config": "balanced-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf3000-cold",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf3000-cold",
+      "scale_factor": 3000,
+      "selected_iteration": 1
+    },
+    {
+      "archive": {
+        "bytes": 68848744,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf3000-hot.tar.zst",
+        "sha256": "88dda2b083053a57ebc9b82cb0589fbdb65112fcaadb7cc67d7873df8523ace2"
+      },
+      "best_complete_iteration_sum_s": 282.593658,
+      "complete": true,
+      "config": "balanced-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf3000-hot",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf3000-hot",
+      "scale_factor": 3000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 96788273,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf10000-cold.tar.zst",
+        "sha256": "09497f42e86b29b62bce9edffd604356d4ca2444c65a03cedf664483d09cfc8d"
+      },
+      "best_complete_iteration_sum_s": null,
+      "complete": false,
+      "config": "balanced-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf10000-cold",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [
+        "Missing timing/GPU/config evidence for Q13 iteration 1"
+      ],
+      "failure": {
+        "exit_code": -15,
+        "iteration": 1,
+        "message": null,
+        "query": 13,
+        "timed_out": true
+      },
+      "full_suite": true,
+      "partial_iterations": [
+        {
+          "iteration": 1,
+          "london_sum_s": 829.148578,
+          "queries": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "sum_s": 779.063382
+        }
+      ],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf10000-cold",
+      "scale_factor": 10000,
+      "selected_iteration": null
+    },
+    {
+      "archive": {
+        "bytes": 191116843,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/archives/sf10000-hot.tar.zst",
+        "sha256": "7dff3e04757fa6897b844c498facd5d78870bb6d6abd0bc3c5eaa364e4ed1c58"
+      },
+      "best_complete_iteration_sum_s": null,
+      "complete": false,
+      "config": "balanced-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261208-sf10000-hot",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [
+        "Missing timing/GPU/config evidence for Q13 iteration 1"
+      ],
+      "failure": {
+        "exit_code": 1,
+        "iteration": 1,
+        "message": "_duckdb.Error: S3 CPU fallback is not supported: this query reads s3:// data, GPU execution failed, and Sirius has no CPU fallback for S3 data sources. Underlying GPU error: GPU pipeline task exceeded maximum retry limit (100) for original task 5: OOM at operator GPU_SCAN (index 0)",
+        "query": 13,
+        "timed_out": false
+      },
+      "full_suite": true,
+      "partial_iterations": [
+        {
+          "iteration": 1,
+          "london_sum_s": 919.117423,
+          "queries": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "sum_s": 885.040188
+        },
+        {
+          "iteration": 2,
+          "london_sum_s": 1004.303938,
+          "queries": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "sum_s": 875.330738
+        }
+      ],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-20261208/sf10000-hot",
+      "scale_factor": 10000,
+      "selected_iteration": null
+    },
+    {
+      "archive": {
+        "bytes": 247558542,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-sf10000-rerun-20261209/archives/sf10000-cold.tar.zst",
+        "sha256": "3399d22c3db4b9f6e1936abb63383127667f5b495fc5b4bb2edbf88e52836229"
+      },
+      "best_complete_iteration_sum_s": 1766.90802,
+      "complete": true,
+      "config": "balanced-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261209-sf10000-cold",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-sf10000-rerun-20261209/sf10000-cold",
+      "scale_factor": 10000,
+      "selected_iteration": 1
+    },
+    {
+      "archive": {
+        "bytes": 247702612,
+        "path": "/mnt/sirius-data/runs/g7e-ee5c1d40-sf10000-rerun-20261209/archives/sf10000-hot.tar.zst",
+        "sha256": "d00011022c3a7c0336b4ea94ed58b0527104df93a7ac4f7624a45458bbf06361"
+      },
+      "best_complete_iteration_sum_s": 1733.026538,
+      "complete": true,
+      "config": "balanced-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261209-sf10000-hot",
+      "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-ee5c1d40-sf10000-rerun-20261209/sf10000-hot",
+      "scale_factor": 10000,
+      "selected_iteration": 2
+    }
+  ],
+  "schedule": {
+    "cold": "one fresh process per (query, iteration), harness --mode isolated",
+    "default_iterations": "2; 1 for SF3000 cold",
+    "hot": "one fresh process per query running all its iterations, harness --mode grouped",
+    "os_page_cache": "drop_caches=3 before every process",
+    "pinned": "as hot, with the query's columns pinned on host before timing (--pin host)",
+    "warmup": false
+  },
+  "session_sql": {
+    "all": "SET enable_duckdb_fallback = false;",
+    "sf1000_and_above": "SET threads = 24;"
+  }
+}

@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Build the engine pinned in ../manifest.json as a separate checkout.
 #
-#   bash bench/g7e-ee5c1d40/scripts/build_engine.sh /path/to/pin-ee5c1d40
+#   bash bench/g7e-ee5c1d40/scripts/build_engine.sh /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208
 #
 # Run it from a Sirius clone (this runner checkout). It adds a detached git worktree
 # at the pinned commit (fetching it from the manifest repository if needed), checks
