@@ -1,0 +1,338 @@
+# Excerpt of a Sirius native log (spdlog, info level): TPC-H SF10000 Q13, the cold failure.
+# Engine ee5c1d40. Run g7e-ee5c1d40-20261208, cell sf10000-cold, worker013, Q13 iteration 1.
+# Source, size and SHA256 of the full log: README.md in this folder.
+# Three parts: from the read-cache reset before Q13 to 30 s after the query began (lines
+# 26-3169); lines 8926-8945 at +78.6 s, where a retried orders-scan task is first granted
+# a 73.7 GB GPU reservation and the GPU monitor starts; and the last 40 lines. The harness
+# killed the process at its 600 s per-query timeout, so the final line stops mid-write.
+# Changes from the original:
+#   - S3 bucket name redacted; trailing whitespace stripped;
+#   - repetitive lines cut, each run replaced by a '--- excerpt:' line with the original
+#     line numbers and counts. Kept: the first 3 lines of each repetitive kind per
+#     pipeline, every line that raises a pipeline's GPU reservation, and every HOST:0
+#     downgrade monitor line in the first two parts.
+
+--- excerpt: lines 1-25 cut (25 lines: process start-up, CREATE SECRET and the TPC-H view definitions) ---
+[2026-12-09 02:02:19.765] [info] [sirius_context.cpp:372] QueryBegin: instance=0x7f181158cec0 connection=1 query=12 SQL: CALL reset_sirius_cache();
+[2026-12-09 02:02:19.770] [info] [sirius_scan_manager.cpp:3014] [sirius_scan_manager] cache summary before reset: fs_cache: global[reads=0 hits=0 h2d=0 miss=0 evictions=0] last_cycle[reads=0 hits=0 h2d=0 miss=0 evictions=0]
+[2026-12-09 02:02:19.772] [info] [sirius_context.cpp:372] QueryBegin: instance=0x7f181158cec0 connection=1 query=13 SQL: CREATE SECRET <text withheld: may hold credentials>
+[2026-12-09 02:02:19.773] [info] [sirius_context.cpp:372] QueryBegin: instance=0x7f181158cec0 connection=1 query=14 SQL: SET gpu_execution = true;
+[2026-12-09 02:02:19.773] [info] [sirius_context.cpp:372] QueryBegin: instance=0x7f181158cec0 connection=1 query=15 SQL: select c_count, count(*) as custdist from ( select c.c_custkey, count(o.o_orderkey) from customer c left outer join orders o on c.c_custkey = o.o_custkey and o.o_comment not like '%special%requests%' group by c.c_custkey ) as orders (c_custkey, c_count) group by c_count order by custdist desc, c_count desc
+[2026-12-09 02:02:21.432] [info] [sirius_plan_aggregate.cpp:841] [sirius_plan_aggregate] NOT fusing COUNT-join: estimated histogram 23999996160 bytes over the 7367755235 byte budget (preserved est 1499999760 rows, counted est 11999995680 rows); planning the ordinary join + aggregate instead
+[2026-12-09 02:02:21.437] [info] [sirius_plan_comparison_join.cpp:921] [sirius_plan_comparison_join] Not wiring dynamic filter(s): build side carries no filter, opaque-build, semi-join or filter-target evidence (build est 1499999760 rows).
+[2026-12-09 02:02:21.444] [info] [gpu_plan_validation.cpp:93] Transparent execution: Sirius physical plan generated successfully
+[2026-12-09 02:02:21.444] [info] [sirius_context.cpp:2381] Transparent execution: physical plan replaced with GPU operator
+[2026-12-09 02:02:21.444] [info] [physical_sirius_execution.cpp:276] Transparent GPU execution: executing query
+[2026-12-09 02:02:21.444] [info] [sirius_context.cpp:797] [window] begin instance=0x7f181158cec0 connection=1 window=3 query=15 outcome=-
+[2026-12-09 02:02:21.444] [info] [sirius_context.cpp:295] [host_pool] HOST:0 QueryBegin instance=0x7f181158cec0 connection=1 window=3 query=15 allocated=21743271936 bytes peak=21743271936 bytes free_blocks=204544
+[2026-12-09 02:02:21.444] [info] [sirius_context.cpp:310] [gpu_pool] GPU:0 QueryBegin instance=0x7f181158cec0 connection=1 window=3 query=15 allocated=0 bytes peak=0 bytes reserved=0 bytes
+[2026-12-09 02:02:21.444] [info] [sirius_context.cpp:608] QueryBegin: transparent_execution
+[2026-12-09 02:02:21.444] [info] [physical_sirius_execution.cpp:372] Transparent execution: reusing finalize-validated Sirius plan
+[2026-12-09 02:02:21.444] [info] [sirius_engine.cpp:357] [gpu_alloc] query allocated 1 GPU(s): [0]
+[2026-12-09 02:02:21.446] [info] [sirius_engine.cpp:412] Query Plan:
+=== Pipeline Overview ===
+Pipeline #0: GPU_SCAN (id=0)
+  Output: -> PARTITION [port: default, barrier: FULL]
+Pipeline #1: PARTITION (id=1)
+  Input: <- Pipeline #0 [on: PARTITION (id=1), port: default, barrier: FULL]
+  Dependencies: Pipeline #0
+  Output: -> CONCAT [port: default, barrier: PARTIAL]
+Pipeline #2: CONCAT (id=2)
+  Input: <- Pipeline #1 [on: CONCAT (id=2), port: default, barrier: PARTIAL]
+  Dependencies: Pipeline #1
+  Output: -> HASH_JOIN [port: build, barrier: PARTIAL]
+Pipeline #3: GPU_SCAN (id=3)
+  Output: -> PARTITION [port: default, barrier: FULL]
+Pipeline #4: PARTITION (id=4)
+  Input: <- Pipeline #3 [on: PARTITION (id=4), port: default, barrier: FULL]
+  Dependencies: Pipeline #3
+  Output: -> CONCAT [port: default, barrier: PARTIAL]
+Pipeline #5: CONCAT (id=5)
+  Input: <- Pipeline #4 [on: CONCAT (id=5), port: default, barrier: PARTIAL]
+  Dependencies: Pipeline #4
+  Output: -> HASH_JOIN [port: default, barrier: PARTIAL]
+Pipeline #6: HASH_JOIN (id=6) -> PROJECTION (id=7) -> HASH_GROUP_BY (id=8)
+  Input: <- Pipeline #2 [on: HASH_JOIN (id=6), port: build, barrier: PARTIAL]
+  Input: <- Pipeline #5 [on: HASH_JOIN (id=6), port: default, barrier: PARTIAL]
+  Dependencies: Pipeline #2, Pipeline #5
+  Output: -> PARTITION [port: default, barrier: FULL]
+Pipeline #7: PARTITION (id=9)
+  Input: <- Pipeline #6 [on: PARTITION (id=9), port: default, barrier: FULL]
+  Dependencies: Pipeline #6
+  Output: -> MERGE_GROUP_BY [port: default, barrier: FULL]
+Pipeline #8: MERGE_GROUP_BY (id=10) -> PROJECTION (id=11) -> HASH_GROUP_BY (id=12)
+  Input: <- Pipeline #7 [on: MERGE_GROUP_BY (id=10), port: default, barrier: FULL]
+  Dependencies: Pipeline #7
+  Output: -> PARTITION [port: default, barrier: FULL]
+Pipeline #9: PARTITION (id=13)
+  Input: <- Pipeline #8 [on: PARTITION (id=13), port: default, barrier: FULL]
+  Dependencies: Pipeline #8
+  Output: -> MERGE_GROUP_BY [port: default, barrier: FULL]
+Pipeline #10: MERGE_GROUP_BY (id=14) -> ORDER_BY (id=15) -> SORT_KEY_SAMPLE (id=16)
+  Input: <- Pipeline #9 [on: MERGE_GROUP_BY (id=14), port: default, barrier: FULL]
+  Dependencies: Pipeline #9
+  Output: -> SORT_SAMPLE [port: default, barrier: PIPELINE]
+Pipeline #11: SORT_SAMPLE (id=17) -> SORT_PARTITION (id=18)
+  Input: <- Pipeline #10 [on: SORT_SAMPLE (id=17), port: default, barrier: PIPELINE]
+  Dependencies: Pipeline #10
+  Output: -> MERGE_SORT [port: default, barrier: FULL]
+Pipeline #12: MERGE_SORT (id=19)
+  Input: <- Pipeline #11 [on: MERGE_SORT (id=19), port: default, barrier: FULL]
+  Dependencies: Pipeline #11
+  Output: -> RESULT_COLLECTOR [port: default, barrier: FULL]
+Pipeline #13: RESULT_COLLECTOR (id=20)
+  Input: <- Pipeline #12 [on: RESULT_COLLECTOR (id=20), port: default, barrier: FULL]
+  Dependencies: Pipeline #12
+
+=== Query Plan DAG ===
+┌──────────────────────────┐
+│ Pipeline #13             │
+│ RESULT_COLLECTOR (id=20) │
+│ Input(#12): FULL         │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #12             │
+│ MERGE_SORT (id=19)       │
+│ Input(#11): FULL         │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #11             │
+│ SORT_PARTITION (id=18)   │
+│ SORT_SAMPLE (id=17)      │
+│ Input(#10): PIPELINE     │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #10             │
+│ SORT_KEY_SAMPLE (id=16)  │
+│ ORDER_BY (id=15)         │
+│ MERGE_GROUP_BY (id=14)   │
+│ Input(#9): FULL          │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #9              │
+│ PARTITION (id=13)        │
+│ Input(#8): FULL          │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #8              │
+│ HASH_GROUP_BY (id=12)    │
+│ PROJECTION (id=11)       │
+│ MERGE_GROUP_BY (id=10)   │
+│ Input(#7): FULL          │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #7              │
+│ PARTITION (id=9)         │
+│ Input(#6): FULL          │
+└────────────┬─────────────┘
+             │
+┌──────────────────────────┐
+│ Pipeline #6              │
+│ HASH_GROUP_BY (id=8)     │
+│ PROJECTION (id=7)        │
+│ HASH_JOIN (id=6)         │
+│   type: RIGHT            │
+│ Input(#2): PARTIAL       │
+│ Input(#5): PARTIAL       │
+└────────────┬─────────────┘
+             ┌───────────────────────────┐
+             │                           │
+┌──────────────────────────┐┌──────────────────────────┐
+│ Pipeline #2              ││ Pipeline #5              │
+│ CONCAT (id=2)            ││ CONCAT (id=5)            │
+│ Input(#1): PARTIAL       ││ Input(#4): PARTIAL       │
+└────────────┬─────────────┘└────────────┬─────────────┘
+             │                           │
+┌──────────────────────────┐┌──────────────────────────┐
+│ Pipeline #1              ││ Pipeline #4              │
+│ PARTITION (id=1)         ││ PARTITION (id=4)         │
+│ Input(#0): FULL          ││ Input(#3): FULL          │
+└────────────┬─────────────┘└────────────┬─────────────┘
+             │                           │
+┌──────────────────────────┐┌──────────────────────────┐
+│ Pipeline #0              ││ Pipeline #3              │
+│ GPU_SCAN (id=0)          ││ GPU_SCAN (id=3)          │
+└──────────────────────────┘└──────────────────────────┘
+
+[2026-12-09 02:02:21.446] [info] [sirius_engine.cpp:227] query 3 telemetry_query=01a258899584762792e45b4dfa2726a2
+[2026-12-09 02:02:21.447] [info] [sirius_scan_manager.cpp:1690] [sirius_scan_manager] cache summary: fs_cache: global[reads=0 hits=0 h2d=0 miss=0 evictions=0] last_cycle[reads=0 hits=0 h2d=0 miss=0 evictions=0]
+[2026-12-09 02:02:22.909] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 33033289728 bytes (monitor request #1)
+[2026-12-09 02:02:22.909] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.11 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:22.919] [warning] [downgrade_executor.cpp:837] [downgrade] [HOST:0] memory pressure but nothing could be released (cache chunks pinned by readers or loading, or memory held outside the repositories); retrying with back-off up to 1000 ms.
+[2026-12-09 02:02:22.929] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42947575808 bytes (monitor request #2)
+[2026-12-09 02:02:22.929] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.14 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:22.959] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42947575808 bytes (monitor request #3)
+[2026-12-09 02:02:22.959] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.09 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:23.009] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42947575808 bytes (monitor request #4)
+[2026-12-09 02:02:23.009] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.14 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:23.100] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42947575808 bytes (monitor request #5)
+[2026-12-09 02:02:23.100] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.12 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:23.271] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42947575808 bytes (monitor request #6)
+[2026-12-09 02:02:23.271] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.14 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:23.603] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #7)
+[2026-12-09 02:02:23.603] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.14 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:23.671] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.100.parquet (43800 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:23.671] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.100.parquet (24007 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:24.188] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.100.parquet (43800 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:24.188] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 741056000 bytes (706.73 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 4954790273 bytes (4725.26 MB), rescheduling task 9
+[2026-12-09 02:02:24.188] [warning] [gpu_pipeline_executor.cpp:496] GPU Pipeline Executor: reschedule (retry 1/100) for task 9 (original task 9), resuming from operator index 0: OOM at operator GPU_SCAN (index 0)
+[2026-12-09 02:02:24.234] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:24.234] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 2941498112 bytes (2805.23 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 4954675616 bytes (4725.15 MB), rescheduling task 8
+[2026-12-09 02:02:24.234] [warning] [gpu_pipeline_executor.cpp:496] GPU Pipeline Executor: reschedule (retry 1/100) for task 8 (original task 8), resuming from operator index 0: OOM at operator GPU_SCAN (index 0)
+[2026-12-09 02:02:24.257] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #8)
+[2026-12-09 02:02:24.257] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.30 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:02:24.264] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:24.264] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 2941810944 bytes (2805.53 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 2941498112 bytes (2805.23 MB), rescheduling task 10
+[2026-12-09 02:02:24.264] [warning] [gpu_pipeline_executor.cpp:496] GPU Pipeline Executor: reschedule (retry 1/100) for task 10 (original task 10), resuming from operator index 0: OOM at operator GPU_SCAN (index 0)
+[2026-12-09 02:02:24.313] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+--- excerpt: lines 204-209 cut (6 lines: 2 Pipeline 3 "OOM at operator", 2 Pipeline 3 "reschedule (retry k/100)", 2 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks") ---
+[2026-12-09 02:02:24.429] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 2941676288 bytes (2805.40 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 4954860218 bytes (4725.32 MB), rescheduling task 6
+--- excerpt: lines 211-259 cut (49 lines: 17 Pipeline 3 "reschedule (retry k/100)", 16 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 16 Pipeline 3 "OOM at operator") ---
+[2026-12-09 02:02:25.273] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #9)
+[2026-12-09 02:02:25.273] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.11 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 262-273 cut (12 lines: 4 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 4 Pipeline 3 "OOM at operator", 4 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:25.352] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.107.parquet (1005090 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+--- excerpt: lines 275-282 cut (8 lines: 5 rest_reactor "pinned staging exhausted", 1 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 1 Pipeline 3 "OOM at operator", 1 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:25.475] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.107.parquet (348229 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:25.475] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 741088512 bytes (706.76 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 2941888000 bytes (2805.60 MB), rescheduling task 34
+[2026-12-09 02:02:25.475] [warning] [gpu_pipeline_executor.cpp:496] GPU Pipeline Executor: reschedule (retry 1/100) for task 34 (original task 34), resuming from operator index 0: OOM at operator GPU_SCAN (index 0)
+[2026-12-09 02:02:25.508] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.107.parquet (695137 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+--- excerpt: lines 287-363 cut (77 lines: 24 rest_reactor "pinned staging exhausted", 18 Pipeline 3 "OOM at operator", 18 Pipeline 3 "reschedule (retry k/100)", 17 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc) ---
+[2026-12-09 02:02:26.289] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #10)
+[2026-12-09 02:02:26.289] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.16 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 366-460 cut (95 lines: 29 rest_reactor "pinned staging exhausted", 22 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 22 Pipeline 3 "OOM at operator", 22 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:27.304] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #11)
+[2026-12-09 02:02:27.305] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.25 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 463-556 cut (94 lines: 28 rest_reactor "pinned staging exhausted", 22 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 22 Pipeline 3 "OOM at operator", 22 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:28.320] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #12)
+[2026-12-09 02:02:28.320] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.13 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 559-650 cut (92 lines: 29 rest_reactor "pinned staging exhausted", 21 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 21 Pipeline 3 "OOM at operator", 21 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:29.336] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #13)
+[2026-12-09 02:02:29.336] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.12 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 653-743 cut (91 lines: 28 rest_reactor "pinned staging exhausted", 21 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 21 Pipeline 3 "OOM at operator", 21 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:30.351] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #14)
+[2026-12-09 02:02:30.352] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.11 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 746-841 cut (96 lines: 27 rest_reactor "pinned staging exhausted", 23 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 23 Pipeline 3 "OOM at operator", 23 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:31.367] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #15)
+[2026-12-09 02:02:31.367] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.11 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 844-940 cut (97 lines: 31 rest_reactor "pinned staging exhausted", 22 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 22 Pipeline 3 "OOM at operator", 22 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:32.383] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #16)
+[2026-12-09 02:02:32.383] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.11 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 943-1036 cut (94 lines: 28 rest_reactor "pinned staging exhausted", 22 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 22 Pipeline 3 "OOM at operator", 22 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:33.398] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #17)
+[2026-12-09 02:02:33.398] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.81.parquet (1021160 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:02:33.398] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.10 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 1040-1134 cut (95 lines: 29 rest_reactor "pinned staging exhausted", 22 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 22 Pipeline 3 "OOM at operator", 22 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:34.414] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #18)
+[2026-12-09 02:02:34.414] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.10 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 1137-1222 cut (86 lines: 26 rest_reactor "pinned staging exhausted", 20 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 20 Pipeline 3 "OOM at operator", 20 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:35.429] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #19)
+[2026-12-09 02:02:35.429] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.10 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 1225-1323 cut (99 lines: 30 rest_reactor "pinned staging exhausted", 23 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 23 Pipeline 3 "OOM at operator", 23 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:36.445] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #20)
+[2026-12-09 02:02:36.445] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.10 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 1326-1721 cut (396 lines: 171 rest_reactor "pinned staging exhausted", 75 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 75 Pipeline 3 "OOM at operator", 75 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:37.460] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #21)
+[2026-12-09 02:02:37.460] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.13 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 1724-2171 cut (448 lines: 205 rest_reactor "pinned staging exhausted", 81 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 81 Pipeline 3 "OOM at operator", 81 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:38.476] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #22)
+[2026-12-09 02:02:38.476] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.10 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2174-2369 cut (196 lines: 87 rest_reactor "pinned staging exhausted", 37 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 36 Pipeline 3 "OOM at operator", 36 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:38.953] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 741056000 bytes (706.73 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 9909580546 bytes (9450.51 MB), rescheduling task 462
+--- excerpt: lines 2371-2386 cut (16 lines: 6 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 5 Pipeline 3 "reschedule (retry k/100)", 5 Pipeline 3 "OOM at operator") ---
+[2026-12-09 02:02:39.158] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 2941676288 bytes (2805.40 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 9909720436 bytes (9450.65 MB), rescheduling task 467
+--- excerpt: lines 2388-2419 cut (32 lines: 12 Pipeline 3 "reschedule (retry k/100)", 10 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 10 Pipeline 3 "OOM at operator") ---
+[2026-12-09 02:02:39.491] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #23)
+[2026-12-09 02:02:39.491] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.11 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2422-2496 cut (75 lines: 19 Pipeline 3 "OOM at operator", 19 Pipeline 3 "reschedule (retry k/100)", 18 rest_reactor "pinned staging exhausted", 10 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 9 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc) ---
+[2026-12-09 02:02:40.507] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #24)
+[2026-12-09 02:02:40.507] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.21 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2499-2571 cut (73 lines: 22 rest_reactor "pinned staging exhausted", 17 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 17 Pipeline 3 "OOM at operator", 17 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:41.523] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #25)
+[2026-12-09 02:02:41.523] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.16 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2574-2643 cut (70 lines: 22 rest_reactor "pinned staging exhausted", 16 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 16 Pipeline 3 "OOM at operator", 16 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:42.539] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #26)
+[2026-12-09 02:02:42.539] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.18 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2646-2716 cut (71 lines: 20 rest_reactor "pinned staging exhausted", 17 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 17 Pipeline 3 "OOM at operator", 17 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:43.554] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #27)
+[2026-12-09 02:02:43.555] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.26 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2719-2787 cut (69 lines: 21 rest_reactor "pinned staging exhausted", 16 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 16 Pipeline 3 "OOM at operator", 16 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:44.570] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #28)
+[2026-12-09 02:02:44.570] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.16 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2790-2867 cut (78 lines: 24 rest_reactor "pinned staging exhausted", 18 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 18 Pipeline 3 "OOM at operator", 18 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:45.586] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #29)
+[2026-12-09 02:02:45.586] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.17 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2870-2941 cut (72 lines: 24 rest_reactor "pinned staging exhausted", 16 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 16 Pipeline 3 "OOM at operator", 16 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:46.602] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #30)
+[2026-12-09 02:02:46.602] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.16 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 2944-3017 cut (74 lines: 20 rest_reactor "pinned staging exhausted", 18 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 18 Pipeline 3 "OOM at operator", 18 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:47.618] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #31)
+[2026-12-09 02:02:47.618] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.16 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 3020-3089 cut (70 lines: 22 rest_reactor "pinned staging exhausted", 16 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 16 Pipeline 3 "OOM at operator", 16 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:48.633] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #32)
+[2026-12-09 02:02:48.634] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.40 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 3092-3161 cut (70 lines: 19 rest_reactor "pinned staging exhausted", 17 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 17 Pipeline 3 "OOM at operator", 17 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:02:49.649] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #33)
+[2026-12-09 02:02:49.649] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.17 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 3164-8926 cut (5763 lines: 2126 rest_reactor "pinned staging exhausted", 1181 Pipeline 3 "OOM at operator", 1181 Pipeline 3 "reschedule (retry k/100)", 1129 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 52 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 47 HOST:0 monitor downgrade request, 47 HOST:0 monitor "request done") ---
+[2026-12-09 02:03:38.362] [info] [gpu_pipeline_executor.cpp:341] [downgrade][reserve] pipeline 3 task 1830: needed 73677552352 bytes (shortfall 6000000768), downgrade freed 6000000000 bytes, reservation satisfied
+[2026-12-09 02:03:38.362] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.100.parquet (24007 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:03:38.363] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.100.parquet (43800 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:03:38.368] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #1)
+[2026-12-09 02:03:38.368] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.01 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:03:38.376] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.100.parquet (24007 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:03:38.376] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 741056000 bytes (706.73 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 73677552352 bytes (70264.39 MB), rescheduling task 1830
+[2026-12-09 02:03:38.376] [warning] [gpu_pipeline_executor.cpp:496] GPU Pipeline Executor: reschedule (retry 5/100) for task 1830 (original task 9), resuming from operator index 0: OOM at operator GPU_SCAN (index 0)
+[2026-12-09 02:03:38.401] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [HOST:0] memory pressure: requesting downgrade of 42949672960 bytes (monitor request #81)
+[2026-12-09 02:03:38.401] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [HOST:0] request done: 0 batches, 0 bytes in 0.08 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+--- excerpt: lines 8937-8942 cut (6 lines: 2 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks", 2 Pipeline 3 "OOM at operator", 2 Pipeline 3 "reschedule (retry k/100)") ---
+[2026-12-09 02:03:38.429] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #2)
+[2026-12-09 02:03:38.429] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:03:38.439] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #3)
+--- excerpt: lines 8946-121805 cut (112860 lines: 45306 GPU:0 monitor "request done", 45305 GPU:0 monitor downgrade request, 7042 rest_reactor "pinned staging exhausted", 4727 Pipeline 3 "OOM at operator", 4727 Pipeline 3 "reschedule (retry k/100)", 4442 Pipeline 3 GPU_SCAN "threw" on a wrapped staging bad_alloc, 513 HOST:0 monitor downgrade request, 513 HOST:0 monitor "request done", 285 Pipeline 3 GPU_SCAN "threw" on "Not enough free blocks") ---
+[2026-12-09 02:12:19.783] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45309)
+[2026-12-09 02:12:19.783] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.793] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45310)
+[2026-12-09 02:12:19.793] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.803] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45311)
+[2026-12-09 02:12:19.803] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.813] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45312)
+[2026-12-09 02:12:19.813] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.823] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45313)
+[2026-12-09 02:12:19.823] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.833] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45314)
+[2026-12-09 02:12:19.833] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.843] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45315)
+[2026-12-09 02:12:19.843] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.853] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45316)
+[2026-12-09 02:12:19.853] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.863] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45317)
+[2026-12-09 02:12:19.863] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.873] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45318)
+[2026-12-09 02:12:19.873] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.883] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45319)
+[2026-12-09 02:12:19.883] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.894] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45320)
+[2026-12-09 02:12:19.894] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.904] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45321)
+[2026-12-09 02:12:19.904] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.908] [warning] [gpu_pipeline_task.cpp:307] Pipeline 3: GPU_SCAN (id=3) threw during input materialization or execute: std::bad_alloc: out_of_memory: rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.78.parquet (43482 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:12:19.908] [warning] [gpu_pipeline_task.cpp:591] Pipeline 3: OOM at operator GPU_SCAN (id=3, index 0/1), requested 0 bytes (0.00 MB), global usage 0 bytes (0.00 MB), peak allocated 741116160 bytes (706.78 MB), bytes to materialize input 0 bytes (0.00 MB), reservation 73677552352 bytes (70264.39 MB), rescheduling task 6560
+[2026-12-09 02:12:19.908] [warning] [gpu_pipeline_executor.cpp:496] GPU Pipeline Executor: reschedule (retry 15/100) for task 6560 (original task 177), resuming from operator index 0: OOM at operator GPU_SCAN (index 0)
+[2026-12-09 02:12:19.909] [error] [rest_reactor.cpp:1300] [cucascade] rest_reactor: pinned staging exhausted for <bucket>/datasets/tpch_sf10000_regenerated/orders/part.77.parquet (43674 bytes): std::bad_alloc: out_of_memory: Not enough free blocks available in fixed_size_host_memory_resource. total_bytes: 1048576, upstream_tracked_bytes: 1048576, only 10240 free blocks available from 1 requested blocks.
+[2026-12-09 02:12:19.914] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45322)
+[2026-12-09 02:12:19.914] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.924] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45323)
+[2026-12-09 02:12:19.924] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.934] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45324)
+[2026-12-09 02:12:19.934] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.944] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45325)
+[2026-12-09 02:12:19.944] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request done: 0 batches, 0 bytes in 0.00 ms (0.0 MB/s), satisfied=false | to_host: 0/0 batches/bytes, to_disk: 0/0 batches/bytes
+[2026-12-09 02:12:19.954] [info] [downgrade_executor.cpp:879] [downgrade][monitor] [GPU:0] memory pressure: requesting downgrade of 21669868339 bytes (monitor request #45326)
+[2026-12-09 02:12:19.954] [info] [downgrade_executor.cpp:682] [downgrade][monitor] [GPU:0] request

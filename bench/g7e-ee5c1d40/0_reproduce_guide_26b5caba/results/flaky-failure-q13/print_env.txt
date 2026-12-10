@@ -1,0 +1,605 @@
+
+WARNING: Missing build tools (not required to run Sirius): clang
+
+NOTE:    Optional tools not found: rustc cargo
+<details><summary>Click here to see environment details</summary><pre>
+
+     ***git***
+     commit ee5c1d4086ed4c5bd85fedd6d46c627987730ca3 (HEAD)
+     Date:   Tue Dec 8 19:14:05 2026 +0000
+
+     refactor(transparent): share CPU fallback rules during prepare (#2837)
+
+     When a transparent `SELECT` fails during replanning or GPU plan
+     validation, Sirius checks whether DuckDB may run it on the CPU. Both
+     failure paths now call the same helper. It preserves cancellation, the
+     session's fallback setting, scan-specific replay restrictions and the
+     existing counters and logs.
+
+     If DuckDB cannot produce a logical plan for an unresolved parameter,
+     Sirius now handles that failure before calling the optimizer. The
+     regression test exercises parameterized `read_csv` and `range` with
+     fallback enabled and disabled.
+
+     GPU scan validation is a separate, independent change in #2909.
+
+     Refs #530.
+     ***git submodules***
+     -bcfccda6e35b50f356df99c2baae16204901ede3 .claude/claude-tools
+     672f02e97e0662d38258fc40380cf726248dd673 cucascade (672f02e)
+     8d78114e90a53823803660bf821f6073ac87da8c duckdb (8d78114e)
+     -ad35a140c7fd0b842f18c23300bac581f7d04326 experimental/doris/doris
+     -7daed0be6bf1f4d64b25554c72de7d9319a35dd7 experimental/starrocks/brpc
+     -8a8e18642450fba09149c8a3f149abefa043c2b7 experimental/starrocks/starrocks
+     8d78114e90a53823803660bf821f6073ac87da8c sirius-duckdb/duckdb (8d78114e)
+     55e9f697b4fb70f357cc1bd4d1893cbf217ee359 sirius-duckdb/extension-ci-tools (55e9f69)
+     -cd61e1e26a038e82d6550a3ebbe0fbbfe7da78e3 sirius-duckdb/vcpkg
+     922489d3c8c77140b189ad3847554de141378b04 substrait (922489d)
+     -d8cdaa33fda8df955cc76ef58a280f68f4cd43fa substrait/duckdb
+     -72e76e99cd7fee45a99739cd118ec2db64e034ec substrait/extension-ci-tools
+     -29844f1b58a666f36493c27def553854e81328a7 substrait/substrait
+
+     ***OS information***
+     Amazon Linux release 2023.12.20261119 (Amazon Linux)
+     NAME="Amazon Linux"
+     VERSION="2023"
+     ID="amzn"
+     ID_LIKE="fedora"
+     VERSION_ID="2023"
+     PLATFORM_ID="platform:al2023"
+     PRETTY_NAME="Amazon Linux 2023.12.20261119"
+     ANSI_COLOR="0;33"
+     CPE_NAME="cpe:2.3:o:amazon:amazon_linux:2023"
+     HOME_URL="https://aws.amazon.com/linux/amazon-linux-2023/"
+     DOCUMENTATION_URL="https://docs.aws.amazon.com/linux/"
+     SUPPORT_URL="https://aws.amazon.com/premiumsupport/"
+     BUG_REPORT_URL="https://github.com/amazonlinux/amazon-linux-2023"
+     VENDOR_NAME="AWS"
+     VENDOR_URL="https://aws.amazon.com/"
+     SUPPORT_END="2029-06-30"
+     Amazon Linux release 2023.12.20261119 (Amazon Linux)
+     Linux <hostname> 6.12.115-140.210.amzn2023.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Nov 11 00:39:58 UTC 2026 x86_64 x86_64 x86_64 GNU/Linux
+
+     ***GPU information & topology***
+     Wed Dec  9 20:49:58 2026
+     +-----------------------------------------------------------------------------------------+
+     | NVIDIA-SMI 595.112.07             Driver Version: 595.112.07     CUDA Version: 13.2     |
+     +-----------------------------------------+------------------------+----------------------+
+     | GPU  Name                 Persistence-M | Bus-Id          Disp.A | Volatile Uncorr. ECC |
+     | Fan  Temp   Perf          Pwr:Usage/Cap |           Memory-Usage | GPU-Util  Compute M. |
+     |                                         |                        |               MIG M. |
+     |=========================================+========================+======================|
+     |   0  NVIDIA RTX PRO 6000 Blac...    On  |   00000000:30:00.0 Off |                    0 |
+     | N/A   23C    P8             29W /  600W |       0MiB /  97887MiB |      0%      Default |
+     |                                         |                        |             Disabled |
+     +-----------------------------------------+------------------------+----------------------+
+
+     +-----------------------------------------------------------------------------------------+
+     | Processes:                                                                              |
+     |  GPU   GI   CI              PID   Type   Process name                        GPU Memory |
+     |        ID   ID                                                               Usage      |
+     |=========================================================================================|
+     |  No running processes found                                                             |
+     +-----------------------------------------------------------------------------------------+
+     GPU0	CPU Affinity	NUMA Affinity	GPU NUMA ID
+     GPU0	 X 	0-31	0		N/A
+
+     Legend:
+
+     X    = Self
+     SYS  = Connection traversing PCIe as well as the SMP interconnect between NUMA nodes (e.g., QPI/UPI)
+     NODE = Connection traversing PCIe as well as the interconnect between PCIe Host Bridges within a NUMA node
+     PHB  = Connection traversing PCIe as well as a PCIe Host Bridge (typically the CPU)
+     PXB  = Connection traversing multiple PCIe bridges (without traversing the PCIe Host Bridge)
+     PIX  = Connection traversing at most a single PCIe bridge
+     NV#  = Connection traversing a bonded set of # NVLinks
+
+     ***CPU***
+     Architecture:                            x86_64
+     CPU op-mode(s):                          32-bit, 64-bit
+     Address sizes:                           46 bits physical, 48 bits virtual
+     Byte Order:                              Little Endian
+     CPU(s):                                  32
+     On-line CPU(s) list:                     0-31
+     Vendor ID:                               GenuineIntel
+     Model name:                              Intel(R) Xeon(R) Platinum 8559C
+     CPU family:                              6
+     Model:                                   207
+     Thread(s) per core:                      2
+     Core(s) per socket:                      16
+     Socket(s):                               1
+     Stepping:                                2
+     BogoMIPS:                                4800.00
+     Flags:                                   fpu vme de pse tsc msr pae mce cx8 apic sep mtrr pge mca cmov pat pse36 clflush mmx fxsr sse sse2 ss ht syscall nx pdpe1gb rdtscp lm constant_tsc arch_perfmon rep_good nopl xtopology nonstop_tsc cpuid aperfmperf tsc_known_freq pni pclmulqdq monitor ssse3 fma cx16 pdcm pcid sse4_1 sse4_2 x2apic movbe popcnt tsc_deadline_timer aes xsave avx f16c rdrand hypervisor lahf_lm abm 3dnowprefetch cpuid_fault ssbd ibrs ibpb stibp ibrs_enhanced fsgsbase tsc_adjust bmi1 avx2 smep bmi2 erms invpcid avx512f avx512dq rdseed adx smap avx512ifma clflushopt clwb avx512cd sha_ni avx512bw avx512vl xsaveopt xsavec xgetbv1 xsaves avx_vnni avx512_bf16 wbnoinvd ida arat avx512vbmi umip pku ospke waitpkg avx512_vbmi2 gfni vaes vpclmulqdq avx512_vnni avx512_bitalg tme avx512_vpopcntdq rdpid cldemote movdiri movdir64b md_clear serialize amx_bf16 avx512_fp16 amx_tile amx_int8 flush_l1d arch_capabilities
+     Hypervisor vendor:                       KVM
+     Virtualization type:                     full
+     L1d cache:                               768 KiB (16 instances)
+     L1i cache:                               512 KiB (16 instances)
+     L2 cache:                                32 MiB (16 instances)
+     L3 cache:                                320 MiB (1 instance)
+     NUMA node(s):                            1
+     NUMA node0 CPU(s):                       0-31
+     Vulnerability Gather data sampling:      Not affected
+     Vulnerability Indirect target selection: Not affected
+     Vulnerability Itlb multihit:             Not affected
+     Vulnerability L1tf:                      Not affected
+     Vulnerability Mds:                       Not affected
+     Vulnerability Meltdown:                  Not affected
+     Vulnerability Mmio stale data:           Not affected
+     Vulnerability Reg file data sampling:    Not affected
+     Vulnerability Retbleed:                  Not affected
+     Vulnerability Spec rstack overflow:      Not affected
+     Vulnerability Spec store bypass:         Mitigation; Speculative Store Bypass disabled via prctl
+     Vulnerability Spectre v1:                Mitigation; usercopy/swapgs barriers and __user pointer sanitization
+     Vulnerability Spectre v2:                Mitigation; Enhanced / Automatic IBRS; IBPB conditional; PBRSB-eIBRS SW sequence; BHI BHI_DIS_S
+     Vulnerability Srbds:                     Not affected
+     Vulnerability Tsa:                       Not affected
+     Vulnerability Tsx async abort:           Not affected
+     Vulnerability Vmscape:                   Not affected
+
+     ***CMake***
+     /usr/bin/cmake
+     cmake version 3.22.2
+
+     CMake suite maintained and supported by Kitware (kitware.com/cmake).
+
+     ***g++***
+     /usr/bin/g++
+     g++ (GCC) 11.5.0 20240719 (Red Hat 11.5.0-5)
+     Copyright (C) 2021 Free Software Foundation, Inc.
+     This is free software; see the source for copying conditions.  There is NO
+     warranty; not even for MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.
+
+
+     ***clang***
+     clang not found
+
+     ***nvcc***
+     /usr/local/cuda-13.2/bin/nvcc
+     nvcc: NVIDIA (R) Cuda compiler driver
+     Copyright (c) 2005-2026 NVIDIA Corporation
+     Built on Mon_Mar_02_09:52:23_PM_PST_2026
+     Cuda compilation tools, release 13.2, V13.2.51
+     Build cuda_13.2.r13.2/compiler.37434383_0
+
+     ***Rust***
+     rustc not found
+
+     cargo not found
+
+     ***pixi***
+     /home/ec2-user/.pixi/bin/pixi
+     pixi 0.86.0
+
+     ***DuckDB***
+     v2.0.1 (Cyanoptera) 8d78114e90
+
+     ***Sirius build type***
+     release build present
+
+     ***Environment variables***
+     PATH                            : /home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ec2-user/.duckdb/cli/latest:/home/ec2-user/.pixi/bin:/opt/amazon/openmpi/bin/:/opt/amazon/efa/bin/:/usr/local/cuda-13.2/bin:/usr/local/cuda-13.2/include:/usr/libexec/gcc/x86_64-amazon-linux/11:/opt/aws/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ec2-user/.duckdb/cli/latest:/home/ec2-user/.pixi/bin:/home/linuxbrew/.linuxbrew/bin:/home/linuxbrew/.linuxbrew/sbin:/home/ec2-user/.pixi/bin:/home/ec2-user/.local/bin:/home/ec2-user/bin:/opt/amazon/openmpi/bin/:/opt/amazon/efa/bin/:/usr/share/Modules/bin:/usr/local/cuda-13.2/bin:/usr/local/cuda-13.2/include:/usr/libexec/gcc/x86_64-amazon-linux/11:/opt/aws/bin:/usr/local/bin:/usr/bin:/usr/local/sbin:/usr/sbin
+     LD_LIBRARY_PATH                 : /usr/local/cuda-13.2/lib:/usr/local/cuda-13.2/lib64:/usr/local/cuda-13.2:/usr/local/cuda-13.2/targets/x86_64-linux/lib/:/usr/local/cuda-13.2/extras/CUPTI/lib64:/opt/amazon/openmpi/lib64:/opt/amazon/efa/lib64:/opt/amazon/ofi-nccl/lib64:/usr/local/lib:/usr/lib:/lib:/usr/local/cuda-13.2/lib:/usr/local/cuda-13.2/lib64:/usr/local/cuda-13.2:/usr/local/cuda-13.2/targets/x86_64-linux/lib/:/usr/local/cuda-13.2/extras/CUPTI/lib64:/opt/amazon/openmpi/lib64:/opt/amazon/efa/lib64:/opt/amazon/ofi-nccl/lib64:/usr/local/lib:/usr/lib:/lib
+     CUDA_VISIBLE_DEVICES            :
+     CUDA_CACHE_PATH                 :
+
+     ***pixi info***
+     System
+     ------------
+     Pixi version: 0.86.0
+     TLS backend: rustls
+     Platform: linux-64
+     Virtual packages: __unix=0=0
+     : __linux=6.12.115=0
+     : __glibc=2.34=0
+     : __cuda=13.2=0
+     : __cuda_arch=12.0=0
+     : __archspec=1=sapphirerapids
+     Cache dir: /home/ec2-user/.cache/rattler/cache
+     Auth storage: /home/ec2-user/.rattler/credentials.json
+     Config locations: No config files found
+
+     Global
+     ------------
+     Bin dir: /home/ec2-user/.pixi/bin
+     Environment dir: /home/ec2-user/.pixi/envs
+     Manifest dir: /home/ec2-user/.pixi/manifests/pixi-global.toml
+     TLS root certs: webpki (default)
+
+     Workspace
+     ------------
+     Name: sirius
+     Manifest file: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/pixi.toml
+     Last updated: 08-12-2026 21:21:45
+     TLS root certs: webpki (default)
+
+     Environments
+     ------------
+     Environment: default
+     Features: dev-libs, cuda13, default
+     Channels: rapidsai, conda-forge
+     Dependency count: 54
+     Dependencies: asio, catch2, librmm, libcurand-dev, yaml-cpp, libabseil, libutf8proc, duckdb, spdlog, sqlite, rust-src, liburing, meson, openssl, xxhash, libcurl, tomlplusplus, ucx, pnpm, python, pyarrow, seaweedfs, liblzma-devel, jansson, snappy, fastavro, mlir, libnvjitlink-dev, cuda-version, libcudf, libcuvs, bc, cmake, cuda-nvcc, cuda-nvml-dev, cxx-compiler, git, make, ninja, sccache, unzip, clang, wget, pre-commit, identify, clang-tools, llvm-tools, lld, pkg-config, mold, rust, cuda-nvrtc-dev, croaring, boto3
+     PyPI Dependencies: pyiceberg, pyroaring, rumdl
+     Target platforms: linux-aarch64-cuda13 (cuda=13), linux-64-cuda13 (cuda=13)
+     Selected platform: linux-64-cuda13 (cuda=13)
+     Selection source: installed
+     Resolved platform: linux-64 (cuda=13, archspec=x86_64, glibc=2.28, linux=4.18, __unix)
+     Minimum platform: linux-64 (__glibc >=2.17,<3.0.a0, __glibc >=2.28, __glibc >=2.28,<3.0.a0, __unix; constrains: __cuda >=13, __glibc >=2.17)
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/default
+     Tasks: test-scripts, fuzz-test, fuzz, test-gateway, duckdb, clang-tidy, sirius-gateway, quent, build-distributed-tests, sirius-node, test-distributed, clion-env, build-distributed, sirius-client, test-distributed-sql
+
+     Environment: cuda12
+     Features: dev-libs, cuda12, default
+     Channels: rapidsai, conda-forge
+     Dependency count: 54
+     Dependencies: asio, catch2, librmm, libcurand-dev, yaml-cpp, libabseil, libutf8proc, duckdb, spdlog, sqlite, rust-src, liburing, meson, openssl, xxhash, libcurl, tomlplusplus, ucx, pnpm, python, pyarrow, seaweedfs, liblzma-devel, jansson, snappy, fastavro, mlir, libnvjitlink-dev, cuda-version, libcudf, libcuvs, bc, cmake, cuda-nvcc, cuda-nvml-dev, cxx-compiler, git, make, ninja, sccache, unzip, clang, wget, pre-commit, identify, clang-tools, llvm-tools, lld, pkg-config, mold, rust, cuda-nvrtc-dev, croaring, boto3
+     PyPI Dependencies: pyiceberg, pyroaring, rumdl
+     Target platforms: linux-64-cuda12 (cuda=12), linux-aarch64-cuda12 (cuda=12)
+     Selected platform: linux-64-cuda12 (cuda=12)
+     Selection source: host match
+     Minimum platform: available after `pixi install`
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/cuda12
+     Tasks: test-scripts, fuzz-test, fuzz, test-gateway, duckdb, clang-tidy, sirius-gateway, quent, build-distributed-tests, sirius-node, test-distributed, clion-env, build-distributed, sirius-client, test-distributed-sql
+
+     Environment: vcpkg
+     Features: vcpkg, cuda13, default
+     Channels: rapidsai, conda-forge
+     Dependency count: 36
+     Dependencies: autoconf, automake, awscli, bison, libnvjitlink-dev, cuda-nvrtc-dev, libcurand-dev, flex, libtool, patchelf, zip, cuda-version, libcudf, libcuvs, bc, cmake, cuda-nvcc, cuda-nvml-dev, cxx-compiler, git, make, ninja, sccache, unzip, clang, wget, pre-commit, identify, clang-tools, llvm-tools, lld, pkg-config, mold, rust, croaring, boto3
+     PyPI Dependencies: rumdl
+     Target platforms: linux-64-cuda13 (cuda=13), linux-aarch64-cuda13 (cuda=13)
+     Selected platform: linux-64-cuda13 (cuda=13)
+     Selection source: host match
+     Minimum platform: available after `pixi install`
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/vcpkg
+     Tasks: test-scripts, fuzz-test, fuzz, test-gateway, duckdb, clang-tidy, sirius-gateway, quent, build-distributed-tests, sirius-node, test-distributed, clion-env, build-distributed, sirius-client, test-distributed-sql
+
+     Environment: vcpkg-cuda12
+     Features: vcpkg, cuda12, default
+     Channels: rapidsai, conda-forge
+     Dependency count: 36
+     Dependencies: autoconf, automake, awscli, bison, libnvjitlink-dev, cuda-nvrtc-dev, libcurand-dev, flex, libtool, patchelf, zip, cuda-version, libcudf, libcuvs, bc, cmake, cuda-nvcc, cuda-nvml-dev, cxx-compiler, git, make, ninja, sccache, unzip, clang, wget, pre-commit, identify, clang-tools, llvm-tools, lld, pkg-config, mold, rust, croaring, boto3
+     PyPI Dependencies: rumdl
+     Target platforms: linux-64-cuda12 (cuda=12), linux-aarch64-cuda12 (cuda=12)
+     Selected platform: linux-64-cuda12 (cuda=12)
+     Selection source: host match
+     Minimum platform: available after `pixi install`
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/vcpkg-cuda12
+     Tasks: test-scripts, fuzz-test, fuzz, test-gateway, duckdb, clang-tidy, sirius-gateway, quent, build-distributed-tests, sirius-node, test-distributed, clion-env, build-distributed, sirius-client, test-distributed-sql
+
+     Environment: nightly-runner
+     Features: nightly-runner
+     Channels: rapidsai, conda-forge
+     Dependency count: 1
+     Dependencies: pixi
+     Target platforms: linux-64-cuda13 (cuda=13), linux-aarch64-cuda13 (cuda=13)
+     Selected platform: linux-64-cuda13 (cuda=13)
+     Selection source: host match
+     Minimum platform: available after `pixi install`
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/nightly-runner
+     Tasks: nightly-run, nightly-shell
+
+     Environment: docs
+     Features: docs
+     Channels: rapidsai, conda-forge
+     Dependency count: 5
+     Dependencies: coreutils, curl, cxx-compiler, doxygen, rust
+     Target platforms: linux-64, osx-arm64, linux-aarch64
+     Selected platform: linux-64
+     Selection source: host match
+     Minimum platform: available after `pixi install`
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/docs
+     Tasks: docs-cpp, docs-rust, docs-c, docs-theme, docs
+
+     Environment: bindings
+     Features: bindings
+     Channels: rapidsai, conda-forge
+     Dependency count: 3
+     Dependencies: clang, libclang, rust
+     Target platforms: linux-aarch64, linux-64
+     Selected platform: linux-64
+     Selection source: host match
+     Minimum platform: available after `pixi install`
+     Prefix location: /mnt/sirius-data/worktrees/pin-ee5c1d40-main-20261208/.pixi/envs/bindings
+     Tasks: generate-bindings
+
+
+
+     ***pixi list***
+     Name                               Version       Build                                          Size  Kind   Source
+     _openmp_mutex                      4.5           20_gnu                                    28.27 KiB  conda  https://conda.anaconda.org/conda-forge
+     _python_abi3_support               1.0           hd8ed1ab_3                                 7.95 KiB  conda  https://conda.anaconda.org/conda-forge
+     annotated_types                    0.8.0                                                   35.50 KiB  pypi   https://pypi.org/simple
+     asio                               1.39.0        h883c919_0                               542.59 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-auth                         0.10.4        hb7a77c6_1                               131.91 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-cal                          0.9.14        h2aa3ae6_4                                55.42 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-common                       0.14.2        hb03c661_0                               240.49 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-compression                  0.3.2         h720e601_4                                21.78 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-event-stream                 0.7.1         h6ffeea8_4                                58.24 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-http                         0.11.0        h38ae05a_4                               225.87 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-io                           0.27.3        h6f4d18d_1                               178.81 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-mqtt                         0.16.0        h21f4ec5_2                               219.66 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-s3                           0.12.8        h46fcd08_1                               152.51 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-c-sdkutils                     0.2.7         h720e601_2                                66.91 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-checksums                      0.2.10        h720e601_4                                99.52 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-crt-cpp                        0.40.1        h102d43b_3                               406.64 KiB  conda  https://conda.anaconda.org/conda-forge
+     aws-sdk-cpp                        1.11.833      hc7390e0_9                                 3.24 MiB  conda  https://conda.anaconda.org/conda-forge
+     azure-core-cpp                     1.16.3        h206d751_0                               340.96 KiB  conda  https://conda.anaconda.org/conda-forge
+     azure-identity-cpp                 1.13.3        h71f81a8_2                               244.86 KiB  conda  https://conda.anaconda.org/conda-forge
+     azure-storage-blobs-cpp            12.18.0       h74b55db_1                               575.89 KiB  conda  https://conda.anaconda.org/conda-forge
+     azure-storage-common-cpp           12.14.0       hf596fc9_1                               155.66 KiB  conda  https://conda.anaconda.org/conda-forge
+     azure-storage-files-datalake-cpp   12.16.0       h1f05bef_1                               301.46 KiB  conda  https://conda.anaconda.org/conda-forge
+     bc                                 1.07.1        h7f98852_0                               100.29 KiB  conda  https://conda.anaconda.org/conda-forge
+     binutils                           2.46.1        default_h4852527_103                      34.54 KiB  conda  https://conda.anaconda.org/conda-forge
+     binutils_impl_linux-64             2.46.1        default_hfdba357_103                       3.53 MiB  conda  https://conda.anaconda.org/conda-forge
+     binutils_linux-64                  2.46.1        default_h4852527_103                      35.48 KiB  conda  https://conda.anaconda.org/conda-forge
+     boto3                              1.44.1        pyhd8ed1ab_0                              86.93 KiB  conda  https://conda.anaconda.org/conda-forge
+     botocore                           1.44.2        pyhd8ed1ab_0                               8.97 MiB  conda  https://conda.anaconda.org/conda-forge
+     bzip2                              1.0.8         hda65f42_10                              251.77 KiB  conda  https://conda.anaconda.org/conda-forge
+     c-ares                             1.34.9        hebe6cf0_0                               228.28 KiB  conda  https://conda.anaconda.org/conda-forge
+     ca-certificates                    2026.10.23    hbd8a1cb_0                               127.01 KiB  conda  https://conda.anaconda.org/conda-forge
+     cachetools                         8.0.0                                                   69.32 KiB  pypi   https://pypi.org/simple
+     catch2                             3.16.1        h4dbf13b_0                               659.38 KiB  conda  https://conda.anaconda.org/conda-forge
+     certifi                            2026.10.23                                             238.89 KiB  pypi   https://pypi.org/simple
+     cffi                               2.1.1         py314h8d76f0c_3                          300.06 KiB  conda  https://conda.anaconda.org/conda-forge
+     cfgv                               3.5.0         pyhd8ed1ab_0                              13.27 KiB  conda  https://conda.anaconda.org/conda-forge
+     charset_normalizer                 3.5.2                                                  742.37 KiB  pypi   https://pypi.org/simple
+     clang                              22.1.8        default_cfg_hb358da0_11                   33.19 KiB  conda  https://conda.anaconda.org/conda-forge
+     clang-22                           22.1.8        default_h652e77c_11                      920.40 KiB  conda  https://conda.anaconda.org/conda-forge
+     clang-format                       22.1.8        default_h0c12a12_11                       32.80 KiB  conda  https://conda.anaconda.org/conda-forge
+     clang-format-22                    22.1.8        default_h0acdd01_11                       74.17 KiB  conda  https://conda.anaconda.org/conda-forge
+     clang-scan-deps                    22.1.8        default_h0acdd01_11                      110.10 KiB  conda  https://conda.anaconda.org/conda-forge
+     clang-tools                        22.1.8        default_ha96978a_11                       11.33 MiB  conda  https://conda.anaconda.org/conda-forge
+     clang_impl_linux-64                22.1.8        default_h44b1ba6_11                       32.78 KiB  conda  https://conda.anaconda.org/conda-forge
+     click                              8.5.1                                                  439.30 KiB  pypi   https://pypi.org/simple
+     cmake                              4.4.4         hff7ac6b_0                                24.87 MiB  conda  https://conda.anaconda.org/conda-forge
+     compiler-rt                        22.1.8        ha770c72_2                                16.25 KiB  conda  https://conda.anaconda.org/conda-forge
+     compiler-rt22                      22.1.8        h7148c6a_2                               113.08 KiB  conda  https://conda.anaconda.org/conda-forge
+     compiler-rt22_linux-64             22.1.8        h0e38de2_2                                44.20 MiB  conda  https://conda.anaconda.org/conda-forge
+     compiler-rt_linux-64               22.1.8        ha770c72_2                                16.27 KiB  conda  https://conda.anaconda.org/conda-forge
+     conda-gcc-specs                    15.3.0        h8846f6e_7                                31.99 KiB  conda  https://conda.anaconda.org/conda-forge
+     cpython                            3.14.10       py314hd8ed1ab_100                         50.85 KiB  conda  https://conda.anaconda.org/conda-forge
+     croaring                           4.4.2         hecca717_0                               232.29 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-bindings                      13.4.4        py314hf3b331d_1                            5.07 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cccl_linux-64                 13.3.5.0.6    ha770c72_0                                 1.68 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-core                          1.2.2         cuda13_py314h85ed7fe_1                     2.20 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-crt-dev_linux-64              13.5.37       ha770c72_0                               124.89 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-crt-tools                     13.5.37       ha770c72_0                                34.49 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cudart                        13.5.37       h393e864_0                                27.31 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cudart-dev                    13.5.37       h393e864_0                                27.85 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cudart-dev_linux-64           13.5.37       h528332f_0                               414.82 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cudart-static                 13.5.37       h393e864_0                                27.27 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cudart-static_linux-64        13.5.37       h528332f_0                                 1.17 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-cudart_linux-64               13.5.37       h528332f_0                               212.50 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-driver-dev_linux-64           13.5.37       h528332f_0                                42.27 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvcc                          13.5.37       hcdd1206_0                                25.74 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvcc-dev_linux-64             13.5.37       he91c749_0                                33.51 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvcc-impl                     13.5.37       h376f20c_0                                32.33 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvcc-tools                    13.5.37       hecca717_0                                34.41 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvcc_linux-64                 13.5.37       h84dd516_0                                28.05 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvml-dev                      13.5.37       h0cf1943_0                               171.49 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvrtc                         13.5.37       h393e864_0                                41.89 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvrtc-dev                     13.5.37       h393e864_0                                42.07 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvvm-dev_linux-64             13.5.37       ha770c72_0                                32.40 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvvm-impl                     13.5.37       hb03c661_0                                23.58 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-nvvm-tools                    13.5.37       hb03c661_0                                29.83 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-pathfinder                    1.8.4         pyh5ded981_0                              52.01 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-profiler-api                  13.5.25       h7938cbb_0                                24.44 KiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-sanitizer-api                 13.5.25       h0cf1943_0                                 9.88 MiB  conda  https://conda.anaconda.org/conda-forge
+     cuda-version                       13.5          h3499c3b_3                                20.86 KiB  conda  https://conda.anaconda.org/conda-forge
+     cxx-compiler                       2.0.0         hdab9b82_0                                 6.81 KiB  conda  https://conda.anaconda.org/conda-forge
+     distlib                            0.4.4         pyh5ded981_0                             298.09 KiB  conda  https://conda.anaconda.org/conda-forge
+     dlpack                             0.8           h59595ed_3                                14.74 KiB  conda  https://conda.anaconda.org/conda-forge
+     duckdb                             2.0.1         he730653_0                                 7.98 KiB  conda  https://conda.anaconda.org/conda-forge
+     fastavro                           1.13.1        py314hfe1a184_0                          568.11 KiB  conda  https://conda.anaconda.org/conda-forge
+     filelock                           4.2.4         pyhd8ed1ab_0                             120.65 KiB  conda  https://conda.anaconda.org/conda-forge
+     fmt                                12.1.0        h76c4fd7_1                               194.41 KiB  conda  https://conda.anaconda.org/conda-forge
+     fsspec                             2026.9.0                                               791.58 KiB  pypi   https://pypi.org/simple
+     gcc                                15.3.0        hc6a0c74_7                                28.93 KiB  conda  https://conda.anaconda.org/conda-forge
+     gcc_impl_linux-64                  15.3.0        h6ad849d_7                                79.97 MiB  conda  https://conda.anaconda.org/conda-forge
+     gcc_linux-64                       15.3.0        h7df7c86_2                                29.65 KiB  conda  https://conda.anaconda.org/conda-forge
+     gflags                             2.3.1         h54a6638_0                               127.92 KiB  conda  https://conda.anaconda.org/conda-forge
+     git                                2.56.0        pl5440hd619e0c_1                          12.40 MiB  conda  https://conda.anaconda.org/conda-forge
+     glog                               0.7.1         hb7133d2_1                               145.54 KiB  conda  https://conda.anaconda.org/conda-forge
+     gxx                                15.3.0        hc6a0c74_7                                28.23 KiB  conda  https://conda.anaconda.org/conda-forge
+     gxx_impl_linux-64                  15.3.0        h90d9265_7                                16.24 MiB  conda  https://conda.anaconda.org/conda-forge
+     gxx_linux-64                       15.3.0        h39dd401_2                                28.10 KiB  conda  https://conda.anaconda.org/conda-forge
+     icu                                78.3          py310h44b86e0_2                           13.79 MiB  conda  https://conda.anaconda.org/conda-forge
+     identify                           2.6.20        pyhd8ed1ab_0                              77.91 KiB  conda  https://conda.anaconda.org/conda-forge
+     idna                               3.20                                                   334.07 KiB  pypi   https://pypi.org/simple
+     jansson                            2.15.1        h280c20c_0                                67.39 KiB  conda  https://conda.anaconda.org/conda-forge
+     jmespath                           1.1.0         pyhcf101f3_1                              25.34 KiB  conda  https://conda.anaconda.org/conda-forge
+     kernel-headers_linux-64            4.18.0        he073ed8_9                                 1.22 MiB  conda  https://conda.anaconda.org/conda-forge
+     keyutils                           1.6.3         h7cc23a3_1                               132.12 KiB  conda  https://conda.anaconda.org/conda-forge
+     krb5                               1.22.2        hbc21106_2                                 1.33 MiB  conda  https://conda.anaconda.org/conda-forge
+     ld_impl_linux-64                   2.46.1        default_hbd61a6d_103                     724.72 KiB  conda  https://conda.anaconda.org/conda-forge
+     libabseil                          20260526.0    cxx17_h0dc7533_3                           1.37 MiB  conda  https://conda.anaconda.org/conda-forge
+     libarrow                           25.0.0        hcc2f0d9_4_cpu                             6.29 MiB  conda  https://conda.anaconda.org/conda-forge
+     libarrow-acero                     25.0.0        h635bf11_4_cpu                           576.70 KiB  conda  https://conda.anaconda.org/conda-forge
+     libarrow-compute                   25.0.0        h53684a4_4_cpu                             2.84 MiB  conda  https://conda.anaconda.org/conda-forge
+     libarrow-dataset                   25.0.0        h635bf11_4_cpu                           577.28 KiB  conda  https://conda.anaconda.org/conda-forge
+     libarrow-substrait                 25.0.0        h66fbfdd_4_cpu                           488.53 KiB  conda  https://conda.anaconda.org/conda-forge
+     libblas                            3.11.0        11_h4a7cf45_openblas                      17.82 KiB  conda  https://conda.anaconda.org/conda-forge
+     libbrotlicommon                    1.2.1         h39a168f_0                                78.49 KiB  conda  https://conda.anaconda.org/conda-forge
+     libbrotlidec                       1.2.1         ha411449_0                                33.89 KiB  conda  https://conda.anaconda.org/conda-forge
+     libbrotlienc                       1.2.1         h018ffa1_0                               291.11 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcap                             2.78          h084b8d7_1                               121.39 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcblas                           3.11.0        11_h0358290_openblas                      17.77 KiB  conda  https://conda.anaconda.org/conda-forge
+     libclang-cpp22.1                   22.1.8        default_h0acdd01_11                       23.39 MiB  conda  https://conda.anaconda.org/conda-forge
+     libclang-cpp23.1                   23.1.4        default_h0acdd01_0                        24.18 MiB  conda  https://conda.anaconda.org/conda-forge
+     libclang13                         23.1.4        default_he646a05_0                        14.72 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcompiler-rt                     22.1.8        h7148c6a_2                                10.34 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcrc32c                          1.1.2         h9c3ff4c_0                                19.96 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcublas                          13.10.0.20    h393e864_0                               397.37 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcublas-dev                      13.10.0.20    h393e864_0                               100.85 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcudf                            26.10.02      cuda13_261020221108_2cd6c6c0             267.61 MiB  conda  https://conda.anaconda.org/rapidsai
+     libcufile                          1.20.0.107    h63c01a6_0                                 1.15 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcufile-dev                      1.20.0.107    h393e864_0                                43.83 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcurand                          10.4.5.25     h393e864_0                                40.96 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcurand-dev                      10.4.5.25     h393e864_0                               259.72 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcurl                            8.23.0        ha042cf0_0                               493.83 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcusolver                        12.4.1.2      h393e864_0                               243.16 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcusolver-dev                    12.4.1.2      h393e864_0                                71.39 KiB  conda  https://conda.anaconda.org/conda-forge
+     libcusparse                        12.9.4.2      h393e864_0                               208.46 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcusparse-dev                    12.9.4.2      h393e864_0                               208.48 MiB  conda  https://conda.anaconda.org/conda-forge
+     libcuvs                            26.10.00      cuda13_261008012506_24ee1bf1             167.29 MiB  conda  https://conda.anaconda.org/rapidsai
+     libcuvs-headers                    26.10.00      cuda13_261008012506_24ee1bf1             143.37 KiB  conda  https://conda.anaconda.org/rapidsai
+     libedit                            3.1.20260512  pl5321h373387f_0                         132.69 KiB  conda  https://conda.anaconda.org/conda-forge
+     libev                              4.33          h280c20c_3                                42.21 KiB  conda  https://conda.anaconda.org/conda-forge
+     libevent                           2.1.12        h5348a74_2                               420.91 KiB  conda  https://conda.anaconda.org/conda-forge
+     libexpat                           2.9.0         hd2095e1_0                                77.04 KiB  conda  https://conda.anaconda.org/conda-forge
+     libffi                             3.7.0         h81df57d_1                                66.41 KiB  conda  https://conda.anaconda.org/conda-forge
+     libgcc                             16.2.0        ha9f2e26_7                                 1.01 MiB  conda  https://conda.anaconda.org/conda-forge
+     libgcc-devel_linux-64              15.3.0        h2b852eb_107                               2.94 MiB  conda  https://conda.anaconda.org/conda-forge
+     libgcc-ng                          16.2.0        h69a702a_7                                27.95 KiB  conda  https://conda.anaconda.org/conda-forge
+     libgfortran                        16.2.0        h69a702a_7                                27.90 KiB  conda  https://conda.anaconda.org/conda-forge
+     libgfortran5                       16.2.0        h6b99dfc_7                                 2.41 MiB  conda  https://conda.anaconda.org/conda-forge
+     libgomp                            16.2.0        he0feb66_7                               625.55 KiB  conda  https://conda.anaconda.org/conda-forge
+     libgoogle-cloud                    3.8.0         hbc29df5_0                                 2.54 MiB  conda  https://conda.anaconda.org/conda-forge
+     libgoogle-cloud-storage            3.8.0         hdbdcf42_0                               791.58 KiB  conda  https://conda.anaconda.org/conda-forge
+     libgrpc                            1.82.1        h284dbb2_1                                 6.96 MiB  conda  https://conda.anaconda.org/conda-forge
+     libhwloc                           2.15.0        default_hd7c4d0c_1001                      2.34 MiB  conda  https://conda.anaconda.org/conda-forge
+     libiconv                           1.18          h0cb94f2_3                               770.97 KiB  conda  https://conda.anaconda.org/conda-forge
+     libidn2                            2.3.8         hfac485b_1                               135.78 KiB  conda  https://conda.anaconda.org/conda-forge
+     libkvikio                          26.10.00      cuda13_261007164455_5530d767             631.97 KiB  conda  https://conda.anaconda.org/rapidsai
+     liblapack                          3.11.0        11_h47877c9_openblas                      17.80 KiB  conda  https://conda.anaconda.org/conda-forge
+     libllvm22                          22.1.8        h474f4eb_3                                42.56 MiB  conda  https://conda.anaconda.org/conda-forge
+     libllvm23                          23.1.4        h474f4eb_1                                42.99 MiB  conda  https://conda.anaconda.org/conda-forge
+     liblzma                            5.8.3         hb03c661_1                               110.35 KiB  conda  https://conda.anaconda.org/conda-forge
+     liblzma-devel                      5.8.3         hb03c661_1                               480.44 KiB  conda  https://conda.anaconda.org/conda-forge
+     libmlir22                          22.1.8        h7148c6a_1                                26.34 MiB  conda  https://conda.anaconda.org/conda-forge
+     libmpdec                           4.0.0         hb03c661_2                                90.58 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnghttp2                         1.68.1        h74cf4be_1                               634.74 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnl                              3.11.0        hb03c661_1                               717.78 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnuma                            2.0.18        hb03c661_4                                43.61 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnvcomp                          5.3.0.16      h7bcfba5_0                                25.69 MiB  conda  https://conda.anaconda.org/conda-forge
+     libnvcomp-dev                      5.3.0.16      h7bcfba5_0                                56.59 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnvfatbin                        13.5.37       h393e864_0                               476.17 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnvjitlink                       13.5.37       h393e864_0                                33.76 MiB  conda  https://conda.anaconda.org/conda-forge
+     libnvjitlink-dev                   13.5.37       h393e864_0                                31.44 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnvptxcompiler-dev               13.5.37       ha770c72_0                                32.02 KiB  conda  https://conda.anaconda.org/conda-forge
+     libnvptxcompiler-dev_linux-64      13.5.37       ha770c72_0                                14.05 MiB  conda  https://conda.anaconda.org/conda-forge
+     libopenblas                        0.3.34        pthreads_hf13c14d_2                        6.53 MiB  conda  https://conda.anaconda.org/conda-forge
+     libopentelemetry-cpp               1.27.0        h3133023_1                               926.55 KiB  conda  https://conda.anaconda.org/conda-forge
+     libopentelemetry-cpp-headers       1.27.0        ha770c72_1                               385.47 KiB  conda  https://conda.anaconda.org/conda-forge
+     libparquet                         25.0.0        h7376487_4_cpu                             1.35 MiB  conda  https://conda.anaconda.org/conda-forge
+     libprotobuf                        7.35.1        h622638d_3                                 3.63 MiB  conda  https://conda.anaconda.org/conda-forge
+     libpsl                             0.23.1        hd9e3e90_1                                70.82 KiB  conda  https://conda.anaconda.org/conda-forge
+     libpython                          3.14.10       hd51c5da_100_cp314                        10.10 MiB  conda  https://conda.anaconda.org/conda-forge
+     libraft-headers                    26.10.00      cuda13_261008004853_2f4f4470              17.57 KiB  conda  https://conda.anaconda.org/rapidsai
+     libraft-headers-only               26.10.00      cuda13_261008004853_2f4f4470             448.93 KiB  conda  https://conda.anaconda.org/rapidsai
+     libre2-11                          2025.11.05    hbb87c76_2                               206.94 KiB  conda  https://conda.anaconda.org/conda-forge
+     librmm                             26.10.00      cuda13_261007164415_5ab04250               2.21 MiB  conda  https://conda.anaconda.org/rapidsai
+     libsanitizer                       15.3.0        h54950a5_7                                 7.70 MiB  conda  https://conda.anaconda.org/conda-forge
+     libsqlite                          3.54.1        h13e7031_0                               960.61 KiB  conda  https://conda.anaconda.org/conda-forge
+     libssh2                            1.11.1        h6154650_1                               298.87 KiB  conda  https://conda.anaconda.org/conda-forge
+     libstdcxx                          16.2.0        h934c35e_7                                 6.31 MiB  conda  https://conda.anaconda.org/conda-forge
+     libstdcxx-devel_linux-64           15.3.0        hb2c5482_107                              19.72 MiB  conda  https://conda.anaconda.org/conda-forge
+     libstdcxx-ng                       16.2.0        hdf11a46_7                                27.99 KiB  conda  https://conda.anaconda.org/conda-forge
+     libsystemd0                        262.1         h26e0ef7_0                               561.25 KiB  conda  https://conda.anaconda.org/conda-forge
+     libthrift                          0.22.0        h7d032f7_2                               413.93 KiB  conda  https://conda.anaconda.org/conda-forge
+     libucxx                            0.52.00       cuda13_261007234447_807dc0ff               2.61 MiB  conda  https://conda.anaconda.org/rapidsai
+     libudev1                           262.1         h26e0ef7_0                               180.61 KiB  conda  https://conda.anaconda.org/conda-forge
+     libunistring                       0.9.10        h7f98852_0                                 1.37 MiB  conda  https://conda.anaconda.org/conda-forge
+     liburing                           2.15          h4dbf13b_0                               162.92 KiB  conda  https://conda.anaconda.org/conda-forge
+     libutf8proc                        2.11.3        hfe17d71_0                                83.95 KiB  conda  https://conda.anaconda.org/conda-forge
+     libuuid                            2.42.4        hcfc3c73_0                                33.63 KiB  conda  https://conda.anaconda.org/conda-forge
+     libuv                              1.52.1        h280c20c_1                               410.20 KiB  conda  https://conda.anaconda.org/conda-forge
+     libxcrypt                          4.4.38        h280c20c_0                                99.57 KiB  conda  https://conda.anaconda.org/conda-forge
+     libxml2                            2.15.4        h7df9aa5_1                                45.48 KiB  conda  https://conda.anaconda.org/conda-forge
+     libxml2-16                         2.15.4        hf3af7cc_1                               555.72 KiB  conda  https://conda.anaconda.org/conda-forge
+     libzlib                            1.3.2         h25fd6f3_3                                62.22 KiB  conda  https://conda.anaconda.org/conda-forge
+     lld                                22.1.8        h5985d43_1                                11.24 MiB  conda  https://conda.anaconda.org/conda-forge
+     llvm-openmp                        23.1.4        h7148c6a_0                                 5.85 MiB  conda  https://conda.anaconda.org/conda-forge
+     llvm-tools                         22.1.8        h7148c6a_3                                53.01 KiB  conda  https://conda.anaconda.org/conda-forge
+     llvm-tools-22                      22.1.8        h7399f5f_3                                24.39 MiB  conda  https://conda.anaconda.org/conda-forge
+     llvmdev                            22.1.8        h7399f5f_3                                58.86 MiB  conda  https://conda.anaconda.org/conda-forge
+     lz4-c                              1.10.0        hee9eb32_2                               177.55 KiB  conda  https://conda.anaconda.org/conda-forge
+     make                               4.4.1         h1114479_4                               540.40 KiB  conda  https://conda.anaconda.org/conda-forge
+     markdown_it_py                     4.3.0                                                  252.71 KiB  pypi   https://pypi.org/simple
+     mdurl                              0.1.2                                                   22.76 KiB  pypi   https://pypi.org/simple
+     meson                              1.12.1        pyh5ded981_0                             780.13 KiB  conda  https://conda.anaconda.org/conda-forge
+     mimalloc                           3.2.7         h54a6638_0                               115.15 KiB  conda  https://conda.anaconda.org/conda-forge
+     mlir                               22.1.8        h02f0aee_1                                38.93 MiB  conda  https://conda.anaconda.org/conda-forge
+     mmh3                               5.3.1                                                  419.51 KiB  pypi   https://pypi.org/simple
+     mold                               2.40.4        h122c784_3                                 2.96 MiB  conda  https://conda.anaconda.org/conda-forge
+     nccl                               2.32.3.1      hf1e94c4_0                               259.64 MiB  conda  https://conda.anaconda.org/conda-forge
+     ncurses                            6.6           hdb14827_1                               889.84 KiB  conda  https://conda.anaconda.org/conda-forge
+     ninja                              1.13.2        h171cf75_1                               182.39 KiB  conda  https://conda.anaconda.org/conda-forge
+     nlohmann_json                      3.12.0        h54a6638_2                               133.18 KiB  conda  https://conda.anaconda.org/conda-forge
+     nodeenv                            1.11.0        pyhd8ed1ab_0                              66.55 KiB  conda  https://conda.anaconda.org/conda-forge
+     nodejs                             26.12.1       ha5cdc1e_0                                19.70 MiB  conda  https://conda.anaconda.org/conda-forge
+     numpy                              2.5.4         py314hd3a7d6b_0                            8.97 MiB  conda  https://conda.anaconda.org/conda-forge
+     nvidia-ml-py                       13.615.71     pyhd8ed1ab_0                              54.82 KiB  conda  https://conda.anaconda.org/conda-forge
+     openssl                            3.6.5         h781a0a9_0                                 3.05 MiB  conda  https://conda.anaconda.org/conda-forge
+     orc                                2.3.1         h443056b_0                                 1.39 MiB  conda  https://conda.anaconda.org/conda-forge
+     packaging                          26.3          pyhc364b38_0                             113.64 KiB  conda  https://conda.anaconda.org/conda-forge
+     pcre2                              10.49         h8b3dc9c_0                                 1.18 MiB  conda  https://conda.anaconda.org/conda-forge
+     perl                               5.44.0        1_h7cc23a3_perl5                          10.91 MiB  conda  https://conda.anaconda.org/conda-forge
+     pkg-config                         0.29.2        h1114479_1013                            138.06 KiB  conda  https://conda.anaconda.org/conda-forge
+     platformdirs                       4.13.6        pyh5ded981_0                              33.19 KiB  conda  https://conda.anaconda.org/conda-forge
+     pnpm                               12.4.1        he83fb06_0                                30.42 MiB  conda  https://conda.anaconda.org/conda-forge
+     pre-commit                         4.7.0         pyha770c72_0                             197.40 KiB  conda  https://conda.anaconda.org/conda-forge
+     prometheus-cpp                     1.3.0         h26ae035_1                               191.04 KiB  conda  https://conda.anaconda.org/conda-forge
+     pyarrow                            25.0.0        py314hdafbbf9_1                           25.52 KiB  conda  https://conda.anaconda.org/conda-forge
+     pyarrow-core                       25.0.0        py314hb474575_1_cpu                        5.29 MiB  conda  https://conda.anaconda.org/conda-forge
+     pycparser                          3.12          pyh5ded981_1                              66.61 KiB  conda  https://conda.anaconda.org/conda-forge
+     pydantic                           2.14.3                                                   1.89 MiB  pypi   https://pypi.org/simple
+     pydantic_core                      2.50.4                                                   5.17 MiB  pypi   https://pypi.org/simple
+     pygments                           2.21.0                                                   4.41 MiB  pypi   https://pypi.org/simple
+     pyiceberg                          0.12.0                                                   5.80 MiB  pypi   https://pypi.org/simple
+     pyparsing                          3.3.3                                                  477.55 KiB  pypi   https://pypi.org/simple
+     pyroaring                          1.2.0                                                    8.14 MiB  pypi   https://pypi.org/simple
+     python                             3.14.10       hcd007b5_100_cp314                        25.46 MiB  conda  https://conda.anaconda.org/conda-forge
+     python-dateutil                    2.9.0.post0   pyhe01879c_2                             227.84 KiB  conda  https://conda.anaconda.org/conda-forge
+     python-discovery                   1.6.5         pyh5ded981_0                              38.70 KiB  conda  https://conda.anaconda.org/conda-forge
+     python-duckdb                      2.0.1         py314h0782867_0                           16.81 MiB  conda  https://conda.anaconda.org/conda-forge
+     python-gil                         3.14.10       h4df99d1_100                              50.82 KiB  conda  https://conda.anaconda.org/conda-forge
+     python_abi                         3.14          9_cp314                                    6.63 KiB  conda  https://conda.anaconda.org/conda-forge
+     pyyaml                             6.0.3         py314h67df5f8_1                          197.65 KiB  conda  https://conda.anaconda.org/conda-forge
+     rapids-logger                      0.3.0         h2931400_0                               124.06 KiB  conda  https://conda.anaconda.org/rapidsai
+     rdma-core                          65.0          h7b4f2e6_0                                 1.26 MiB  conda  https://conda.anaconda.org/conda-forge
+     re2                                2025.11.05    hbf548d4_2                                26.80 KiB  conda  https://conda.anaconda.org/conda-forge
+     readline                           8.3           hd6e31c0_1                               340.72 KiB  conda  https://conda.anaconda.org/conda-forge
+     requests                           2.34.2                                                 228.90 KiB  pypi   https://pypi.org/simple
+     rhash                              1.4.6         hb03c661_2                               190.42 KiB  conda  https://conda.anaconda.org/conda-forge
+     rich                               15.0.0                                                   1.19 MiB  pypi   https://pypi.org/simple
+     rumdl                              0.3.1                                                   18.89 MiB  pypi   https://pypi.org/simple
+     rust                               1.99.1        h5387ef0_0                               193.38 MiB  conda  https://conda.anaconda.org/conda-forge
+     rust-src                           1.99.1        unix_0                                     6.73 MiB  conda  https://conda.anaconda.org/conda-forge
+     rust-std-x86_64-unknown-linux-gnu  1.99.1        h480d76f_0                                39.22 MiB  conda  https://conda.anaconda.org/conda-forge
+     s2n                                1.7.5         h7e3ee7f_1                               383.41 KiB  conda  https://conda.anaconda.org/conda-forge
+     s3transfer                         0.19.3        pyh5ded981_0                              75.79 KiB  conda  https://conda.anaconda.org/conda-forge
+     sccache                            0.20.1        h2d90d6e_0                                 7.34 MiB  conda  https://conda.anaconda.org/conda-forge
+     seaweedfs                          4.48          hfc2019e_0                                82.63 MiB  conda  https://conda.anaconda.org/conda-forge
+     setuptools                         84.2.1        pyhe730653_0                             554.14 KiB  conda  https://conda.anaconda.org/conda-forge
+     six                                1.17.0        pyhe01879c_1                              18.02 KiB  conda  https://conda.anaconda.org/conda-forge
+     snappy                             1.2.2         h34e00bb_2                                44.62 KiB  conda  https://conda.anaconda.org/conda-forge
+     spdlog                             1.17.0        hb6aa676_2                               192.81 KiB  conda  https://conda.anaconda.org/conda-forge
+     sqlalchemy                         2.1.8                                                   16.99 MiB  pypi   https://pypi.org/simple
+     sqlite                             3.54.1        h9ffa6c4_0                               214.49 KiB  conda  https://conda.anaconda.org/conda-forge
+     strictyaml                         1.7.3                                                  587.32 KiB  pypi   https://pypi.org/simple
+     sysroot_linux-64                   2.28          h4ee821c_9                                22.90 MiB  conda  https://conda.anaconda.org/conda-forge
+     tbb                                2023.1.0      haa8c3ee_2                               182.48 KiB  conda  https://conda.anaconda.org/conda-forge
+     tenacity                           9.2.1                                                   95.12 KiB  pypi   https://pypi.org/simple
+     tk                                 8.6.13        noxft_h1df4ec4_4                           3.40 MiB  conda  https://conda.anaconda.org/conda-forge
+     tomlplusplus                       3.4.0         hd2095e1_0                               102.60 KiB  conda  https://conda.anaconda.org/conda-forge
+     typing_extensions                  4.16.0                                                 178.48 KiB  pypi   https://pypi.org/simple
+     typing_inspection                  0.4.5                                                   53.97 KiB  pypi   https://pypi.org/simple
+     tzdata                             2026e         h5d301ff_0                               116.41 KiB  conda  https://conda.anaconda.org/conda-forge
+     ucx                                1.21.0        h297d835_0                                 8.47 MiB  conda  https://conda.anaconda.org/conda-forge
+     ucxx                               0.52.00       cuda13_cp311_abi3_261007234447_807dc0ff  606.29 KiB  conda  https://conda.anaconda.org/rapidsai
+     ukkonen                            1.1.0         py314hf3b331d_1                           17.05 KiB  conda  https://conda.anaconda.org/conda-forge
+     unzip                              6.0           hb03c661_4                               143.46 KiB  conda  https://conda.anaconda.org/conda-forge
+     urllib3                            2.8.0         pyh5ded981_1                             110.63 KiB  conda  https://conda.anaconda.org/conda-forge
+     virtualenv                         21.15.0       pyh5ded981_0                               3.93 MiB  conda  https://conda.anaconda.org/conda-forge
+     wget                               1.21.4        hda4d442_0                               752.32 KiB  conda  https://conda.anaconda.org/conda-forge
+     xxhash                             0.8.3         hec8ed23_1                               106.80 KiB  conda  https://conda.anaconda.org/conda-forge
+     yaml                               0.2.5         hebe6cf0_3                                82.95 KiB  conda  https://conda.anaconda.org/conda-forge
+     yaml-cpp                           0.8.0         h54a6638_1                               236.97 KiB  conda  https://conda.anaconda.org/conda-forge
+     zlib                               1.3.2         h25fd6f3_3                                93.88 KiB  conda  https://conda.anaconda.org/conda-forge
+     zstandard                          0.25.0                                                  21.55 MiB  pypi   https://pypi.org/simple
+     zstd                               1.5.7         hb78ec9c_7                               587.21 KiB  conda  https://conda.anaconda.org/conda-forge
+
+</pre></details>
