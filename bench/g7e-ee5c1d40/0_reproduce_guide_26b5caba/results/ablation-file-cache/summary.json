@@ -1,0 +1,704 @@
+{
+  "description": "Ablation of executor.scan_manager.httpfs_external_file_cache on hot SF100, SF300 and SF1000: cache-on (the knob set to true) against a control run right after (the published recipe, where #2611 makes it false), with the 20261210 variance campaign's hot cell as a third reference. 5 iterations per arm; statistics over iterations 2-5. Network figures count only 1 Hz sample intervals lying wholly inside the windows. See ../../ABLATION-FILE-CACHE.md.",
+  "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+  "iterations": 5,
+  "knob": "executor.scan_manager.httpfs_external_file_cache",
+  "london_campaign": "20261123",
+  "london_engine": "26b5caba",
+  "machine": "g7e.8xlarge",
+  "sf": {
+    "100": {
+      "answers": {
+        "differing": {
+          "11": {
+            "distinct_files": 10,
+            "files": 15,
+            "row_multisets": 1,
+            "rows": 92698
+          }
+        },
+        "files": 330,
+        "queries_byte_identical": 21
+      },
+      "arms": {
+        "cache-on": {
+          "best_2_5_over_london": 1.0525,
+          "best_2_5_s": 9.176598,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "0984616ac09b0439bc9fd5acc72e3109441d5095b1de60be5d179c585e3e5fdb",
+          "cpu_validated": false,
+          "cv_2_5": 0.005653,
+          "ended_utc": "2026-12-10T23:19:00Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 45.179362,
+          "iteration_sums_s": [
+            45.179362,
+            9.176598,
+            9.299756,
+            9.222742,
+            9.2573
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.0598,
+          "median_2_5_s": 9.240021,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 16.994,
+            "mean_rx_mbit_s": 0.317,
+            "per_query_iteration_mb_median": 0.0221,
+            "per_query_iteration_packets_median": 50.4,
+            "queries_with_coverage": 13,
+            "rx_bytes": 673627,
+            "rx_packets": 1528,
+            "span_s": 37.937
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 440,
+            "fell_behind": 0,
+            "issued": 0,
+            "nothing_to_issue": 440
+          },
+          "resolved_httpfs_external_file_cache": [
+            "true"
+          ],
+          "run_dir": "g7e-ee5c1d40-efc-20261210",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false;\n",
+          "started_utc": "2026-12-10T23:12:44Z",
+          "study": "efc_on",
+          "study_sha256": "577d072bb6024993e47ce71d35e12907c129c04dc991f0d59dcb9f59e0ae3048"
+        },
+        "campaign-20261210": {
+          "best_2_5_over_london": 1.2408,
+          "best_2_5_s": 10.818851,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
+          "cpu_validated": false,
+          "cv_2_5": 0.020298,
+          "ended_utc": "2026-12-10T21:38:10Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 44.504648,
+          "iteration_sums_s": [
+            44.504648,
+            11.339679,
+            11.013982,
+            10.932053,
+            10.818851
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.2585,
+          "median_2_5_s": 10.973018,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 27.001,
+            "mean_rx_mbit_s": 11.992,
+            "per_query_iteration_mb_median": 0.9229,
+            "per_query_iteration_packets_median": 177.3,
+            "queries_with_coverage": 16,
+            "rx_bytes": 40474106,
+            "rx_packets": 7748,
+            "span_s": 45.095
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 441,
+            "fell_behind": 0,
+            "issued": 0,
+            "nothing_to_issue": 441
+          },
+          "resolved_httpfs_external_file_cache": [
+            "absent"
+          ],
+          "run_dir": "g7e-ee5c1d40-variance-20261210",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false;\n",
+          "started_utc": "2026-12-10T21:31:51Z",
+          "study": "0_reproduce_guide_26b5caba",
+          "study_sha256": "8a5f8767ad09fd7556badd847c1b9fd56dbacb81331bca04ced21f3c74f8d38d"
+        },
+        "control": {
+          "best_2_5_over_london": 1.2493,
+          "best_2_5_s": 10.892222,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
+          "cpu_validated": false,
+          "cv_2_5": 0.013201,
+          "ended_utc": "2026-12-10T23:25:21Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 46.672778,
+          "iteration_sums_s": [
+            46.672778,
+            11.218995,
+            10.892222,
+            11.008775,
+            11.150684
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.2708,
+          "median_2_5_s": 11.079729,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 22.005,
+            "mean_rx_mbit_s": 10.948,
+            "per_query_iteration_mb_median": 0.8484,
+            "per_query_iteration_packets_median": 158.4,
+            "queries_with_coverage": 16,
+            "rx_bytes": 30114210,
+            "rx_packets": 7041,
+            "span_s": 45.236
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 433,
+            "fell_behind": 0,
+            "issued": 0,
+            "nothing_to_issue": 433
+          },
+          "resolved_httpfs_external_file_cache": [
+            "absent"
+          ],
+          "run_dir": "g7e-ee5c1d40-efc-20261210-control",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false;\n",
+          "started_utc": "2026-12-10T23:19:00Z",
+          "study": "0_reproduce_guide_26b5caba",
+          "study_sha256": "8a5f8767ad09fd7556badd847c1b9fd56dbacb81331bca04ced21f3c74f8d38d"
+        }
+      },
+      "cache_on_over_campaign_median": 0.842067,
+      "cache_on_over_control_median": 0.833957,
+      "control_over_campaign_median": 1.009725,
+      "london_hot_best_s": 8.718906,
+      "per_query_ratio": {
+        "1": 0.9332,
+        "10": 0.9905,
+        "11": 0.7201,
+        "12": 0.8631,
+        "13": 0.8152,
+        "14": 0.8978,
+        "15": 0.8042,
+        "16": 0.6801,
+        "17": 0.777,
+        "18": 0.8471,
+        "19": 0.8389,
+        "2": 0.8103,
+        "20": 0.7627,
+        "21": 0.9638,
+        "22": 0.8183,
+        "3": 0.8092,
+        "4": 0.8388,
+        "5": 0.8279,
+        "6": 0.8609,
+        "7": 0.8926,
+        "8": 0.8658,
+        "9": 0.684
+      },
+      "per_query_ratio_max": {
+        "query": 10,
+        "ratio": 0.9905
+      },
+      "per_query_ratio_min": {
+        "query": 16,
+        "ratio": 0.6801
+      },
+      "queries_faster": 21,
+      "queries_unchanged": [
+        10
+      ],
+      "saved_s_per_q1_q22_run_median": 1.84,
+      "unchanged_threshold_ratio": 0.99
+    },
+    "1000": {
+      "answers": {
+        "differing": {
+          "11": {
+            "distinct_files": 15,
+            "files": 15,
+            "row_multisets": 1,
+            "rows": 936989
+          }
+        },
+        "files": 330,
+        "queries_byte_identical": 21
+      },
+      "arms": {
+        "cache-on": {
+          "best_2_5_over_london": 1.0346,
+          "best_2_5_s": 47.396314,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "0984616ac09b0439bc9fd5acc72e3109441d5095b1de60be5d179c585e3e5fdb",
+          "cpu_validated": false,
+          "cv_2_5": 0.007991,
+          "ended_utc": "2026-12-11T00:50:05Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 310.349734,
+          "iteration_sums_s": [
+            310.349734,
+            47.461714,
+            47.396314,
+            47.657933,
+            48.234271
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.0382,
+          "median_2_5_s": 47.559823,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 175.012,
+            "mean_rx_mbit_s": 0.432,
+            "per_query_iteration_mb_median": 0.1088,
+            "per_query_iteration_packets_median": 545.4,
+            "queries_with_coverage": 22,
+            "rx_bytes": 9461428,
+            "rx_packets": 37978,
+            "span_s": 196.62
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 5595,
+            "fell_behind": 0,
+            "issued": 0,
+            "nothing_to_issue": 5595
+          },
+          "resolved_httpfs_external_file_cache": [
+            "true"
+          ],
+          "run_dir": "g7e-ee5c1d40-efc-20261211-sf1000",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false; SET threads = 24;\n",
+          "started_utc": "2026-12-11T00:36:36Z",
+          "study": "efc_on",
+          "study_sha256": "b2352525b219623a6b5399929feed1912ed05727da0ee54402dfa67d3bb8a0b8"
+        },
+        "campaign-20261210": {
+          "best_2_5_over_london": 1.0566,
+          "best_2_5_s": 48.403528,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
+          "cpu_validated": false,
+          "cv_2_5": 0.004533,
+          "ended_utc": "2026-12-10T23:08:42Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 184.000083,
+          "iteration_sums_s": [
+            184.000083,
+            48.892079,
+            48.577594,
+            48.801097,
+            48.403528
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.0629,
+          "median_2_5_s": 48.689346,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 179.014,
+            "mean_rx_mbit_s": 2.857,
+            "per_query_iteration_mb_median": 0.8425,
+            "per_query_iteration_packets_median": 675.1,
+            "queries_with_coverage": 22,
+            "rx_bytes": 63930732,
+            "rx_packets": 49554,
+            "span_s": 200.32
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 5590,
+            "fell_behind": 1,
+            "issued": 0,
+            "nothing_to_issue": 5589
+          },
+          "resolved_httpfs_external_file_cache": [
+            "absent"
+          ],
+          "run_dir": "g7e-ee5c1d40-variance-20261210",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false; SET threads = 24;\n",
+          "started_utc": "2026-12-10T22:57:28Z",
+          "study": "0_reproduce_guide_26b5caba",
+          "study_sha256": "8a5f8767ad09fd7556badd847c1b9fd56dbacb81331bca04ced21f3c74f8d38d"
+        },
+        "control": {
+          "best_2_5_over_london": 1.0938,
+          "best_2_5_s": 50.104845,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
+          "cpu_validated": false,
+          "cv_2_5": 0.004991,
+          "ended_utc": "2026-12-11T01:03:49Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 319.150167,
+          "iteration_sums_s": [
+            319.150167,
+            50.42934,
+            50.208012,
+            50.670817,
+            50.104845
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.0984,
+          "median_2_5_s": 50.318676,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 183.005,
+            "mean_rx_mbit_s": 2.759,
+            "per_query_iteration_mb_median": 0.8821,
+            "per_query_iteration_packets_median": 654.5,
+            "queries_with_coverage": 22,
+            "rx_bytes": 63114746,
+            "rx_packets": 46239,
+            "span_s": 207.192
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 5594,
+            "fell_behind": 4,
+            "issued": 0,
+            "nothing_to_issue": 5590
+          },
+          "resolved_httpfs_external_file_cache": [
+            "absent"
+          ],
+          "run_dir": "g7e-ee5c1d40-efc-20261211-sf1000-control",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false; SET threads = 24;\n",
+          "started_utc": "2026-12-11T00:50:05Z",
+          "study": "0_reproduce_guide_26b5caba",
+          "study_sha256": "8a5f8767ad09fd7556badd847c1b9fd56dbacb81331bca04ced21f3c74f8d38d"
+        }
+      },
+      "cache_on_over_campaign_median": 0.976801,
+      "cache_on_over_control_median": 0.945172,
+      "control_over_campaign_median": 1.033464,
+      "london_hot_best_s": 45.809267,
+      "per_query_ratio": {
+        "1": 1.0021,
+        "10": 0.9441,
+        "11": 0.8273,
+        "12": 0.9831,
+        "13": 0.9499,
+        "14": 0.947,
+        "15": 0.9716,
+        "16": 0.8752,
+        "17": 0.9185,
+        "18": 0.9443,
+        "19": 0.9788,
+        "2": 0.8709,
+        "20": 0.9657,
+        "21": 0.9411,
+        "22": 0.8827,
+        "3": 0.9346,
+        "4": 0.9038,
+        "5": 0.9497,
+        "6": 1.0093,
+        "7": 0.8819,
+        "8": 0.9218,
+        "9": 0.9692
+      },
+      "per_query_ratio_max": {
+        "query": 6,
+        "ratio": 1.0093
+      },
+      "per_query_ratio_min": {
+        "query": 11,
+        "ratio": 0.8273
+      },
+      "queries_faster": 20,
+      "queries_unchanged": [
+        1,
+        6
+      ],
+      "saved_s_per_q1_q22_run_median": 2.759,
+      "unchanged_threshold_ratio": 0.99
+    },
+    "300": {
+      "answers": {
+        "differing": {
+          "11": {
+            "distinct_files": 15,
+            "files": 15,
+            "row_multisets": 1,
+            "rows": 280725
+          }
+        },
+        "files": 330,
+        "queries_byte_identical": 21
+      },
+      "arms": {
+        "cache-on": {
+          "best_2_5_over_london": 1.0636,
+          "best_2_5_s": 17.54598,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "0984616ac09b0439bc9fd5acc72e3109441d5095b1de60be5d179c585e3e5fdb",
+          "cpu_validated": false,
+          "cv_2_5": 0.010628,
+          "ended_utc": "2026-12-11T00:28:40Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 101.524132,
+          "iteration_sums_s": [
+            101.524132,
+            17.940408,
+            17.564355,
+            17.54598,
+            17.781228
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.0713,
+          "median_2_5_s": 17.672792,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 53.0,
+            "mean_rx_mbit_s": 1.075,
+            "per_query_iteration_mb_median": 0.0326,
+            "per_query_iteration_packets_median": 68.8,
+            "queries_with_coverage": 20,
+            "rx_bytes": 7122875,
+            "rx_packets": 7686,
+            "span_s": 72.895
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 1471,
+            "fell_behind": 0,
+            "issued": 0,
+            "nothing_to_issue": 1471
+          },
+          "resolved_httpfs_external_file_cache": [
+            "true"
+          ],
+          "run_dir": "g7e-ee5c1d40-efc-20261211-sf300",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false;\n",
+          "started_utc": "2026-12-11T00:20:46Z",
+          "study": "efc_on",
+          "study_sha256": "b2352525b219623a6b5399929feed1912ed05727da0ee54402dfa67d3bb8a0b8"
+        },
+        "campaign-20261210": {
+          "best_2_5_over_london": 1.1585,
+          "best_2_5_s": 19.111699,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
+          "cpu_validated": false,
+          "cv_2_5": 0.006192,
+          "ended_utc": "2026-12-10T22:15:24Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 68.738351,
+          "iteration_sums_s": [
+            68.738351,
+            19.388579,
+            19.22282,
+            19.31258,
+            19.111699
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.168,
+          "median_2_5_s": 19.2677,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 56.997,
+            "mean_rx_mbit_s": 7.526,
+            "per_query_iteration_mb_median": 0.8924,
+            "per_query_iteration_packets_median": 207.3,
+            "queries_with_coverage": 20,
+            "rx_bytes": 53620254,
+            "rx_packets": 14314,
+            "span_s": 79.094
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 1477,
+            "fell_behind": 1,
+            "issued": 0,
+            "nothing_to_issue": 1476
+          },
+          "resolved_httpfs_external_file_cache": [
+            "absent"
+          ],
+          "run_dir": "g7e-ee5c1d40-variance-20261210",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false;\n",
+          "started_utc": "2026-12-10T22:08:04Z",
+          "study": "0_reproduce_guide_26b5caba",
+          "study_sha256": "8a5f8767ad09fd7556badd847c1b9fd56dbacb81331bca04ced21f3c74f8d38d"
+        },
+        "control": {
+          "best_2_5_over_london": 1.2017,
+          "best_2_5_s": 19.824859,
+          "complete": true,
+          "config_and_quent_ok": true,
+          "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
+          "cpu_validated": false,
+          "cv_2_5": 0.009563,
+          "ended_utc": "2026-12-11T00:36:36Z\n",
+          "exit": 0,
+          "extension_sha256": "fdd67f220604baaf237f5f32af1d97d1cda7a162a88d08fd1d5bccbca5698a8a",
+          "gpu_evidence_ok": true,
+          "iteration_1_s": 98.667777,
+          "iteration_sums_s": [
+            98.667777,
+            19.938394,
+            20.237769,
+            19.844105,
+            19.824859
+          ],
+          "measurements": "110/110",
+          "median_2_5_over_london": 1.2058,
+          "median_2_5_s": 19.891249,
+          "native_logs": 22,
+          "network_iterations_2_5": {
+            "allowance_deltas": {
+              "bw_in_allowance_exceeded": 0,
+              "bw_out_allowance_exceeded": 0,
+              "conntrack_allowance_exceeded": 0,
+              "linklocal_allowance_exceeded": 0,
+              "pps_allowance_exceeded": 0
+            },
+            "covered_s": 58.987,
+            "mean_rx_mbit_s": 7.42,
+            "per_query_iteration_mb_median": 0.9617,
+            "per_query_iteration_packets_median": 242.9,
+            "queries_with_coverage": 20,
+            "rx_bytes": 54711027,
+            "rx_packets": 17795,
+            "span_s": 82.002
+          },
+          "readahead_iterations_2_5": {
+            "candidates": 1492,
+            "fell_behind": 0,
+            "issued": 0,
+            "nothing_to_issue": 1492
+          },
+          "resolved_httpfs_external_file_cache": [
+            "absent"
+          ],
+          "run_dir": "g7e-ee5c1d40-efc-20261211-sf300-control",
+          "s3_retry_503_slowdown_lines": 0,
+          "session_sql": "SET enable_duckdb_fallback = false;\n",
+          "started_utc": "2026-12-11T00:28:40Z",
+          "study": "0_reproduce_guide_26b5caba",
+          "study_sha256": "8a5f8767ad09fd7556badd847c1b9fd56dbacb81331bca04ced21f3c74f8d38d"
+        }
+      },
+      "cache_on_over_campaign_median": 0.917224,
+      "cache_on_over_control_median": 0.888471,
+      "control_over_campaign_median": 1.032362,
+      "london_hot_best_s": 16.496861,
+      "per_query_ratio": {
+        "1": 0.9297,
+        "10": 0.9529,
+        "11": 0.7365,
+        "12": 0.9375,
+        "13": 0.8612,
+        "14": 0.9469,
+        "15": 0.908,
+        "16": 0.8261,
+        "17": 0.9345,
+        "18": 0.8484,
+        "19": 0.944,
+        "2": 0.8658,
+        "20": 0.8816,
+        "21": 0.8989,
+        "22": 0.846,
+        "3": 0.9258,
+        "4": 0.9162,
+        "5": 0.723,
+        "6": 0.9752,
+        "7": 0.9034,
+        "8": 0.8729,
+        "9": 0.9214
+      },
+      "per_query_ratio_max": {
+        "query": 6,
+        "ratio": 0.9752
+      },
+      "per_query_ratio_min": {
+        "query": 5,
+        "ratio": 0.723
+      },
+      "queries_faster": 22,
+      "queries_unchanged": [],
+      "saved_s_per_q1_q22_run_median": 2.218,
+      "unchanged_threshold_ratio": 0.99
+    }
+  },
+  "study_copy": {
+    "config_sha256": "0984616ac09b0439bc9fd5acc72e3109441d5095b1de60be5d179c585e3e5fdb",
+    "note": "SF300 and SF1000 ran study.py with sha256 study_py_sha256_as_run. The copy here differs from it in two ways: REAL is HERE.parents[2] / \"study.py\" instead of the reference machine's absolute path, and black adds a blank line after the docstring, so its own sha256 is study_py_sha256. The YAML copy is byte-identical to the one that ran. SF100 (20261210) ran an earlier study.py that accepted only SF100 and returned the same YAML and session SQL; its sha256 is in sf.100.arms.cache-on.study_sha256.",
+    "path": "efc_on/",
+    "study_py_sha256": "ea8caf6b70634574ab5271136db577cf90bdb3bfbdb79dda39d43bf66fdc347f",
+    "study_py_sha256_as_run": "b2352525b219623a6b5399929feed1912ed05727da0ee54402dfa67d3bb8a0b8"
+  }
+}

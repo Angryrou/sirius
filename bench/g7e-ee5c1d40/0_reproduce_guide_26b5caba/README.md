@@ -48,7 +48,8 @@ SF10000 points are from the 20261209 rerun; the YAML regions follow the
      it fetches only about 0.9 MB of Parquet metadata per query, which DuckDB's file
      cache no longer keeps (#2611). With that cache back on, hot's best came to 1.05×,
      1.06× and 1.03× London (SF100, SF300, SF1000) in same-day A/Bs, from 1.25×, 1.20×
-     and 1.09× without it. The SF1000 change is about the size of day-to-day drift.
+     and 1.09× without it ([ABLATION-FILE-CACHE.md](ABLATION-FILE-CACHE.md)). The
+     SF1000 change is about the size of day-to-day drift.
 2. **Scanning is 50–77% of the best hot time at SF100–SF1000.** Best pinned ÷ best hot,
    a proxy for the share after the scan, rises from 23% (SF100) to 36% (SF300) to 50%
    (SF1000), the brackets in the right panel. The metadata round trips in finding 1 are
@@ -115,6 +116,9 @@ runs before each process. Only the balanced preset spills, compressed, to local 
 | [`study.py`](study.py) | Each cell's YAML and session SQL, and its default iterations |
 | [`manifest.json`](manifest.json) | Config hashes, recipes, schedule and the published results |
 | [`config/`](config) | The four guide YAMLs, byte-identical to `guide-26b5caba/configs` |
-| [`scripts/`](scripts) | `publish_results.py` and `plot_sf_results.py` |
-| [`results/`](results/README.md) | Result tables, campaign pages, run records and the [Q13 failure](results/flaky-failure-q13/README.md) |
+| [`scripts/`](scripts) | `publish_results.py`, `plot_sf_results.py` and `plot_variance.py` |
+| [`DIFFERENCES.md`](DIFFERENCES.md) | Runner changes and the defaults that changed under the same YAMLs |
+| [`VARIANCE.md`](VARIANCE.md) | Run-to-run variance at SF100–SF1000, 5 iterations per cell |
+| [`ABLATION-FILE-CACHE.md`](ABLATION-FILE-CACHE.md) | Hot A/B of `httpfs_external_file_cache` at SF100–SF1000 |
+| [`results/`](results/README.md) | Result tables, campaign pages, run records, the variance and ablation data, and the [Q13 failure](results/flaky-failure-q13/README.md) |
 | [`test_study.py`](test_study.py) | Recipe, config-hash and manifest checks |
