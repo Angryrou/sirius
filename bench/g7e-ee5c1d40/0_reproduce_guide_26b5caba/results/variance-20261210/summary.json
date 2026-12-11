@@ -1,0 +1,519 @@
+{
+  "all_cells_complete": true,
+  "campaign": "20261210",
+  "cells": [
+    {
+      "best_20261208_s": 45.302091,
+      "best_iteration": 5,
+      "best_london_s": 37.473543,
+      "best_of_iterations_1_2_over_london": 1.2232,
+      "best_over_20261208": 0.9733,
+      "best_over_london": 1.1766,
+      "best_s": 44.090337,
+      "cv": 0.0478,
+      "iterations_20261208_s": [
+        62.479097,
+        45.302091
+      ],
+      "iterations_london_s": [
+        38.364677,
+        37.473543
+      ],
+      "iterations_s": [
+        49.880364,
+        45.839444,
+        45.932634,
+        45.049997,
+        44.090337
+      ],
+      "max_over_min": 1.1313,
+      "median_s": 45.839444,
+      "nic_per_iteration": {
+        "bw_in_allowance_exceeded": [
+          189286,
+          437955,
+          457648,
+          569749,
+          850781
+        ],
+        "mean_rx_gbit_s": [
+          12.7255,
+          13.7876,
+          13.7986,
+          14.131,
+          14.1862
+        ],
+        "pps_allowance_exceeded": [
+          7394,
+          23642,
+          20648,
+          32178,
+          45409
+        ],
+        "rx_gb": [
+          79.6233,
+          79.3031,
+          79.5286,
+          79.8805,
+          78.4944
+        ],
+        "rx_gb_whole_samples": [
+          54.6653,
+          60.5061,
+          54.227,
+          63.2171,
+          54.2755
+        ]
+      },
+      "profile": "cold",
+      "scale_factor": 100,
+      "spread_iterations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "best_20261208_s": 11.2361,
+      "best_iteration": 5,
+      "best_london_s": 8.718906,
+      "best_of_iterations_1_2_over_london": 1.3006,
+      "best_over_20261208": 0.9629,
+      "best_over_london": 1.2408,
+      "best_s": 10.818851,
+      "cv": 0.0203,
+      "iterations_20261208_s": [
+        46.528504,
+        11.2361
+      ],
+      "iterations_london_s": [
+        37.379796,
+        8.718906
+      ],
+      "iterations_s": [
+        44.504648,
+        11.339679,
+        11.013982,
+        10.932053,
+        10.818851
+      ],
+      "max_over_min": 1.0481,
+      "median_s": 10.973018,
+      "nic_per_iteration": {
+        "bw_in_allowance_exceeded": [
+          714305,
+          81368,
+          0,
+          0,
+          0
+        ],
+        "mean_rx_gbit_s": [
+          13.6896,
+          6.0582,
+          0.3327,
+          0.012,
+          0.0076
+        ],
+        "pps_allowance_exceeded": [
+          38352,
+          4942,
+          0,
+          0,
+          0
+        ],
+        "rx_gb": [
+          76.4653,
+          8.6986,
+          0.4652,
+          0.0166,
+          0.0104
+        ],
+        "rx_gb_whole_samples": [
+          46.257,
+          0.0,
+          0.0,
+          0.0,
+          0.0
+        ]
+      },
+      "profile": "hot",
+      "scale_factor": 100,
+      "spread_iterations": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "best_20261208_s": 80.782695,
+      "best_iteration": 4,
+      "best_london_s": 53.731252,
+      "best_of_iterations_1_2_over_london": 1.2774,
+      "best_over_20261208": 0.8187,
+      "best_over_london": 1.2309,
+      "best_s": 66.135123,
+      "cv": 0.092,
+      "iterations_20261208_s": [
+        80.782695,
+        88.440673
+      ],
+      "iterations_london_s": [
+        57.164075,
+        53.731252
+      ],
+      "iterations_s": [
+        81.289767,
+        68.635696,
+        66.518264,
+        66.135123,
+        66.958529
+      ],
+      "max_over_min": 1.2291,
+      "median_s": 66.958529,
+      "nic_per_iteration": {
+        "bw_in_allowance_exceeded": [
+          100851,
+          345800,
+          680587,
+          2102847,
+          790711
+        ],
+        "mean_rx_gbit_s": [
+          25.0348,
+          29.1338,
+          30.0515,
+          30.4673,
+          30.0678
+        ],
+        "pps_allowance_exceeded": [
+          3506,
+          10804,
+          34683,
+          46344,
+          21444
+        ],
+        "rx_gb": [
+          255.6583,
+          251.4633,
+          251.39,
+          253.4104,
+          253.1767
+        ],
+        "rx_gb_whole_samples": [
+          241.9308,
+          227.4567,
+          214.6082,
+          236.7895,
+          228.4179
+        ]
+      },
+      "profile": "cold",
+      "scale_factor": 300,
+      "spread_iterations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "best_20261208_s": 20.356126,
+      "best_iteration": 5,
+      "best_london_s": 16.496861,
+      "best_of_iterations_1_2_over_london": 1.1753,
+      "best_over_20261208": 0.9389,
+      "best_over_london": 1.1585,
+      "best_s": 19.111699,
+      "cv": 0.0062,
+      "iterations_20261208_s": [
+        96.842649,
+        20.356126
+      ],
+      "iterations_london_s": [
+        53.281879,
+        16.496861
+      ],
+      "iterations_s": [
+        68.738351,
+        19.388579,
+        19.22282,
+        19.31258,
+        19.111699
+      ],
+      "max_over_min": 1.0145,
+      "median_s": 19.2677,
+      "nic_per_iteration": {
+        "bw_in_allowance_exceeded": [
+          653380,
+          24757,
+          0,
+          0,
+          0
+        ],
+        "mean_rx_gbit_s": [
+          29.1529,
+          3.1246,
+          0.01,
+          0.0086,
+          0.005
+        ],
+        "pps_allowance_exceeded": [
+          20305,
+          57,
+          0,
+          0,
+          0
+        ],
+        "rx_gb": [
+          252.0008,
+          7.7111,
+          0.0244,
+          0.0212,
+          0.0121
+        ],
+        "rx_gb_whole_samples": [
+          228.2325,
+          0.0014,
+          0.0,
+          0.0022,
+          0.0016
+        ]
+      },
+      "profile": "hot",
+      "scale_factor": 300,
+      "spread_iterations": [
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "best_20261208_s": 294.78928,
+      "best_iteration": 5,
+      "best_london_s": 118.017201,
+      "best_of_iterations_1_2_over_london": 1.8926,
+      "best_over_20261208": 0.6049,
+      "best_over_london": 1.511,
+      "best_s": 178.322688,
+      "cv": 0.1734,
+      "iterations_20261208_s": [
+        336.253384,
+        294.78928
+      ],
+      "iterations_london_s": [
+        119.584266,
+        118.017201
+      ],
+      "iterations_s": [
+        273.438097,
+        223.35759,
+        205.252853,
+        190.600947,
+        178.322688
+      ],
+      "max_over_min": 1.5334,
+      "median_s": 205.252853,
+      "nic_per_iteration": {
+        "bw_in_allowance_exceeded": [
+          0,
+          0,
+          810,
+          21798,
+          30120
+        ],
+        "mean_rx_gbit_s": [
+          25.601,
+          31.27,
+          33.9961,
+          36.5189,
+          39.0137
+        ],
+        "pps_allowance_exceeded": [
+          0,
+          0,
+          0,
+          0,
+          1120
+        ],
+        "rx_gb": [
+          878.8387,
+          877.3544,
+          877.2333,
+          875.0529,
+          875.0585
+        ],
+        "rx_gb_whole_samples": [
+          868.3913,
+          867.8877,
+          860.0215,
+          852.5918,
+          849.0666
+        ]
+      },
+      "profile": "cold",
+      "scale_factor": 1000,
+      "spread_iterations": [
+        1,
+        2,
+        3,
+        4,
+        5
+      ]
+    },
+    {
+      "best_20261208_s": 50.382438,
+      "best_iteration": 5,
+      "best_london_s": 45.809267,
+      "best_of_iterations_1_2_over_london": 1.0673,
+      "best_over_20261208": 0.9607,
+      "best_over_london": 1.0566,
+      "best_s": 48.403528,
+      "cv": 0.0045,
+      "iterations_20261208_s": [
+        272.360555,
+        50.382438
+      ],
+      "iterations_london_s": [
+        140.075371,
+        45.809267
+      ],
+      "iterations_s": [
+        184.000083,
+        48.892079,
+        48.577594,
+        48.801097,
+        48.403528
+      ],
+      "max_over_min": 1.0101,
+      "median_s": 48.689346,
+      "nic_per_iteration": {
+        "bw_in_allowance_exceeded": [
+          50481,
+          0,
+          0,
+          0,
+          0
+        ],
+        "mean_rx_gbit_s": [
+          37.7616,
+          1.0664,
+          0.0036,
+          0.0033,
+          0.0022
+        ],
+        "pps_allowance_exceeded": [
+          739,
+          0,
+          0,
+          0,
+          0
+        ],
+        "rx_gb": [
+          873.6907,
+          6.6614,
+          0.0224,
+          0.0207,
+          0.0135
+        ],
+        "rx_gb_whole_samples": [
+          848.4091,
+          0.0028,
+          0.0017,
+          0.0023,
+          0.0036
+        ]
+      },
+      "profile": "hot",
+      "scale_factor": 1000,
+      "spread_iterations": [
+        2,
+        3,
+        4,
+        5
+      ]
+    }
+  ],
+  "description": "Run-to-run variance of the S3-bound guide-reproduction cells (SF100, SF300, SF1000; cold and hot) on g7e.8xlarge, engine ee5c1d40, with 5 iterations per cell. Times are TPC-H Q1-Q22 sums in seconds. Spread statistics use iterations 1-5 for cold and 2-5 for hot. See ../../VARIANCE.md.",
+  "ended_utc": "2026-12-10T23:08:42Z",
+  "engine_commit": "ee5c1d4086ed4c5bd85fedd6d46c627987730ca3",
+  "followups": {
+    "cold_first_query_rx_rate_over_later": {
+      "100": 0.5639,
+      "1000": 0.4226,
+      "300": 0.452
+    },
+    "cold_iteration1_over_median_2_5_by_thirds": {
+      "100": [
+        1.2442,
+        1.0756,
+        1.0093
+      ],
+      "1000": [
+        1.5556,
+        1.3112,
+        1.2918
+      ],
+      "300": [
+        1.4742,
+        1.1082,
+        1.1019
+      ]
+    },
+    "cold_iteration_sum_vs_bw_in_pearson": {
+      "100": -0.9108,
+      "1000": -0.75,
+      "300": -0.5942
+    },
+    "footer_mb_per_query_median": {
+      "100": 1.165,
+      "1000": 11.718,
+      "300": 3.49
+    },
+    "hot_iteration1_over_cold_median_2_5": {
+      "100": 0.9845,
+      "1000": 0.9286,
+      "300": 1.028
+    },
+    "hot_iterations_2_5_readahead_issued": 0,
+    "hot_iterations_2_5_rx_mb_per_query_iteration_median": {
+      "100": 0.923,
+      "1000": 0.843,
+      "300": 0.892
+    },
+    "normalised_query_time_vs_elapsed_spearman": {
+      "sf100-cold": -0.4778,
+      "sf100-hot": 0.0105,
+      "sf1000-cold": -0.8574,
+      "sf1000-hot": -0.042,
+      "sf300-cold": -0.5295,
+      "sf300-hot": -0.0312
+    },
+    "rx_gb_in_5_min_before_cold_cell": {
+      "1000": 160.1,
+      "300": 69.4
+    },
+    "rx_gbit_s": {
+      "best_10s": 62.24,
+      "best_5s": 74.08,
+      "best_60s": 28.31,
+      "peak_1s": 96.22,
+      "query_windows_ge_10s_max": 49.4,
+      "query_windows_ge_10s_median": 34.95
+    },
+    "s3_retry_503_slowdown_lines": 0,
+    "worker_logs_checked": 396
+  },
+  "iterations": 5,
+  "london": {
+    "campaign": "20261123",
+    "engine_commit": "26b5caba",
+    "iterations": 2
+  },
+  "machine": "g7e.8xlarge",
+  "started_utc": "2026-12-10T21:03:54Z"
+}
