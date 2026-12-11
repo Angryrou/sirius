@@ -18,8 +18,9 @@ paths changed with no option at all.
   step after each ORDER BY (#2656).
 - Equal joins are computed once: Q11 runs 3 scans instead of 6 (#2798).
 - Scans skip Parquet row groups outside a dynamic filter's key range (#2795).
-- DuckDB's external file cache is off, so hot and pinned iterations may read Parquet
-  footers from S3 again (#2611).
+- DuckDB's external file cache is off, so every hot query fetches about 0.9 MB of
+  Parquet metadata from S3 again; turning it back on saved 1.8–2.8 s per hot Q1–Q22
+  run, 5–17% (#2611).
 - Compressed disk spills, used only by the balanced YAMLs, moved to an `O_DIRECT`
   io_uring path (#2367).
 - The DuckDB submodule moved from v2.0.0 to v2.0.1 (#2686).
@@ -35,14 +36,24 @@ engine needed.
 SF10000 points are from the 20261209 rerun; the YAML regions follow the
 [recipes](#recipes).
 
-1. **At SF100–SF1000, S3 reads cause the slowdown, not the engine.** Cold and hot run
-   1.10–2.50× London, but pinned, which reads host memory, runs 0.96–0.97× (left
-   panel). London's own engine, `26b5caba`, is as slow on this machine: SF1000 cold
-   Q1 + Q6 + Q14 takes 40.0–41.3 s on it and 41.9 s on `ee5c1d40`, against 14.2 s in
-   London.
-2. **Reading data is 50–77% of the best hot time at SF100–SF1000.** Best pinned ÷ best
-   hot, a proxy for the share after the scan, rises from 23% (SF100) to 36% (SF300) to
-   50% (SF1000), the brackets in the right panel.
+1. **At SF100–SF1000, S3 reads cause the slowdown, not query execution.** Cold and hot
+   run 1.10–2.50× London, but pinned, which reads host memory, runs 0.96–0.97× (left
+   panel).
+   - Cold reads its table data from S3 at this machine's rate. London's own engine,
+     `26b5caba`, is as slow here: SF1000 cold Q1 + Q6 + Q14 takes 40.0–41.3 s on it and
+     41.9 s on `ee5c1d40`, against 14.2 s in London. The rate also varies by day: a
+     5-iteration rerun brought the cold bests to 1.18×, 1.23× and 1.51× London
+     ([VARIANCE.md](VARIANCE.md)).
+   - Hot's best iteration reads its table data from the hot YAML's host cache. From S3
+     it fetches only about 0.9 MB of Parquet metadata per query, which DuckDB's file
+     cache no longer keeps (#2611). With that cache back on, hot's best came to 1.05×,
+     1.06× and 1.03× London (SF100, SF300, SF1000) in same-day A/Bs, from 1.25×, 1.20×
+     and 1.09× without it. The SF1000 change is about the size of day-to-day drift.
+2. **Scanning is 50–77% of the best hot time at SF100–SF1000.** Best pinned ÷ best hot,
+   a proxy for the share after the scan, rises from 23% (SF100) to 36% (SF300) to 50%
+   (SF1000), the brackets in the right panel. The metadata round trips in finding 1 are
+   11–21% of the gap between hot and pinned; the rest is the scan reading from the host
+   cache instead of from pinned tables.
 3. **At SF3000 the gap narrows, and at SF10000 `ee5c1d40` beats London.** SF3000: 1.22×
    cold, 1.03× hot. SF10000: 0.93× cold, 0.85× hot (left panel).
 4. **SF10000 Q13 fails intermittently, because a host-memory shortage is handled as a GPU
