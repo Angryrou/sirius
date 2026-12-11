@@ -4,6 +4,13 @@ PR #2611 changed `executor.scan_manager.httpfs_external_file_cache` from not pre
 
 ## Findings
 
+![Two panels: hot best ÷ London per SF for the control and with the cache on, and per-query cache on ÷ control at SF100, SF300 and SF1000](results/ablation-file-cache/ablation.svg)
+
+The grey circles are the variance campaign's cells, which ran the published recipe about
+two hours before each pair, so their gap to the hollow circles is drift between sessions
+(finding 5). The left panel shows finding 1, the right panel finding 2.
+[`scripts/plot_ablation.py`](scripts/plot_ablation.py) draws both from the CSVs.
+
 1. **Turning the cache on makes hot iterations 2–5 faster at every SF: 0.83×, 0.89× and
    0.95×** (SF100, SF300, SF1000; medians against the same-day control).
    - Against London's hot best, the cache-on bests are 1.05×, 1.06× and 1.03×, against
@@ -22,7 +29,7 @@ PR #2611 changed `executor.scan_manager.httpfs_external_file_cache` from not pre
      arm, and Q11 differs only in the order of tied rows.
    - The readahead issues nothing in iterations 2–5, and iteration 1, which reads the table
      data, differs by 2.8–3.3% between the arms.
-5. **The size of the SF1000 gain is within day-to-day drift** (see [Caveats](#caveats)).
+5. **The size of the SF1000 gain is within the drift between sessions** (see [Caveats](#caveats)).
 
 ## Setup
 
@@ -165,7 +172,7 @@ The per-query-iteration columns are medians over the 22 queries.
 ## Caveats
 
 - **The SF1000 gain is within drift.** The controls ran 3.2% (SF300) and 3.3% (SF1000) slower than the
-  campaign's cells the day before (1.0% at SF100, which ran the same day), against a within-arm CV of
+  campaign's cells about two hours earlier (1.0% at SF100), against a within-arm CV of
   0.5–1.3%. Against the campaign's cell the cache-on median is 0.92× at SF300 and 0.98× at SF1000. So the
   size of the SF1000 gain, 2.3–5.5%, is no larger than the drift; its direction holds in 20 of 22 queries.
 - **Iteration 1 was slow on 20261211 in both arms**, and why is unexplained: 101.52 and 98.67 s at SF300, 310.35 and 319.15 s at SF1000, against the campaign's
@@ -228,6 +235,7 @@ Both arms write a cell named `sf<SF>-hot`, so keep them in separate run director
 
 | Path | Contents |
 | --- | --- |
+| [`results/ablation-file-cache/ablation.svg`](results/ablation-file-cache/ablation.svg) | The figure, drawn by [`scripts/plot_ablation.py`](scripts/plot_ablation.py) from the CSVs |
 | [`results/ablation-file-cache/iteration-sums.csv`](results/ablation-file-cache/iteration-sums.csv) | Q1–Q22 sum per SF, arm (`cache-on`, `control`, `campaign-20261210`), run directory and iteration |
 | [`results/ablation-file-cache/per-query.csv`](results/ablation-file-cache/per-query.csv) | Seconds per SF, arm, query and iteration |
 | [`results/ablation-file-cache/network.csv`](results/ablation-file-cache/network.csv) | Per SF, arm, query and window (iterations 1–5, and `2-5` for the span from iteration 2's start to iteration 5's end): the window's length, the whole-sample seconds inside it, and the rx bytes, rx packets and five ENA allowance-counter deltas over those whole samples. Most single hot iterations 2–5 are shorter than one sample, so their rows hold zeros; use the `2-5` rows |
