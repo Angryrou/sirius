@@ -1,5 +1,8 @@
 # GB300 host-cap spill sweep
 
+New Sirius runs must use **DuckDB external file cache OFF**; standalone DuckDB
+runs keep it **ON**. See the [benchmark-wide policy](../../README.md#external-file-cache-policy). Historical results retain their original cache settings.
+
 Run one unpinned TPC-H query per process with the saved
 `bench/gb300/configs/cold.yaml`, changing only the host cap and proportional
 initial pool count. The five caps are 32, 64, 128, 256, and 450 GiB. The saved
@@ -8,6 +11,11 @@ keeps approximately one quarter of its capacity preallocated. Spill compression
 stays on, and max readahead scans stays at 8. No `--profile` override is used.
 Each fresh Sirius process starts with an empty Sirius cache; OS page-cache state
 is not controlled because this sweep measures batch movements, not cold I/O time.
+
+For a separate built Sirius checkout, the Python runner accepts
+`--runtime-root /path/to/built/sirius`. It retains the saved GB300 cold YAML
+from this checkout while loading the benchmark harness, extension, and datasets
+from the runtime checkout.
 
 To reproduce SF1000, SF3000, and SF10000 sequentially from the repository
 root, run:

@@ -21,6 +21,7 @@ from ktls_guard import snapshot as tls_snapshot, validate as tls_validate
 # Configured by replay.py before a worker starts. No machine-specific defaults.
 ROOT = ENGINE = REGION = INPUT = PINNED_INPUT = None
 ITERATIONS = 1
+QUERY_TIMEOUT_S = None
 WORKER = Path(__file__).with_name("worker.py")
 EVENT_PREFIX = "@@CORE_RC_EVENT "
 
@@ -53,8 +54,12 @@ def storage_for(config):
             "sirius": {
                 "memory": {
                     "disk": {
-                        "capacity_bytes": "1Ti",
-                        "downgrade_root_dirs": "/mnt/datasets/spill",
+                        # The small pinned preset has no disk tier. Check the
+                        # actual mirror device without reserving a fictitious TiB.
+                        "capacity_bytes": "1" if PINNED_INPUT else "1Ti",
+                        "downgrade_root_dirs": str(
+                            PINNED_INPUT or "/mnt/datasets/spill"
+                        ),
                     }
                 }
             }
@@ -97,6 +102,7 @@ def run_worker(
     output_root=None,
     allow_pinned_suite=False,
     stage_timeout_s=None,
+    harness_dir=None,
 ):
     label = "suite" if len(selected) > 1 else f"q{selected[0]:02}"
     out = (output_root or ROOT) / "runs" / f"sf{sf}" / kind / label
@@ -133,6 +139,8 @@ def run_worker(
     ]
     if effective:
         args += ["--config", str(effective)]
+    if harness_dir is not None:
+        args += ["--harness-dir", str(harness_dir)]
     record = {
         "scale_factor": sf,
         "kind": kind,
@@ -218,9 +226,15 @@ def run_worker(
                             seconds = (
                                 1800
                                 if kind == "reference"
-                                else (180 if sf <= 300 else 300 if sf == 1000 else 600)
+                                else (
+                                    QUERY_TIMEOUT_S
+                                    or (
+                                        180 if sf <= 300 else 300 if sf == 1000 else 600
+                                    )
+                                )
                             )
                             deadline = time.monotonic() + seconds
+                            record["query_timeout_s"] = seconds
                         elif item["event"] == "pin_begin":
                             deadline = time.monotonic() + (600 if sf == 1000 else 300)
                         elif item["event"] in ("query_end", "query_error", "pin_end"):

@@ -58,6 +58,7 @@ def expanded_query(sql, query):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--engine-root", type=Path, required=True)
+    parser.add_argument("--harness-dir", type=Path)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--input", required=True)
     parser.add_argument("--sf", type=int, required=True)
@@ -101,11 +102,25 @@ def main():
     (args.output / "storage-preflight.json").write_text(
         json.dumps(storage, indent=2) + "\n"
     )
-    sys.path.insert(0, str(args.engine_root / "test/tpch_performance"))
+    sys.path.insert(
+        0, str(args.harness_dir or args.engine_root / "test/tpch_performance")
+    )
     os.environ["SIRIUS_BUILD_PATH"] = str(
         args.engine_root / "sirius-duckdb/build/release"
     )
     m = importlib.import_module("performance_test")
+    if args.harness_dir:
+        m.REPO_ROOT = str(args.engine_root)
+    original_connect = m.duckdb.connect
+
+    def cache_aware_connect(*a, **kw):
+        kw["config"] = {
+            **kw.get("config", {}),
+            "enable_external_file_cache": str(args.kind == "reference").lower(),
+        }
+        return original_connect(*a, **kw)
+
+    m.duckdb.connect = cache_aware_connect
     original_multi = m._execute_multi
 
     def observed_multi(con, sql):
@@ -204,6 +219,7 @@ def main():
             con = original_open(
                 source, gpu_execution=False, data_source=data_source, s3_input=s3_input
             )
+            con.execute("SET enable_external_file_cache = true;")
             if args.cpu_temp:
                 args.cpu_temp.mkdir(parents=True, exist_ok=True)
                 free = os.statvfs(args.cpu_temp)
@@ -217,6 +233,13 @@ def main():
         con = original_open(
             source, gpu_execution=True, data_source=data_source, s3_input=s3_input
         )
+        con.execute("SET enable_external_file_cache = false;")
+        actual = con.execute(
+            "SELECT current_setting('enable_external_file_cache')"
+        ).fetchone()[0]
+        if actual is not False:
+            raise ValueError("Sirius requires DuckDB external file cache OFF")
+        event("duckdb_cache_policy", enable_external_file_cache=actual)
         event("engine_started", pid=os.getpid(), warmup=False)
         return con
 
@@ -227,7 +250,7 @@ def main():
     m.queries_for_scale_factor = queries
     m.open_connection = open_connection
     sys.argv = [
-        str(args.engine_root / "test/tpch_performance/performance_test.py"),
+        str(Path(m.__file__).resolve()),
         "--input",
         args.input,
         "--scale-factor",

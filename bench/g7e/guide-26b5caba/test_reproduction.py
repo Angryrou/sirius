@@ -21,6 +21,53 @@ spec.loader.exec_module(reproduction)
 
 
 class Recipes(unittest.TestCase):
+    def test_active_presets_only_change_gpu_usage(self):
+        import yaml
+
+        snapshot = HERE.parent / "results/guide-ktls-20261123/configs"
+        for sf in (100, 300, 1000, 3000, 10000):
+            for profile in ("cold", "hot", "pinned"):
+                cfg, _ = reproduction.recipe(sf, profile)
+                original = yaml.safe_load((snapshot / cfg.name).read_text())
+                gpu = original["sirius"]["memory"].setdefault("gpu", {})
+                gpu["usage_limit_fraction"] = 0.95
+                self.assertEqual(yaml.safe_load(cfg.read_text()), original)
+
+    def test_main_engine_reuses_the_timing_harness(self):
+        command = [
+            "bash",
+            str(HERE.parent / "replay.sh"),
+            "10000",
+            "cold",
+            "--source-dir",
+            "/engine",
+            "--harness-dir",
+            "/harness",
+            "--input",
+            "s3://unused/",
+            "--dry-run",
+        ]
+        plan = json.loads(subprocess.check_output(command))
+        self.assertEqual(plan["harness_commit"], reproduction.PIN)
+        self.assertTrue(plan["engine_commit"].startswith("13470d33"))
+        self.assertEqual(plan["query_timeout_s"], 1800)
+
+    def test_size_only_host_manifest_verifies_actual_s3_bytes(self):
+        from unittest.mock import Mock
+
+        client = Mock()
+        manifest = {"files": [{"path": "part.parquet", "bytes": 3}]}
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            (root / "part.parquet").write_bytes(b"abc")
+            client.get_object.return_value = {"Body": io.BytesIO(b"abc")}
+            reproduction.verify_host_input(root, manifest, client, "s3://bucket/sf/")
+            client.get_object.return_value = {"Body": io.BytesIO(b"xyz")}
+            with self.assertRaises(ValueError):
+                reproduction.verify_host_input(
+                    root, manifest, client, "s3://bucket/sf/"
+                )
+
     def test_completed_worker_events_are_read_from_saved_journal(self):
         spec = importlib.util.spec_from_file_location(
             "guide_collect", HERE / "collect.py"
@@ -189,16 +236,48 @@ class Recipes(unittest.TestCase):
         self.assertFalse((HERE.parent / "configs").exists())
         self.assertEqual(
             {p.name for p in (HERE.parent / "results").iterdir()},
-            {"guide-ktls-20261123"},
+            {"guide-ktls-20261123", "guide-ktls-20261216"},
         )
 
     def test_selected_results_match_all_22_rows_and_exact_config_hashes(self):
-        snapshot = HERE.parent / "results/guide-ktls-20261123"
+        for date in ("20261123", "20261216"):
+            with self.subTest(date=date):
+                self.check_selected_results(
+                    HERE.parent / "results" / f"guide-ktls-{date}"
+                )
+
+    def check_selected_results(self, snapshot):
         manifest = json.loads((snapshot / "manifest.json").read_text())
         with (snapshot / "per-query.csv").open() as stream:
             rows = list(csv.DictReader(stream))
         self.assertEqual(len(rows), 550)
+        self.assertEqual(len(manifest["selected"]), 13)
+        with (snapshot / "iteration-sums.csv").open() as stream:
+            passes = list(csv.DictReader(stream))
+        self.assertEqual(len(passes), 25)
+        for entry in passes:
+            values = [
+                r
+                for r in rows
+                if all(
+                    r[k] == entry[k] for k in ("scale_factor", "profile", "iteration")
+                )
+            ]
+            self.assertEqual(len(values), 22)
+            self.assertEqual({int(r["query"]) for r in values}, set(range(1, 23)))
+            self.assertAlmostEqual(
+                sum(float(r["seconds"]) for r in values), float(entry["sum_s"])
+            )
         for cell in manifest["selected"]:
+            self.assertEqual(
+                cell["sum_s"],
+                min(
+                    float(entry["sum_s"])
+                    for entry in passes
+                    if int(entry["scale_factor"]) == cell["scale_factor"]
+                    and entry["profile"] == cell["profile"]
+                ),
+            )
             selected = [
                 r
                 for r in rows
