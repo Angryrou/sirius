@@ -1,0 +1,58 @@
+{
+  "dataset": {
+    "format": "TPC-H Parquet with a generation manifest.json at the S3 prefix",
+    "location": "same-region S3 prefix (--input); pinned runs also need a byte-identical local copy (--host-input)"
+  },
+  "description": "Pinned engine, toolchain, machine, spill and dataset setup shared by every G7e study on Sirius main at 6b81163.",
+  "engine": {
+    "build_command": "pixi run make",
+    "commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+    "commit_date": "2026-12-20",
+    "commit_subject": "feat(scan): add the lake scan request and its validation (#2925)",
+    "extension": "sirius-duckdb/build/release/extension/sirius/sirius.duckdb_extension",
+    "harness": "test/performance",
+    "native_library": "build/release/install/lib64/libsirius.so.0.0.0",
+    "reference_build": {
+      "extension_sha256": "52e01adcf06d20f28e0f1e26a0e8775a90ef2edbff3d504be2c85139a32b7db9",
+      "native_library_sha256": "0c29871ae47579a862740bb5b83c85877d5c9b7d9c84940d69060ca3120a54c0",
+      "note": "Hashes of the 2026-12-21 build on the reference machine; a rebuild is not guaranteed to be byte-identical."
+    },
+    "repository": "https://github.com/sirius-db/sirius",
+    "submodules": {
+      "cucascade": "d52e9b2d390876975aa886b999c85aa0265dd3bd",
+      "duckdb": "8d78114e90a53823803660bf821f6073ac87da8c",
+      "sirius-duckdb/duckdb": "8d78114e90a53823803660bf821f6073ac87da8c",
+      "sirius-duckdb/extension-ci-tools": "55e9f697b4fb70f357cc1bd4d1893cbf217ee359",
+      "substrait": "922489d3c8c77140b189ad3847554de141378b04"
+    }
+  },
+  "machine": {
+    "gpu": "NVIDIA RTX PRO 6000 Blackwell Server Edition (97887 MiB)",
+    "instance_type": "g7e.8xlarge",
+    "kernel": "6.12.115-140.210.amzn2023.x86_64",
+    "kernel_tls": "sudo modprobe tls",
+    "memory_gib": 249,
+    "nvidia_driver": "595.112.07",
+    "os": "Amazon Linux 2023.12.20261119",
+    "vcpus": 32
+  },
+  "name": "g7e-6b81163",
+  "spill": {
+    "config_alias": "/opt/dlami/nvme -> /mnt/datasets",
+    "device_model": "Amazon EC2 NVMe Instance Storage",
+    "filesystem": "xfs",
+    "mount": "/mnt/datasets",
+    "path": "/mnt/datasets/spill",
+    "setup": "sudo bash bench/g7e-6b81163/scripts/setup_nvme_spill.sh /dev/nvme1n1"
+  },
+  "studies": [
+    "0_reproduce_guide_26b5caba"
+  ],
+  "toolchain": {
+    "conda_override_cuda": "13.5",
+    "duckdb_python": "2.0.1",
+    "nvcc": "13.5.37",
+    "pixi": "0.86.0",
+    "python": "3.14.10"
+  }
+}

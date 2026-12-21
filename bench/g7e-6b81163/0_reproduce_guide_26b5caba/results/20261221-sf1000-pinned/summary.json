@@ -1,0 +1,1550 @@
+{
+  "best_complete_iteration_sum_s": 24.353087000000002,
+  "complete": true,
+  "cpu_validated": false,
+  "errors": [],
+  "expected_measurements": 44,
+  "expected_queries": 22,
+  "iteration_totals": [
+    {
+      "available_sum_s": 55.430051,
+      "expected_queries": 22,
+      "iteration": 1,
+      "queries": 22,
+      "sum_s": 55.430051
+    },
+    {
+      "available_sum_s": 24.353087000000002,
+      "expected_queries": 22,
+      "iteration": 2,
+      "queries": 22,
+      "sum_s": 24.353087000000002
+    }
+  ],
+  "per_query": [
+    {
+      "best_s": 1.135422,
+      "iterations_s": [
+        4.918091,
+        1.135422
+      ],
+      "query": 1
+    },
+    {
+      "best_s": 0.150306,
+      "iterations_s": [
+        4.748879,
+        0.150306
+      ],
+      "query": 2
+    },
+    {
+      "best_s": 1.004022,
+      "iterations_s": [
+        3.862011,
+        1.004022
+      ],
+      "query": 3
+    },
+    {
+      "best_s": 0.562808,
+      "iterations_s": [
+        0.844342,
+        0.562808
+      ],
+      "query": 4
+    },
+    {
+      "best_s": 1.130738,
+      "iterations_s": [
+        3.702419,
+        1.130738
+      ],
+      "query": 5
+    },
+    {
+      "best_s": 0.725198,
+      "iterations_s": [
+        2.975828,
+        0.725198
+      ],
+      "query": 6
+    },
+    {
+      "best_s": 1.282334,
+      "iterations_s": [
+        1.724718,
+        1.282334
+      ],
+      "query": 7
+    },
+    {
+      "best_s": 1.557107,
+      "iterations_s": [
+        1.984342,
+        1.557107
+      ],
+      "query": 8
+    },
+    {
+      "best_s": 2.692184,
+      "iterations_s": [
+        6.463812,
+        2.692184
+      ],
+      "query": 9
+    },
+    {
+      "best_s": 1.409372,
+      "iterations_s": [
+        1.800948,
+        1.409372
+      ],
+      "query": 10
+    },
+    {
+      "best_s": 0.159282,
+      "iterations_s": [
+        0.50293,
+        0.159282
+      ],
+      "query": 11
+    },
+    {
+      "best_s": 0.755352,
+      "iterations_s": [
+        1.075204,
+        0.755352
+      ],
+      "query": 12
+    },
+    {
+      "best_s": 1.960357,
+      "iterations_s": [
+        2.176424,
+        1.960357
+      ],
+      "query": 13
+    },
+    {
+      "best_s": 1.15806,
+      "iterations_s": [
+        1.433459,
+        1.15806
+      ],
+      "query": 14
+    },
+    {
+      "best_s": 1.11173,
+      "iterations_s": [
+        1.438671,
+        1.11173
+      ],
+      "query": 15
+    },
+    {
+      "best_s": 0.335618,
+      "iterations_s": [
+        3.535421,
+        0.335618
+      ],
+      "query": 16
+    },
+    {
+      "best_s": 0.905235,
+      "iterations_s": [
+        2.631869,
+        0.905235
+      ],
+      "query": 17
+    },
+    {
+      "best_s": 1.166249,
+      "iterations_s": [
+        1.510338,
+        1.166249
+      ],
+      "query": 18
+    },
+    {
+      "best_s": 1.25009,
+      "iterations_s": [
+        1.516942,
+        1.25009
+      ],
+      "query": 19
+    },
+    {
+      "best_s": 1.328996,
+      "iterations_s": [
+        1.687942,
+        1.328996
+      ],
+      "query": 20
+    },
+    {
+      "best_s": 2.223103,
+      "iterations_s": [
+        4.194304,
+        2.223103
+      ],
+      "query": 21
+    },
+    {
+      "best_s": 0.349524,
+      "iterations_s": [
+        0.701157,
+        0.349524
+      ],
+      "query": 22
+    }
+  ],
+  "proofs": [
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker001/runs/sf1000/pinned/q01/benchmark/tpch_20261221_033724_grouped_gpu_iter2/iterations/iteration1/sirius/q1/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824268213626502,
+        "query_end_ns": 1797824273133190589
+      },
+      "iteration": 1,
+      "pid": 2280562,
+      "pin": {
+        "assigned_tables": [
+          "lineitem"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 1,
+      "seconds": 4.918091
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker001/runs/sf1000/pinned/q01/benchmark/tpch_20261221_033724_grouped_gpu_iter2/iterations/iteration2/sirius/q1/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824273143477690,
+        "query_end_ns": 1797824274280124995
+      },
+      "iteration": 2,
+      "pid": 2280562,
+      "pin": {
+        "assigned_tables": [
+          "lineitem"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 1,
+      "seconds": 1.135422
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker002/runs/sf1000/pinned/q02/benchmark/tpch_20261221_033759_grouped_gpu_iter2/iterations/iteration1/sirius/q2/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824291986456372,
+        "query_end_ns": 1797824296738995155
+      },
+      "iteration": 1,
+      "pid": 2281037,
+      "pin": {
+        "assigned_tables": [
+          "nation",
+          "part",
+          "partsupp",
+          "region",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "nation",
+          "part",
+          "partsupp",
+          "region",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 2,
+      "seconds": 4.748879
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker002/runs/sf1000/pinned/q02/benchmark/tpch_20261221_033759_grouped_gpu_iter2/iterations/iteration2/sirius/q2/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824296751454420,
+        "query_end_ns": 1797824296903183558
+      },
+      "iteration": 2,
+      "pid": 2281037,
+      "pin": {
+        "assigned_tables": [
+          "nation",
+          "part",
+          "partsupp",
+          "region",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "nation",
+          "part",
+          "partsupp",
+          "region",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 2,
+      "seconds": 0.150306
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker003/runs/sf1000/pinned/q03/benchmark/tpch_20261221_033821_grouped_gpu_iter2/iterations/iteration1/sirius/q3/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824323535679589,
+        "query_end_ns": 1797824327400205851
+      },
+      "iteration": 1,
+      "pid": 2281547,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 3,
+      "seconds": 3.862011
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker003/runs/sf1000/pinned/q03/benchmark/tpch_20261221_033821_grouped_gpu_iter2/iterations/iteration2/sirius/q3/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824327412874144,
+        "query_end_ns": 1797824328418110547
+      },
+      "iteration": 2,
+      "pid": 2281547,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 3,
+      "seconds": 1.004022
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker004/runs/sf1000/pinned/q04/benchmark/tpch_20261221_033853_grouped_gpu_iter2/iterations/iteration1/sirius/q4/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824347343389361,
+        "query_end_ns": 1797824348189992110
+      },
+      "iteration": 1,
+      "pid": 2282015,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 4,
+      "seconds": 0.844342
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker004/runs/sf1000/pinned/q04/benchmark/tpch_20261221_033853_grouped_gpu_iter2/iterations/iteration2/sirius/q4/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824348201769406,
+        "query_end_ns": 1797824348765579082
+      },
+      "iteration": 2,
+      "pid": 2282015,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 4,
+      "seconds": 0.562808
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker005/runs/sf1000/pinned/q05/benchmark/tpch_20261221_033913_grouped_gpu_iter2/iterations/iteration1/sirius/q5/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824375896285100,
+        "query_end_ns": 1797824379600962064
+      },
+      "iteration": 1,
+      "pid": 2282477,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "region",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "region",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 5,
+      "seconds": 3.702419
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker005/runs/sf1000/pinned/q05/benchmark/tpch_20261221_033913_grouped_gpu_iter2/iterations/iteration2/sirius/q5/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824379612793542,
+        "query_end_ns": 1797824380744793568
+      },
+      "iteration": 2,
+      "pid": 2282477,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "region",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "region",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 5,
+      "seconds": 1.130738
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker006/runs/sf1000/pinned/q06/benchmark/tpch_20261221_033945_grouped_gpu_iter2/iterations/iteration1/sirius/q6/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824402937921074,
+        "query_end_ns": 1797824405917040712
+      },
+      "iteration": 1,
+      "pid": 2282998,
+      "pin": {
+        "assigned_tables": [
+          "lineitem"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 6,
+      "seconds": 2.975828
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker006/runs/sf1000/pinned/q06/benchmark/tpch_20261221_033945_grouped_gpu_iter2/iterations/iteration2/sirius/q6/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824405929114095,
+        "query_end_ns": 1797824406655500671
+      },
+      "iteration": 2,
+      "pid": 2282998,
+      "pin": {
+        "assigned_tables": [
+          "lineitem"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 6,
+      "seconds": 0.725198
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker007/runs/sf1000/pinned/q07/benchmark/tpch_20261221_034011_grouped_gpu_iter2/iterations/iteration1/sirius/q7/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824436387879705,
+        "query_end_ns": 1797824438115390830
+      },
+      "iteration": 1,
+      "pid": 2283464,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 7,
+      "seconds": 1.724718
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker007/runs/sf1000/pinned/q07/benchmark/tpch_20261221_034011_grouped_gpu_iter2/iterations/iteration2/sirius/q7/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824438121065470,
+        "query_end_ns": 1797824439404668262
+      },
+      "iteration": 2,
+      "pid": 2283464,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 7,
+      "seconds": 1.282334
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker008/runs/sf1000/pinned/q08/benchmark/tpch_20261221_034044_grouped_gpu_iter2/iterations/iteration1/sirius/q8/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824473685817113,
+        "query_end_ns": 1797824475673283110
+      },
+      "iteration": 1,
+      "pid": 2283984,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "region",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "region",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 8,
+      "seconds": 1.984342
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker008/runs/sf1000/pinned/q08/benchmark/tpch_20261221_034044_grouped_gpu_iter2/iterations/iteration2/sirius/q8/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824475682257745,
+        "query_end_ns": 1797824477240642033
+      },
+      "iteration": 2,
+      "pid": 2283984,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "region",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "region",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 8,
+      "seconds": 1.557107
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker009/runs/sf1000/pinned/q09/benchmark/tpch_20261221_034122_grouped_gpu_iter2/iterations/iteration1/sirius/q9/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824513007345503,
+        "query_end_ns": 1797824519475867824
+      },
+      "iteration": 1,
+      "pid": 2284461,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 9,
+      "seconds": 6.463812
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker009/runs/sf1000/pinned/q09/benchmark/tpch_20261221_034122_grouped_gpu_iter2/iterations/iteration2/sirius/q9/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824519486967618,
+        "query_end_ns": 1797824522180872703
+      },
+      "iteration": 2,
+      "pid": 2284461,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 9,
+      "seconds": 2.692184
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker010/runs/sf1000/pinned/q10/benchmark/tpch_20261221_034207_grouped_gpu_iter2/iterations/iteration1/sirius/q10/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824547485796015,
+        "query_end_ns": 1797824549291174834
+      },
+      "iteration": 1,
+      "pid": 2284946,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 10,
+      "seconds": 1.800948
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker010/runs/sf1000/pinned/q10/benchmark/tpch_20261221_034207_grouped_gpu_iter2/iterations/iteration2/sirius/q10/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824549302581573,
+        "query_end_ns": 1797824550713134777
+      },
+      "iteration": 2,
+      "pid": 2284946,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "nation",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 10,
+      "seconds": 1.409372
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker011/runs/sf1000/pinned/q11/benchmark/tpch_20261221_034235_grouped_gpu_iter2/iterations/iteration1/sirius/q11/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824564194813675,
+        "query_end_ns": 1797824565638866300
+      },
+      "iteration": 1,
+      "pid": 2285468,
+      "pin": {
+        "assigned_tables": [
+          "nation",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "nation",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 11,
+      "seconds": 0.50293
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker011/runs/sf1000/pinned/q11/benchmark/tpch_20261221_034235_grouped_gpu_iter2/iterations/iteration2/sirius/q11/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824565948202026,
+        "query_end_ns": 1797824567003298686
+      },
+      "iteration": 2,
+      "pid": 2285468,
+      "pin": {
+        "assigned_tables": [
+          "nation",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "nation",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 11,
+      "seconds": 0.159282
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker012/runs/sf1000/pinned/q12/benchmark/tpch_20261221_034252_grouped_gpu_iter2/iterations/iteration1/sirius/q12/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824589241059962,
+        "query_end_ns": 1797824590319556428
+      },
+      "iteration": 1,
+      "pid": 2285906,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 12,
+      "seconds": 1.075204
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker012/runs/sf1000/pinned/q12/benchmark/tpch_20261221_034252_grouped_gpu_iter2/iterations/iteration2/sirius/q12/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824590327363722,
+        "query_end_ns": 1797824591083739843
+      },
+      "iteration": 2,
+      "pid": 2285906,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 12,
+      "seconds": 0.755352
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker013/runs/sf1000/pinned/q13/benchmark/tpch_20261221_034315_grouped_gpu_iter2/iterations/iteration1/sirius/q13/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824612756922991,
+        "query_end_ns": 1797824614937207219
+      },
+      "iteration": 1,
+      "pid": 2286370,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 13,
+      "seconds": 2.176424
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker013/runs/sf1000/pinned/q13/benchmark/tpch_20261221_034315_grouped_gpu_iter2/iterations/iteration2/sirius/q13/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824614947512907,
+        "query_end_ns": 1797824616908783248
+      },
+      "iteration": 2,
+      "pid": 2286370,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 13,
+      "seconds": 1.960357
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker014/runs/sf1000/pinned/q14/benchmark/tpch_20261221_034341_grouped_gpu_iter2/iterations/iteration1/sirius/q14/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824645139093632,
+        "query_end_ns": 1797824646574557816
+      },
+      "iteration": 1,
+      "pid": 2286882,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "part"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "part"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 14,
+      "seconds": 1.433459
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker014/runs/sf1000/pinned/q14/benchmark/tpch_20261221_034341_grouped_gpu_iter2/iterations/iteration2/sirius/q14/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824646584102290,
+        "query_end_ns": 1797824647743161812
+      },
+      "iteration": 2,
+      "pid": 2286882,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "part"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "part"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 14,
+      "seconds": 1.15806
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker015/runs/sf1000/pinned/q15/benchmark/tpch_20261221_034412_grouped_gpu_iter2/iterations/iteration1/sirius/q15/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824674640066834,
+        "query_end_ns": 1797824676079767484
+      },
+      "iteration": 1,
+      "pid": 2287350,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 15,
+      "seconds": 1.438671
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker015/runs/sf1000/pinned/q15/benchmark/tpch_20261221_034412_grouped_gpu_iter2/iterations/iteration2/sirius/q15/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824676091155527,
+        "query_end_ns": 1797824677203757226
+      },
+      "iteration": 2,
+      "pid": 2287350,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 15,
+      "seconds": 1.11173
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker016/runs/sf1000/pinned/q16/benchmark/tpch_20261221_034441_grouped_gpu_iter2/iterations/iteration1/sirius/q16/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824690075291456,
+        "query_end_ns": 1797824693627374932
+      },
+      "iteration": 1,
+      "pid": 2287867,
+      "pin": {
+        "assigned_tables": [
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 16,
+      "seconds": 3.535421
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker016/runs/sf1000/pinned/q16/benchmark/tpch_20261221_034441_grouped_gpu_iter2/iterations/iteration2/sirius/q16/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824693649080051,
+        "query_end_ns": 1797824693995253512
+      },
+      "iteration": 2,
+      "pid": 2287867,
+      "pin": {
+        "assigned_tables": [
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 16,
+      "seconds": 0.335618
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker017/runs/sf1000/pinned/q17/benchmark/tpch_20261221_034458_grouped_gpu_iter2/iterations/iteration1/sirius/q17/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824719751386021,
+        "query_end_ns": 1797824722384947850
+      },
+      "iteration": 1,
+      "pid": 2288324,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "part"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "part"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 17,
+      "seconds": 2.631869
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker017/runs/sf1000/pinned/q17/benchmark/tpch_20261221_034458_grouped_gpu_iter2/iterations/iteration2/sirius/q17/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824722397380705,
+        "query_end_ns": 1797824723303937538
+      },
+      "iteration": 2,
+      "pid": 2288324,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "part"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "part"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 17,
+      "seconds": 0.905235
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker018/runs/sf1000/pinned/q18/benchmark/tpch_20261221_034528_grouped_gpu_iter2/iterations/iteration1/sirius/q18/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824741949596913,
+        "query_end_ns": 1797824743464720264
+      },
+      "iteration": 1,
+      "pid": 2288784,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 18,
+      "seconds": 1.510338
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker018/runs/sf1000/pinned/q18/benchmark/tpch_20261221_034528_grouped_gpu_iter2/iterations/iteration2/sirius/q18/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824743472611398,
+        "query_end_ns": 1797824744640278136
+      },
+      "iteration": 2,
+      "pid": 2288784,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "lineitem",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 18,
+      "seconds": 1.166249
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker019/runs/sf1000/pinned/q19/benchmark/tpch_20261221_034549_grouped_gpu_iter2/iterations/iteration1/sirius/q19/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824772777061747,
+        "query_end_ns": 1797824774295275129
+      },
+      "iteration": 1,
+      "pid": 2289236,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "part"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "part"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 19,
+      "seconds": 1.516942
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker019/runs/sf1000/pinned/q19/benchmark/tpch_20261221_034549_grouped_gpu_iter2/iterations/iteration2/sirius/q19/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824774303941911,
+        "query_end_ns": 1797824775555046083
+      },
+      "iteration": 2,
+      "pid": 2289236,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "part"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "part"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 19,
+      "seconds": 1.25009
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker020/runs/sf1000/pinned/q20/benchmark/tpch_20261221_034620_grouped_gpu_iter2/iterations/iteration1/sirius/q20/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824805936077549,
+        "query_end_ns": 1797824807670642395
+      },
+      "iteration": 1,
+      "pid": 2289762,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "nation",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "nation",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 20,
+      "seconds": 1.687942
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker020/runs/sf1000/pinned/q20/benchmark/tpch_20261221_034620_grouped_gpu_iter2/iterations/iteration2/sirius/q20/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824807714137395,
+        "query_end_ns": 1797824809080396313
+      },
+      "iteration": 2,
+      "pid": 2289762,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "nation",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "nation",
+          "part",
+          "partsupp",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 20,
+      "seconds": 1.328996
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker021/runs/sf1000/pinned/q21/benchmark/tpch_20261221_034654_grouped_gpu_iter2/iterations/iteration1/sirius/q21/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824833568104598,
+        "query_end_ns": 1797824837766083795
+      },
+      "iteration": 1,
+      "pid": 2290227,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 21,
+      "seconds": 4.194304
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker021/runs/sf1000/pinned/q21/benchmark/tpch_20261221_034654_grouped_gpu_iter2/iterations/iteration2/sirius/q21/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824837779305218,
+        "query_end_ns": 1797824840004132685
+      },
+      "iteration": 2,
+      "pid": 2290227,
+      "pin": {
+        "assigned_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "lineitem",
+          "nation",
+          "orders",
+          "supplier"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 21,
+      "seconds": 2.223103
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker022/runs/sf1000/pinned/q22/benchmark/tpch_20261221_034724_grouped_gpu_iter2/iterations/iteration1/sirius/q22/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824854088885011,
+        "query_end_ns": 1797824854791017873
+      },
+      "iteration": 1,
+      "pid": 2290755,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 22,
+      "seconds": 0.701157
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-20261221/sf1000-pinned/worker022/runs/sf1000/pinned/q22/benchmark/tpch_20261221_034724_grouped_gpu_iter2/iterations/iteration2/sirius/q22/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797824854802470394,
+        "query_end_ns": 1797824855152917309
+      },
+      "iteration": 2,
+      "pid": 2290755,
+      "pin": {
+        "assigned_tables": [
+          "customer",
+          "orders"
+        ],
+        "correct": true,
+        "expected_tables": [
+          "customer",
+          "orders"
+        ],
+        "fallback_messages": [],
+        "host_pin_calls_verified": true
+      },
+      "query": 22,
+      "seconds": 0.349524
+    }
+  ],
+  "queries_with_timings": 22,
+  "successful_measurements": 44
+}

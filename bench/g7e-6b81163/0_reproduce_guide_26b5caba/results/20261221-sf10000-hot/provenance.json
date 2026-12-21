@@ -1,0 +1,61 @@
+{
+  "config_sha256": "bef0c0b30b43220d789d5fc7b3c69db44000333536e588c1bdf3cdde184094fe",
+  "cpu_validation_requested": false,
+  "dataset": {
+    "bucket": "clyu-duckdb-sirius-bench-us-west-2",
+    "region": "us-west-2",
+    "tables_present": [
+      "region",
+      "nation",
+      "supplier",
+      "customer",
+      "part",
+      "partsupp",
+      "orders",
+      "lineitem"
+    ]
+  },
+  "ec2": {
+    "architecture": "x86_64",
+    "availabilityZone": "us-west-2d",
+    "imageId": "ami-0ef61de44b7e32b17",
+    "instanceType": "g7e.8xlarge",
+    "region": "us-west-2"
+  },
+  "extension_sha256": "52e01adcf06d20f28e0f1e26a0e8775a90ef2edbff3d504be2c85139a32b7db9",
+  "manifest_sha256": "fc76e458817dda84de3144b1afdd81c8423edd1c3769e763ed025b0caffd36dd",
+  "native_library_sha256": "0c29871ae47579a862740bb5b83c85877d5c9b7d9c84940d69060ca3120a54c0",
+  "runner_sha256": {
+    "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+    "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+    "replay.py": "eb502d4d104019801e2c622507ba10412814ff8d90cd0d5db529e8a6b9581980",
+    "supervisor.py": "e42ffa05aa4b013ac5c69e273827ae4b69e0c9e7590165227a06263e2ce7422b",
+    "test_reproduction.py": "a1c8d454d7ee16a3357e91af1af430967130a6f585b9056465fd861d58dff0cf",
+    "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+    "worker.py": "95a71b9d774fbd47c70df18b53cceb4b9264b18ac36bbda59adcb12a5ae959e5"
+  },
+  "source_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+  "storage": {
+    "disk_spill_enabled": true,
+    "mounts": [
+      {
+        "allow_ebs": false,
+        "devices": [
+          {
+            "model": "Amazon EC2 NVMe Instance Storage",
+            "name": "/dev/nvme1n1",
+            "type": "disk"
+          }
+        ],
+        "free_bytes": 1489928056832,
+        "mount": {
+          "source": "/dev/nvme1n1",
+          "target": "/mnt/datasets"
+        },
+        "path": "/mnt/datasets/spill"
+      }
+    ]
+  },
+  "study": "0_reproduce_guide_26b5caba",
+  "study_sha256": "e153338b2dd3b23ca5e25c9a321927ac0579c664365e9ac3ba92af079910ae6b"
+}
