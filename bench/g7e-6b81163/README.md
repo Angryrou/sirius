@@ -7,7 +7,7 @@ the `26b5caba` London reproduction and is not modified.
 
 | Study | Status |
 | --- | --- |
-| [`0_reproduce_guide_26b5caba/`](0_reproduce_guide_26b5caba/README.md) | London guide configs on `6b81163`, with `httpfs_external_file_cache: true`: all 7 cells at SF1000–SF10000 complete; SF10000 runs 0.82× London cold and 0.77× hot; hot is at parity at SF1000 and SF3000; cold is 1.09–1.13×, bound by the S3 read rate |
+| [`0_reproduce_guide_26b5caba/`](0_reproduce_guide_26b5caba/README.md) | London's December 16 guide matrix on `6b81163`: all 7 cells at SF1000–SF10000 complete; hot within 3% of London; SF10000 1.01× cold and 0.97× hot; cold 1.09× and 1.16× at SF1000 and SF3000, bound by the S3 read rate |
 | [`1_lhs_config_sampling/`](1_lhs_config_sampling/README.md) | Planned: Latin hypercube sampling of the configuration space |
 | [`2_tuning_session/`](2_tuning_session/README.md) | Planned: budgeted tuning sessions seeded by study 1 |
 
