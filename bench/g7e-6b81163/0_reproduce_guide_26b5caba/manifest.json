@@ -29,7 +29,155 @@
     }
   },
   "reference": "bench/g7e/results/guide-ktls-20261216",
-  "results": [],
+  "results": [
+    {
+      "archive": {
+        "bytes": 24322268,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf1000-cold.tar.zst",
+        "sha256": "4a7335c737e97b870ffe5b38d688699fef7cc9bf9e2a5b78f472eb64b51579f5"
+      },
+      "best_complete_iteration_sum_s": 138.867939,
+      "complete": true,
+      "config": "cpu-budget-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf1000-cold",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf1000-cold",
+      "scale_factor": 1000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 24038233,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf1000-hot.tar.zst",
+        "sha256": "21a46c5f0c9ab25b801059e8c871aea3dd44a6d4dc363d65aed4ee6a022ce72e"
+      },
+      "best_complete_iteration_sum_s": 47.149585,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf1000-hot",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf1000-hot",
+      "scale_factor": 1000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 23928335,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf1000-pinned.tar.zst",
+        "sha256": "f8fc342af0f8e32b0732aac2aab01dd5056e60273d79135b9e0ecb030064d4e7"
+      },
+      "best_complete_iteration_sum_s": 24.29198,
+      "complete": true,
+      "config": "cpu-budget-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf1000-pinned",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "pinned",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf1000-pinned",
+      "scale_factor": 1000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 34288496,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf3000-cold.tar.zst",
+        "sha256": "9aba90dc68a34c1f9198a6d7c14053ac2e4df80fbe8ec7150a44c12cb4aba007"
+      },
+      "best_complete_iteration_sum_s": 415.241922,
+      "complete": true,
+      "config": "balanced-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf3000-cold",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf3000-cold",
+      "scale_factor": 3000,
+      "selected_iteration": 1
+    },
+    {
+      "archive": {
+        "bytes": 68338199,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf3000-hot.tar.zst",
+        "sha256": "43a6bf26c7ad82cbebefc19294cf45991aced316bdfecc49bf5114dcea18900c"
+      },
+      "best_complete_iteration_sum_s": 276.66810399999997,
+      "complete": true,
+      "config": "balanced-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf3000-hot",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf3000-hot",
+      "scale_factor": 3000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 230485179,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf10000-cold.tar.zst",
+        "sha256": "bef8b7c7184efe95bc42e16158dcf3f45ccd5d45a6c1e8bae03fc99f4aae1fd6"
+      },
+      "best_complete_iteration_sum_s": 1555.078231,
+      "complete": true,
+      "config": "balanced-cold.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf10000-cold",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "cold",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-cold",
+      "scale_factor": 10000,
+      "selected_iteration": 2
+    },
+    {
+      "archive": {
+        "bytes": 230612408,
+        "path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/archives/sf10000-hot.tar.zst",
+        "sha256": "04522e1ad999c026e80b9ee9eaef3656357c3e8d9021ce486a61ed2c41076473"
+      },
+      "best_complete_iteration_sum_s": 1570.29505,
+      "complete": true,
+      "config": "balanced-hot.yaml",
+      "cpu_validated": false,
+      "directory": "results/20261221-sf10000-hot",
+      "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+      "errors": [],
+      "failure": null,
+      "full_suite": true,
+      "partial_iterations": [],
+      "profile": "hot",
+      "run_dir": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot",
+      "scale_factor": 10000,
+      "selected_iteration": 2
+    }
+  ],
   "schedule": {
     "cold": "one fresh process per (query, iteration), harness --mode isolated",
     "default_iterations": "2; 1 for SF3000 cold",

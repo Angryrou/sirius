@@ -1,0 +1,14 @@
+scale_factor,profile,iteration,queries,sum_s,selected_iteration
+1000,cold,1,22,178.423422,False
+1000,cold,2,22,138.867939,True
+1000,hot,1,22,133.713866,False
+1000,hot,2,22,47.149585,True
+1000,pinned,1,22,31.701068,False
+1000,pinned,2,22,24.29198,True
+3000,cold,1,22,415.241922,True
+3000,hot,1,22,390.885257,False
+3000,hot,2,22,276.668104,True
+10000,cold,1,22,1561.732061,False
+10000,cold,2,22,1555.078231,True
+10000,hot,1,22,1662.243715,False
+10000,hot,2,22,1570.29505,True

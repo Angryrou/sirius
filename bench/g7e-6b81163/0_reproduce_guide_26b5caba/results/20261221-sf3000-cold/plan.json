@@ -1,0 +1,211 @@
+{
+  "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+  "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+  "harness_profile": null,
+  "profile": "cold",
+  "scale_factor": 3000,
+  "session_sql": "SET enable_duckdb_fallback = false; SET enable_external_file_cache = false; SET threads = 24;\n",
+  "steps": [
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        1
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        2
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        3
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        4
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        5
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        6
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        7
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        8
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        9
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        10
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        11
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        12
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        13
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        14
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        15
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        16
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        17
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        18
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        19
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        20
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        21
+      ]
+    },
+    {
+      "config": "/mnt/sirius-data/sirius/bench/g7e-6b81163/0_reproduce_guide_26b5caba/config/balanced-cold.yaml",
+      "iterations": [
+        1
+      ],
+      "queries": [
+        22
+      ]
+    }
+  ],
+  "study": "0_reproduce_guide_26b5caba",
+  "warmup": false,
+  "worker_mode": "isolated"
+}

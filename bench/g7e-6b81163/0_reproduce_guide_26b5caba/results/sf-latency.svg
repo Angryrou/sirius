@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="524" viewBox="0 0 1100 524" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">TPC-H Q1–Q22 latency by scale factor, g7e.8xlarge</title>
+<desc id="desc">Best Q1–Q22 sum per scale factor and profile. SF1000 cold: 6b81163c 138.87 s, London 127.24 s, 1.09× London; SF1000 hot: 6b81163c 47.15 s, London 46.85 s, 1.01× London; SF1000 pinned: 6b81163c 24.29 s, London 24.80 s, 0.98× London; SF3000 cold: 6b81163c 415.24 s, London 359.51 s, 1.16× London; SF3000 hot: 6b81163c 276.67 s, London 276.13 s, 1.00× London; SF10000 cold: 6b81163c 1,555.08 s, London 1,532.74 s, 1.01× London; SF10000 hot: 6b81163c 1,570.30 s, London 1,620.05 s, 0.97× London.</desc>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-pinned{fill:#00b894}.line-pinned{stroke:#00b894}.fill-key{fill:#666666}.line-key{stroke:#666666}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-pinned{fill:#00a888}.line-pinned{stroke:#00a888}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}}</style>
+<rect class="surface" width="1100" height="524" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">TPC-H Q1–Q22 latency by scale factor, g7e.8xlarge</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">London's results (eu-west-2, Sirius 13470d33) of the guide configs reproduced on Sirius 6b81163c (us-west-2).</text>
+<text x="20.0" y="76.0" class="muted" font-size="14" text-anchor="start">Points are each run's best of 2 complete iterations (SF3000 cold has 1); neither ran pinned above SF1000.</text>
+<text x="577.5" y="508.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">TPC-H scale factor (log scale)</text>
+<circle cx="25" cy="104" r="5" class="fill-cold"/>
+<text x="36.0" y="104.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">cold</text>
+<circle cx="90.6" cy="104" r="5" class="fill-hot"/>
+<text x="101.6" y="104.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">hot</text>
+<circle cx="148.8" cy="104" r="5" class="fill-pinned"/>
+<text x="159.8" y="104.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">pinned</text>
+<polyline points="240.2,104.0 270.2,104.0" class="line-key" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="255.2" cy="104.0" r="5" class="fill-key" stroke-width="2"/>
+<text x="278.2" y="104.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">6b81163c, best iteration</text>
+<path d="M488.3 95.5l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-key" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="504.8" y="104.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">London 13470d33, best iteration</text>
+<path d="M758.7 96.0h5M761.2 96.0V112.0M758.7 112.0h5" class="line-key" fill="none" stroke-width="1"/>
+<text x="770.2" y="104.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">pinned ÷ hot</text>
+<text x="20.0" y="138.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Ratio to London 13470d33 (best ÷ best; 1× = London)</text>
+<text x="141.7" y="160.0" class="muted" font-size="14" text-anchor="middle" dy="0.35em">CPU-budget YAML</text>
+<text x="373.2" y="160.0" class="muted" font-size="14" text-anchor="middle" dy="0.35em">balanced YAML</text>
+<line x1="208.5" y1="150" x2="208.5" y2="452" class="axis"/>
+<text x="57.0" y="452.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">0.75×</text>
+<text x="57.0" y="335.8" class="tick" font-size="14" text-anchor="end" dy="0.35em">1×</text>
+<text x="57.0" y="172.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.5×</text>
+<text x="119.0" y="480.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF1000</text>
+<text x="297.9" y="480.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF3000</text>
+<text x="494.0" y="480.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF10000</text>
+<path d="M67 452.0V172.0M67 452.0h-6M67 335.8h-6M67 172.0h-6M119.0 460H494.0M119.0 460v6M297.9 460v6M494.0 460v6" class="spine" fill="none" stroke-width="1.25" stroke-linecap="square"/>
+<line x1="75" y1="335.8" x2="538" y2="335.8" class="line-key" stroke-width="1.25"/>
+<text x="83.0" y="184.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">slower than London</text>
+<text x="83.0" y="440.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">faster than London</text>
+<polyline points="95.0,300.5 273.9,277.6 470.0,329.9" class="line-cold" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="119.0,333.2 297.9,335.0 494.0,348.4" class="line-hot" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="143.0,344.1" class="line-pinned" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<g><title>SF1000 cold: 6b81163c 138.87 s, London 127.24 s, 1.09× London</title><circle cx="95.0" cy="300.5" r="12" fill="none" pointer-events="all"/><circle cx="95.0" cy="300.5" r="5" class="fill-cold ring" stroke-width="2"/><text x="95.0" y="286.5" class="ink" font-size="14" text-anchor="middle" dy="0.35em">1.09×</text></g>
+<g><title>SF1000 hot: 6b81163c 47.15 s, London 46.85 s, 1.01× London</title><circle cx="119.0" cy="333.2" r="12" fill="none" pointer-events="all"/><circle cx="119.0" cy="333.2" r="5" class="fill-hot ring" stroke-width="2"/><text x="119.0" y="319.2" class="ink" font-size="14" text-anchor="middle" dy="0.35em">1.01×</text></g>
+<g><title>SF1000 pinned: 6b81163c 24.29 s, London 24.80 s, 0.98× London</title><circle cx="143.0" cy="344.1" r="12" fill="none" pointer-events="all"/><circle cx="143.0" cy="344.1" r="5" class="fill-pinned ring" stroke-width="2"/><text x="143.0" y="358.1" class="ink" font-size="14" text-anchor="middle" dy="0.35em">0.98×</text></g>
+<g><title>SF3000 cold: 6b81163c 415.24 s, London 359.51 s, 1.16× London</title><circle cx="273.9" cy="277.6" r="12" fill="none" pointer-events="all"/><circle cx="273.9" cy="277.6" r="5" class="fill-cold ring" stroke-width="2"/><text x="273.9" y="263.6" class="ink" font-size="14" text-anchor="middle" dy="0.35em">1.16×</text></g>
+<g><title>SF3000 hot: 6b81163c 276.67 s, London 276.13 s, 1.00× London</title><circle cx="297.9" cy="335.0" r="12" fill="none" pointer-events="all"/><circle cx="297.9" cy="335.0" r="5" class="fill-hot ring" stroke-width="2"/><text x="297.9" y="349.0" class="ink" font-size="14" text-anchor="middle" dy="0.35em">1.00×</text></g>
+<g><title>SF10000 cold: 6b81163c 1,555.08 s, London 1,532.74 s, 1.01× London</title><circle cx="470.0" cy="329.9" r="12" fill="none" pointer-events="all"/><circle cx="470.0" cy="329.9" r="5" class="fill-cold ring" stroke-width="2"/><text x="474.0" y="315.9" class="ink" font-size="14" text-anchor="middle" dy="0.35em">1.01×</text></g>
+<g><title>SF10000 hot: 6b81163c 1,570.30 s, London 1,620.05 s, 0.97× London</title><circle cx="494.0" cy="348.4" r="12" fill="none" pointer-events="all"/><circle cx="494.0" cy="348.4" r="5" class="fill-hot ring" stroke-width="2"/><text x="494.0" y="362.4" class="ink" font-size="14" text-anchor="middle" dy="0.35em">0.97×</text></g>
+<text x="562.0" y="138.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Latency, Q1–Q22 sum (s, log scale)</text>
+<text x="683.7" y="160.0" class="muted" font-size="14" text-anchor="middle" dy="0.35em">CPU-budget YAML</text>
+<text x="915.2" y="160.0" class="muted" font-size="14" text-anchor="middle" dy="0.35em">balanced YAML</text>
+<line x1="750.5" y1="150" x2="750.5" y2="452" class="axis"/>
+<text x="599.0" y="452.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">10</text>
+<text x="599.0" y="398.1" class="tick" font-size="14" text-anchor="end" dy="0.35em">30</text>
+<text x="599.0" y="339.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">100</text>
+<text x="599.0" y="285.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">300</text>
+<text x="599.0" y="225.9" class="tick" font-size="14" text-anchor="end" dy="0.35em">1,000</text>
+<text x="599.0" y="172.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">3,000</text>
+<text x="661.0" y="480.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF1000</text>
+<text x="839.9" y="480.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF3000</text>
+<text x="1036.0" y="480.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF10000</text>
+<path d="M609 452.0V172.0M609 452.0h-6M609 398.1h-6M609 339.0h-6M609 285.0h-6M609 225.9h-6M609 172.0h-6M661.0 460H1036.0M661.0 460v6M839.9 460v6M1036.0 460v6" class="spine" fill="none" stroke-width="1.25" stroke-linecap="square"/>
+<polyline points="637.0,322.8 815.9,269.1 1012.0,204.3" class="line-cold" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="661.0,375.9 839.9,289.0 1036.0,203.8" class="line-hot" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<polyline points="685.0,408.4" class="line-pinned" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g><title>SF1000 cold: 6b81163c 138.87 s, London 127.24 s, 1.09× London</title><circle cx="637.0" cy="322.8" r="12" fill="none" pointer-events="all"/><circle cx="637.0" cy="327.1" r="12" fill="none" pointer-events="all"/><circle cx="637.0" cy="322.8" r="5" class="fill-cold ring" stroke-width="2"/><path d="M637.0 318.6l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF1000 hot: 6b81163c 47.15 s, London 46.85 s, 1.01× London</title><circle cx="661.0" cy="375.9" r="12" fill="none" pointer-events="all"/><circle cx="661.0" cy="376.2" r="12" fill="none" pointer-events="all"/><circle cx="661.0" cy="375.9" r="5" class="fill-hot ring" stroke-width="2"/><path d="M661.0 367.7l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-hot" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF1000 pinned: 6b81163c 24.29 s, London 24.80 s, 0.98× London</title><circle cx="685.0" cy="408.4" r="12" fill="none" pointer-events="all"/><circle cx="685.0" cy="407.4" r="12" fill="none" pointer-events="all"/><circle cx="685.0" cy="408.4" r="5" class="fill-pinned ring" stroke-width="2"/><path d="M685.0 398.9l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-pinned" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF3000 cold: 6b81163c 415.24 s, London 359.51 s, 1.16× London</title><circle cx="815.9" cy="269.1" r="12" fill="none" pointer-events="all"/><circle cx="815.9" cy="276.2" r="12" fill="none" pointer-events="all"/><circle cx="815.9" cy="269.1" r="5" class="fill-cold ring" stroke-width="2"/><path d="M815.9 267.7l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF3000 hot: 6b81163c 276.67 s, London 276.13 s, 1.00× London</title><circle cx="839.9" cy="289.0" r="12" fill="none" pointer-events="all"/><circle cx="839.9" cy="289.1" r="12" fill="none" pointer-events="all"/><circle cx="839.9" cy="289.0" r="5" class="fill-hot ring" stroke-width="2"/><path d="M839.9 280.6l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-hot" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF10000 cold: 6b81163c 1,555.08 s, London 1,532.74 s, 1.01× London</title><circle cx="1012.0" cy="204.3" r="12" fill="none" pointer-events="all"/><circle cx="1012.0" cy="205.0" r="12" fill="none" pointer-events="all"/><circle cx="1012.0" cy="204.3" r="5" class="fill-cold ring" stroke-width="2"/><path d="M1012.0 196.5l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF10000 hot: 6b81163c 1,570.30 s, London 1,620.05 s, 0.97× London</title><circle cx="1036.0" cy="203.8" r="12" fill="none" pointer-events="all"/><circle cx="1036.0" cy="202.2" r="12" fill="none" pointer-events="all"/><circle cx="1036.0" cy="203.8" r="5" class="fill-hot ring" stroke-width="2"/><path d="M1036.0 193.7l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-hot" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>SF1000 pinned ÷ hot: 51.5% (24.29 s of 47.15 s)</title><path d="M670.5 375.9h5M673.0 375.9V408.4M670.5 408.4h5" class="line-key" fill="none" stroke-width="1"/><text x="679.0" y="386.2" class="muted" font-size="14" text-anchor="start" dy="0.35em">52%</text></g>
+</svg>

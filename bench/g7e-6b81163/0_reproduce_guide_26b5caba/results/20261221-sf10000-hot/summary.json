@@ -1,0 +1,866 @@
+{
+  "best_complete_iteration_sum_s": 1570.29505,
+  "complete": true,
+  "cpu_validated": false,
+  "errors": [],
+  "expected_measurements": 44,
+  "expected_queries": 22,
+  "iteration_totals": [
+    {
+      "available_sum_s": 1662.243715,
+      "expected_queries": 22,
+      "iteration": 1,
+      "queries": 22,
+      "sum_s": 1662.243715
+    },
+    {
+      "available_sum_s": 1570.29505,
+      "expected_queries": 22,
+      "iteration": 2,
+      "queries": 22,
+      "sum_s": 1570.29505
+    }
+  ],
+  "per_query": [
+    {
+      "best_s": 53.617747,
+      "iterations_s": [
+        55.76018,
+        53.617747
+      ],
+      "query": 1
+    },
+    {
+      "best_s": 2.937504,
+      "iterations_s": [
+        9.786018,
+        2.937504
+      ],
+      "query": 2
+    },
+    {
+      "best_s": 54.806579,
+      "iterations_s": [
+        62.356763,
+        54.806579
+      ],
+      "query": 3
+    },
+    {
+      "best_s": 33.820318,
+      "iterations_s": [
+        35.946915,
+        33.820318
+      ],
+      "query": 4
+    },
+    {
+      "best_s": 65.098374,
+      "iterations_s": [
+        71.868656,
+        65.098374
+      ],
+      "query": 5
+    },
+    {
+      "best_s": 43.252204,
+      "iterations_s": [
+        48.745733,
+        43.252204
+      ],
+      "query": 6
+    },
+    {
+      "best_s": 72.604199,
+      "iterations_s": [
+        88.310374,
+        72.604199
+      ],
+      "query": 7
+    },
+    {
+      "best_s": 88.040346,
+      "iterations_s": [
+        92.166678,
+        88.040346
+      ],
+      "query": 8
+    },
+    {
+      "best_s": 220.869598,
+      "iterations_s": [
+        220.869598,
+        221.797878
+      ],
+      "query": 9
+    },
+    {
+      "best_s": 65.642672,
+      "iterations_s": [
+        65.642672,
+        66.018916
+      ],
+      "query": 10
+    },
+    {
+      "best_s": 3.03611,
+      "iterations_s": [
+        8.45747,
+        3.03611
+      ],
+      "query": 11
+    },
+    {
+      "best_s": 45.159921,
+      "iterations_s": [
+        50.433786,
+        45.159921
+      ],
+      "query": 12
+    },
+    {
+      "best_s": 59.307488,
+      "iterations_s": [
+        61.614395,
+        59.307488
+      ],
+      "query": 13
+    },
+    {
+      "best_s": 62.641532,
+      "iterations_s": [
+        64.744375,
+        62.641532
+      ],
+      "query": 14
+    },
+    {
+      "best_s": 59.713497,
+      "iterations_s": [
+        65.485568,
+        59.713497
+      ],
+      "query": 15
+    },
+    {
+      "best_s": 4.616837,
+      "iterations_s": [
+        9.023288,
+        4.616837
+      ],
+      "query": 16
+    },
+    {
+      "best_s": 53.087896,
+      "iterations_s": [
+        58.443318,
+        53.087896
+      ],
+      "query": 17
+    },
+    {
+      "best_s": 314.102841,
+      "iterations_s": [
+        314.102841,
+        316.567856
+      ],
+      "query": 18
+    },
+    {
+      "best_s": 71.915539,
+      "iterations_s": [
+        76.095946,
+        71.915539
+      ],
+      "query": 19
+    },
+    {
+      "best_s": 75.815906,
+      "iterations_s": [
+        75.815906,
+        79.464158
+      ],
+      "query": 20
+    },
+    {
+      "best_s": 107.40959,
+      "iterations_s": [
+        111.555997,
+        107.40959
+      ],
+      "query": 21
+    },
+    {
+      "best_s": 5.380561,
+      "iterations_s": [
+        15.017238,
+        5.380561
+      ],
+      "query": 22
+    }
+  ],
+  "proofs": [
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker001/runs/sf10000/hot/q01/benchmark/tpch_20261221_104430_grouped_gpu_iter2/iterations/iteration1/sirius/q1/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797849878260305813,
+        "query_end_ns": 1797849934021825432
+      },
+      "iteration": 1,
+      "pid": 184583,
+      "query": 1,
+      "seconds": 55.76018
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker001/runs/sf10000/hot/q01/benchmark/tpch_20261221_104430_grouped_gpu_iter2/iterations/iteration2/sirius/q1/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797849934031610012,
+        "query_end_ns": 1797849987650661573
+      },
+      "iteration": 2,
+      "pid": 184583,
+      "query": 1,
+      "seconds": 53.617747
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker002/runs/sf10000/hot/q02/benchmark/tpch_20261221_104634_grouped_gpu_iter2/iterations/iteration1/sirius/q2/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850001637465779,
+        "query_end_ns": 1797850011427605081
+      },
+      "iteration": 1,
+      "pid": 251496,
+      "query": 2,
+      "seconds": 9.786018
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker002/runs/sf10000/hot/q02/benchmark/tpch_20261221_104634_grouped_gpu_iter2/iterations/iteration2/sirius/q2/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850011442961812,
+        "query_end_ns": 1797850014382230106
+      },
+      "iteration": 2,
+      "pid": 251496,
+      "query": 2,
+      "seconds": 2.937504
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker003/runs/sf10000/hot/q03/benchmark/tpch_20261221_104700_grouped_gpu_iter2/iterations/iteration1/sirius/q3/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850028007768836,
+        "query_end_ns": 1797850090367096299
+      },
+      "iteration": 1,
+      "pid": 256095,
+      "query": 3,
+      "seconds": 62.356763
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker003/runs/sf10000/hot/q03/benchmark/tpch_20261221_104700_grouped_gpu_iter2/iterations/iteration2/sirius/q3/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850090382411900,
+        "query_end_ns": 1797850145190588924
+      },
+      "iteration": 2,
+      "pid": 256095,
+      "query": 3,
+      "seconds": 54.806579
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker004/runs/sf10000/hot/q04/benchmark/tpch_20261221_104911_grouped_gpu_iter2/iterations/iteration1/sirius/q4/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850159372346880,
+        "query_end_ns": 1797850195321762897
+      },
+      "iteration": 1,
+      "pid": 326706,
+      "query": 4,
+      "seconds": 35.946915
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker004/runs/sf10000/hot/q04/benchmark/tpch_20261221_104911_grouped_gpu_iter2/iterations/iteration2/sirius/q4/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850195334907438,
+        "query_end_ns": 1797850229156888653
+      },
+      "iteration": 2,
+      "pid": 326706,
+      "query": 4,
+      "seconds": 33.820318
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker005/runs/sf10000/hot/q05/benchmark/tpch_20261221_105035_grouped_gpu_iter2/iterations/iteration1/sirius/q5/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850243313254618,
+        "query_end_ns": 1797850315184803453
+      },
+      "iteration": 1,
+      "pid": 368847,
+      "query": 5,
+      "seconds": 71.868656
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker005/runs/sf10000/hot/q05/benchmark/tpch_20261221_105035_grouped_gpu_iter2/iterations/iteration2/sirius/q5/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850315199213427,
+        "query_end_ns": 1797850380299304686
+      },
+      "iteration": 2,
+      "pid": 368847,
+      "query": 5,
+      "seconds": 65.098374
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker006/runs/sf10000/hot/q06/benchmark/tpch_20261221_105306_grouped_gpu_iter2/iterations/iteration1/sirius/q6/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850394471327019,
+        "query_end_ns": 1797850443220278959
+      },
+      "iteration": 1,
+      "pid": 455803,
+      "query": 6,
+      "seconds": 48.745733
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker006/runs/sf10000/hot/q06/benchmark/tpch_20261221_105306_grouped_gpu_iter2/iterations/iteration2/sirius/q6/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850443233355459,
+        "query_end_ns": 1797850486486803845
+      },
+      "iteration": 2,
+      "pid": 455803,
+      "query": 6,
+      "seconds": 43.252204
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker007/runs/sf10000/hot/q07/benchmark/tpch_20261221_105452_grouped_gpu_iter2/iterations/iteration1/sirius/q7/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850500467814487,
+        "query_end_ns": 1797850588781760562
+      },
+      "iteration": 1,
+      "pid": 511330,
+      "query": 7,
+      "seconds": 88.310374
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker007/runs/sf10000/hot/q07/benchmark/tpch_20261221_105452_grouped_gpu_iter2/iterations/iteration2/sirius/q7/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850588794416677,
+        "query_end_ns": 1797850661400543414
+      },
+      "iteration": 2,
+      "pid": 511330,
+      "query": 7,
+      "seconds": 72.604199
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker008/runs/sf10000/hot/q08/benchmark/tpch_20261221_105747_grouped_gpu_iter2/iterations/iteration1/sirius/q8/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850675450925410,
+        "query_end_ns": 1797850767621314511
+      },
+      "iteration": 1,
+      "pid": 604658,
+      "query": 8,
+      "seconds": 92.166678
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker008/runs/sf10000/hot/q08/benchmark/tpch_20261221_105747_grouped_gpu_iter2/iterations/iteration2/sirius/q8/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850767633344533,
+        "query_end_ns": 1797850855675908344
+      },
+      "iteration": 2,
+      "pid": 604658,
+      "query": 8,
+      "seconds": 88.040346
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker009/runs/sf10000/hot/q09/benchmark/tpch_20261221_110102_grouped_gpu_iter2/iterations/iteration1/sirius/q9/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797850869704669191,
+        "query_end_ns": 1797851090579018823
+      },
+      "iteration": 1,
+      "pid": 728442,
+      "query": 9,
+      "seconds": 220.869598
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker009/runs/sf10000/hot/q09/benchmark/tpch_20261221_110102_grouped_gpu_iter2/iterations/iteration2/sirius/q9/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851090592313494,
+        "query_end_ns": 1797851312392592467
+      },
+      "iteration": 2,
+      "pid": 728442,
+      "query": 9,
+      "seconds": 221.797878
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker010/runs/sf10000/hot/q10/benchmark/tpch_20261221_110839_grouped_gpu_iter2/iterations/iteration1/sirius/q10/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851326735870186,
+        "query_end_ns": 1797851392383137768
+      },
+      "iteration": 1,
+      "pid": 879455,
+      "query": 10,
+      "seconds": 65.642672
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker010/runs/sf10000/hot/q10/benchmark/tpch_20261221_110839_grouped_gpu_iter2/iterations/iteration2/sirius/q10/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851392395808630,
+        "query_end_ns": 1797851458416495979
+      },
+      "iteration": 2,
+      "pid": 879455,
+      "query": 10,
+      "seconds": 66.018916
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker011/runs/sf10000/hot/q11/benchmark/tpch_20261221_111104_grouped_gpu_iter2/iterations/iteration1/sirius/q11/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851472404544039,
+        "query_end_ns": 1797851491326066301
+      },
+      "iteration": 1,
+      "pid": 951281,
+      "query": 11,
+      "seconds": 8.45747
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker011/runs/sf10000/hot/q11/benchmark/tpch_20261221_111104_grouped_gpu_iter2/iterations/iteration2/sirius/q11/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851494631989852,
+        "query_end_ns": 1797851506875603119
+      },
+      "iteration": 2,
+      "pid": 951281,
+      "query": 11,
+      "seconds": 3.03611
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker012/runs/sf10000/hot/q12/benchmark/tpch_20261221_111200_grouped_gpu_iter2/iterations/iteration1/sirius/q12/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851528041924992,
+        "query_end_ns": 1797851578479172801
+      },
+      "iteration": 1,
+      "pid": 955990,
+      "query": 12,
+      "seconds": 50.433786
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker012/runs/sf10000/hot/q12/benchmark/tpch_20261221_111200_grouped_gpu_iter2/iterations/iteration2/sirius/q12/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851578494405432,
+        "query_end_ns": 1797851623655985169
+      },
+      "iteration": 2,
+      "pid": 955990,
+      "query": 12,
+      "seconds": 45.159921
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker013/runs/sf10000/hot/q13/benchmark/tpch_20261221_111350_grouped_gpu_iter2/iterations/iteration1/sirius/q13/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851637608668992,
+        "query_end_ns": 1797851699226867231
+      },
+      "iteration": 1,
+      "pid": 1013464,
+      "query": 13,
+      "seconds": 61.614395
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker013/runs/sf10000/hot/q13/benchmark/tpch_20261221_111350_grouped_gpu_iter2/iterations/iteration2/sirius/q13/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851699239967370,
+        "query_end_ns": 1797851758548602923
+      },
+      "iteration": 2,
+      "pid": 1013464,
+      "query": 13,
+      "seconds": 59.307488
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker014/runs/sf10000/hot/q14/benchmark/tpch_20261221_111604_grouped_gpu_iter2/iterations/iteration1/sirius/q14/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851772379552908,
+        "query_end_ns": 1797851837126204717
+      },
+      "iteration": 1,
+      "pid": 1062285,
+      "query": 14,
+      "seconds": 64.744375
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker014/runs/sf10000/hot/q14/benchmark/tpch_20261221_111604_grouped_gpu_iter2/iterations/iteration2/sirius/q14/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851837135851795,
+        "query_end_ns": 1797851899778682253
+      },
+      "iteration": 2,
+      "pid": 1062285,
+      "query": 14,
+      "seconds": 62.641532
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker015/runs/sf10000/hot/q15/benchmark/tpch_20261221_111826_grouped_gpu_iter2/iterations/iteration1/sirius/q15/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851913800006412,
+        "query_end_ns": 1797851979286993265
+      },
+      "iteration": 1,
+      "pid": 1154258,
+      "query": 15,
+      "seconds": 65.485568
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker015/runs/sf10000/hot/q15/benchmark/tpch_20261221_111826_grouped_gpu_iter2/iterations/iteration2/sirius/q15/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797851979301221162,
+        "query_end_ns": 1797852039016263712
+      },
+      "iteration": 2,
+      "pid": 1154258,
+      "query": 15,
+      "seconds": 59.713497
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker016/runs/sf10000/hot/q16/benchmark/tpch_20261221_112045_grouped_gpu_iter2/iterations/iteration1/sirius/q16/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852052992552422,
+        "query_end_ns": 1797852062029855819
+      },
+      "iteration": 1,
+      "pid": 1234007,
+      "query": 16,
+      "seconds": 9.023288
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker016/runs/sf10000/hot/q16/benchmark/tpch_20261221_112045_grouped_gpu_iter2/iterations/iteration2/sirius/q16/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852062052430439,
+        "query_end_ns": 1797852066680542046
+      },
+      "iteration": 2,
+      "pid": 1234007,
+      "query": 16,
+      "seconds": 4.616837
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker017/runs/sf10000/hot/q17/benchmark/tpch_20261221_112112_grouped_gpu_iter2/iterations/iteration1/sirius/q17/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852080380350648,
+        "query_end_ns": 1797852138825579530
+      },
+      "iteration": 1,
+      "pid": 1236701,
+      "query": 17,
+      "seconds": 58.443318
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker017/runs/sf10000/hot/q17/benchmark/tpch_20261221_112112_grouped_gpu_iter2/iterations/iteration2/sirius/q17/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852138837857950,
+        "query_end_ns": 1797852191927549820
+      },
+      "iteration": 2,
+      "pid": 1236701,
+      "query": 17,
+      "seconds": 53.087896
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker018/runs/sf10000/hot/q18/benchmark/tpch_20261221_112318_grouped_gpu_iter2/iterations/iteration1/sirius/q18/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852205956430883,
+        "query_end_ns": 1797852520064646449
+      },
+      "iteration": 1,
+      "pid": 1312448,
+      "query": 18,
+      "seconds": 314.102841
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker018/runs/sf10000/hot/q18/benchmark/tpch_20261221_112318_grouped_gpu_iter2/iterations/iteration2/sirius/q18/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852520076971525,
+        "query_end_ns": 1797852836646988796
+      },
+      "iteration": 2,
+      "pid": 1312448,
+      "query": 18,
+      "seconds": 316.567856
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker019/runs/sf10000/hot/q19/benchmark/tpch_20261221_113403_grouped_gpu_iter2/iterations/iteration1/sirius/q19/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852850827373932,
+        "query_end_ns": 1797852926924806626
+      },
+      "iteration": 1,
+      "pid": 1392439,
+      "query": 19,
+      "seconds": 76.095946
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker019/runs/sf10000/hot/q19/benchmark/tpch_20261221_113403_grouped_gpu_iter2/iterations/iteration2/sirius/q19/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797852926939361682,
+        "query_end_ns": 1797852998856332338
+      },
+      "iteration": 2,
+      "pid": 1392439,
+      "query": 19,
+      "seconds": 71.915539
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker020/runs/sf10000/hot/q20/benchmark/tpch_20261221_113645_grouped_gpu_iter2/iterations/iteration1/sirius/q20/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797853012898614783,
+        "query_end_ns": 1797853088866474176
+      },
+      "iteration": 1,
+      "pid": 1481881,
+      "query": 20,
+      "seconds": 75.815906
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker020/runs/sf10000/hot/q20/benchmark/tpch_20261221_113645_grouped_gpu_iter2/iterations/iteration2/sirius/q20/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797853089002770038,
+        "query_end_ns": 1797853168605636237
+      },
+      "iteration": 2,
+      "pid": 1481881,
+      "query": 20,
+      "seconds": 79.464158
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker021/runs/sf10000/hot/q21/benchmark/tpch_20261221_113935_grouped_gpu_iter2/iterations/iteration1/sirius/q21/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797853182885793666,
+        "query_end_ns": 1797853294445975352
+      },
+      "iteration": 1,
+      "pid": 1588569,
+      "query": 21,
+      "seconds": 111.555997
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker021/runs/sf10000/hot/q21/benchmark/tpch_20261221_113935_grouped_gpu_iter2/iterations/iteration2/sirius/q21/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797853294458853664,
+        "query_end_ns": 1797853401870761516
+      },
+      "iteration": 2,
+      "pid": 1588569,
+      "query": 21,
+      "seconds": 107.40959
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker022/runs/sf10000/hot/q22/benchmark/tpch_20261221_114328_grouped_gpu_iter2/iterations/iteration1/sirius/q22/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797853416018616226,
+        "query_end_ns": 1797853431037486885
+      },
+      "iteration": 1,
+      "pid": 1728554,
+      "query": 22,
+      "seconds": 15.017238
+    },
+    {
+      "answer_path": "/mnt/sirius-data/runs/g7e-6b81163-dec16-20261221/sf10000-hot/worker022/runs/sf10000/hot/q22/benchmark/tpch_20261221_114328_grouped_gpu_iter2/iterations/iteration2/sirius/q22/result.txt",
+      "config_and_quent": true,
+      "gpu": {
+        "correct": true,
+        "gpu_completions": 1,
+        "gpu_plans": 1,
+        "query_begin_ns": 1797853431050144932,
+        "query_end_ns": 1797853436432000627
+      },
+      "iteration": 2,
+      "pid": 1728554,
+      "query": 22,
+      "seconds": 5.380561
+    }
+  ],
+  "queries_with_timings": 22,
+  "successful_measurements": 44
+}

@@ -403,7 +403,7 @@ def plot(runs, london_runs, recipes, engine, instance, region, london, london_re
 
     # Each panel's axis: its tick range, its ticks and their format.
     ratio_axis = (
-        *bounds(RATIO_TICKS, min([*ratio.values(), 0.5]), max([*ratio.values(), 2])),
+        *bounds(RATIO_TICKS, min([*ratio.values(), 0.75]), max([*ratio.values(), 1.5])),
         RATIO_TICKS,
         lambda t: f"{t:g}×",
     )
