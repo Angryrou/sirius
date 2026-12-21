@@ -29,8 +29,8 @@ import subprocess
 STUDY = Path(__file__).resolve().parents[1]
 ROOT = STUDY.parent  # bench/g7e-6b81163, whose manifest.json pins the engine
 RESULTS = STUDY / "results"
-LONDON = ROOT.parent / "g7e/results/guide-ktls-20261123"
-LONDON_COMMIT = "26b5caba3e2c96290fdc63d4cf40ac42572eaab8"
+LONDON = ROOT.parent / "g7e/results/guide-ktls-20261216"
+LONDON_COMMIT = "13470d33b90ec4f23063854fa9dd5f47139c513c"
 RECORDS = (
     "summary.json",
     "per-query.csv",

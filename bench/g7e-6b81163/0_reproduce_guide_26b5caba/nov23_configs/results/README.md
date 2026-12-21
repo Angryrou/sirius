@@ -1,14 +1,14 @@
 # Results
 
 TPC-H Q1–Q22 sums in seconds for the [guide reproduction on `6b81163`](../README.md), next to
-the [London snapshot](../../../g7e/results/guide-ktls-20261123/README.md). A cell's value is
+the [London snapshot](../../../../g7e/results/guide-ktls-20261123/README.md). A cell's value is
 its best complete iteration, never a mix of per-query minima. Ratio is this run divided by
 London; below 1.00× is faster. All 7 cells are complete and every query ran on the GPU.
 None is CPU-validated, because London's CPU reference answers are not in the repository.
 
 ![Ratio to London and Q1–Q22 latency by scale factor for cold, hot and pinned: 6b81163 against London 26b5caba](sf-latency.svg)
 
-The left panel is the Ratio column below. [`../scripts/plot_sf_results.py`](../scripts/plot_sf_results.py)
+The left panel is the Ratio column below. [`../scripts/plot_sf_results.py`](../../scripts/plot_sf_results.py)
 draws both panels from the dated campaigns' CSVs and leaves out the control.
 
 ## Best iteration per cell
@@ -64,7 +64,7 @@ Bytes come from whole one-second samples inside iteration 2's query windows, whi
 | 20261221 | SF1000 cold, hot and pinned; SF3000 and SF10000 cold and hot | [20261221.md](20261221.md) | `/mnt/sirius-data/runs/g7e-6b81163-20261221/` |
 | cacheoff-20261221 | SF1000 hot, control | [cacheoff-20261221.md](cacheoff-20261221.md) | `/mnt/sirius-data/runs/g7e-6b81163-20261221-control/` |
 
-[`../scripts/publish_results.py`](../scripts/publish_results.py) writes each campaign's
+[`../scripts/publish_results.py`](../../scripts/publish_results.py) writes each campaign's
 page, CSVs and run directories, and its entries in the study's
 [`manifest.json`](../manifest.json). Incomplete cells are published too, with
 `complete: false`, no sum and their first failure.

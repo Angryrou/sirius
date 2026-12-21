@@ -10,6 +10,7 @@ import unittest
 
 HERE = Path(__file__).resolve().parent
 MANIFEST = json.loads((HERE / "manifest.json").read_text())
+LONDON = HERE.parents[2] / MANIFEST["reference"]
 sys.path.insert(0, str(HERE.parent / "core"))  # replay.py imports its neighbours
 spec = importlib.util.spec_from_file_location(
     "guide_reproduction", HERE.parent / "core/replay.py"
@@ -20,17 +21,12 @@ study = reproduction.load_study(HERE)
 
 
 class Recipes(unittest.TestCase):
-    def test_sf3k_uses_sf10k_config_and_threads(self):
+    def test_sf3k_uses_sf10k_config_and_session(self):
         cold, session = study.recipe(3000, "cold")
-        self.assertEqual(cold, study.recipe(10000, "cold")[0])
+        self.assertEqual((cold, session), study.recipe(10000, "cold"))
         self.assertIn("threads = 24", session)
-        self.assertIn("fallback = false", session)
-        self.assertTrue(
-            all(
-                s["config"] == str(cold)
-                for s in reproduction.plan(study, 3000, "cold", [1, 2], 1)["steps"]
-            )
-        )
+        self.assertIn("enable_duckdb_fallback = false", session)
+        self.assertIn("enable_external_file_cache = false", session)
 
     def test_hot_changes_only_eviction(self):
         cold, _ = study.recipe(3000, "cold")
@@ -40,84 +36,60 @@ class Recipes(unittest.TestCase):
             hot.read_bytes(),
         )
 
-    def test_small_presets_keep_implicit_engine_defaults(self):
-        cold, session = study.recipe(100, "cold")
-        self.assertNotIn("threads =", session)
-        self.assertNotIn("operator_params", cold.read_text())
-        self.assertEqual(cold.name, "cpu-budget-cold.yaml")
-        self.assertEqual(
-            study.recipe(100, "pinned")[0].read_bytes(),
-            study.recipe(100, "hot")[0].read_bytes(),
-        )
+    def test_pinned_runs_the_hot_recipe(self):
+        self.assertEqual(study.recipe(1000, "pinned"), study.recipe(1000, "hot"))
 
     def test_default_iterations_match_london(self):
-        for sf in (100, 300, 1000, 3000, 10000):
+        for sf in (1000, 3000, 10000):
             for profile in ("cold", "hot", "pinned"):
                 expected = 1 if (sf, profile) == (3000, "cold") else 2
                 self.assertEqual(study.default_iterations(sf, profile), expected)
 
 
-class Overlay(unittest.TestCase):
-    """The study's YAMLs are the guide's plus one line; the guide copies stay identical."""
+class London(unittest.TestCase):
+    """The study's configs and session SQL are London's December 16 files, byte for byte."""
 
-    def test_guide_copies_are_byte_identical(self):
-        guide = HERE.parents[1] / "g7e/guide-26b5caba/configs"
-        copies = sorted((HERE / "config/guide").glob("*.yaml"))
-        self.assertEqual(len(copies), 4)
-        for copy in copies:
+    def test_configs_are_londons(self):
+        configs = sorted((HERE / "config").glob("*.yaml"))
+        self.assertEqual(len(configs), 4)
+        for config in configs:
             self.assertEqual(
-                copy.read_bytes(), (guide / copy.name).read_bytes(), copy.name
+                config.read_bytes(), (LONDON / "configs" / config.name).read_bytes()
             )
+            guide = (
+                HERE.parents[2] / MANIFEST["protocol_source"] / "configs" / config.name
+            )
+            self.assertEqual(config.read_bytes(), guide.read_bytes(), config.name)
 
-    def test_each_config_adds_only_the_file_cache_line(self):
-        overlay = MANIFEST["overlay"]
-        line = f"      {overlay['key'].rsplit('.', 1)[1]}: {str(overlay['value']).lower()}\n"
-        for guide in sorted((HERE / "config/guide").glob("*.yaml")):
-            config = HERE / "config" / guide.name
+    def test_session_sql_is_londons(self):
+        sessions = sorted((HERE / "config/session").glob("*.sql"))
+        self.assertEqual(len(sessions), 2)
+        for session in sessions:
             self.assertEqual(
-                config.read_text(),
-                guide.read_text().replace(
-                    "    scan_manager:\n", "    scan_manager:\n" + line
-                ),
-                guide.name,
+                session.read_bytes(), (LONDON / session.name).read_bytes(), session.name
             )
-
-    def test_cache_off_control_runs_the_guide_yaml(self):
-        control = reproduction.load_study(HERE / "controls/cache_off")
-        config, session = control.recipe(1000, "hot")
-        self.assertEqual(config, HERE / "config/guide/cpu-budget-hot.yaml")
-        self.assertEqual(session, study.recipe(1000, "hot")[1])
-        with self.assertRaises(ValueError):
-            control.recipe(1000, "cold")
 
 
 class Manifest(unittest.TestCase):
     """manifest.json describes this study's recipes and results; keep it true."""
 
-    def test_config_hashes_match_and_cover_every_yaml(self):
-        on_disk = {
-            str(p.relative_to(HERE))
-            for p in [
-                *(HERE / "config").glob("*.yaml"),
-                *(HERE / "config/guide").glob("*.yaml"),
-            ]
-        }
-        self.assertEqual(set(MANIFEST["configs"]), on_disk)
-        for path, digest in MANIFEST["configs"].items():
-            self.assertEqual(
-                hashlib.sha256((HERE / path).read_bytes()).hexdigest(), digest, path
-            )
+    def test_hashes_match_and_cover_every_file(self):
+        for key, folder, pattern in (
+            ("configs", "config", "*.yaml"),
+            ("session_sql", "config/session", "*.sql"),
+        ):
+            on_disk = {str(p.relative_to(HERE)) for p in (HERE / folder).glob(pattern)}
+            self.assertEqual(set(MANIFEST[key]), on_disk)
+            for path, digest in MANIFEST[key].items():
+                self.assertEqual(
+                    hashlib.sha256((HERE / path).read_bytes()).hexdigest(), digest, path
+                )
 
     def test_recipes_match_the_study(self):
         for sf, profiles in MANIFEST["recipes"].items():
             for profile, path in profiles.items():
-                config, session = study.recipe(int(sf), profile)
+                config, _ = study.recipe(int(sf), profile)
                 self.assertEqual(config, HERE / path, (sf, profile))
-                self.assertIn(MANIFEST["session_sql"]["all"], session)
-                self.assertEqual(
-                    MANIFEST["session_sql"]["sf1000_and_above"] in session,
-                    int(sf) >= 1000,
-                )
 
     def test_published_results_exist(self):
         for result in MANIFEST["results"]:

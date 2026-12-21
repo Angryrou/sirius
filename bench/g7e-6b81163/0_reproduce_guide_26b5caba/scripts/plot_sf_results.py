@@ -28,7 +28,7 @@ from xml.sax.saxutils import escape
 
 STUDY = Path(__file__).resolve().parents[1]
 ROOT = STUDY.parent  # bench/g7e-6b81163, whose manifest.json pins the engine
-LONDON = ROOT.parent / "g7e/results/guide-ktls-20261123"
+LONDON = ROOT.parent / "g7e/results/guide-ktls-20261216"
 PROFILES = ("cold", "hot", "pinned")
 # Categorical slots 1-3, (light, dark): the only three that stay apart for colour-blind
 # readers when every pair can meet, as in a scatter. "key" is the neutral legend ink.
@@ -384,8 +384,8 @@ def plot(runs, london_runs, recipes, engine, instance, region, london, london_re
             note += f" {who} ran no {' or '.join(stops)}." if stops else ""
     title = f"TPC-H Q1–Q22 latency by scale factor, {instance}"
     subtitle = (
-        f"London results ({london_region}) of guide-{london} configs reproduced on "
-        f"Sirius {engine} ({region})."
+        f"London's results ({london_region}, Sirius {london}) of the guide configs "
+        f"reproduced on Sirius {engine} ({region})."
     )
 
     def compare(sf, p):

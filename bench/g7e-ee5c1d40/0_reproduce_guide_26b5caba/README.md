@@ -115,7 +115,7 @@ runs before each process. Only the balanced preset spills, compressed, to local 
 | --- | --- |
 | [`study.py`](study.py) | Each cell's YAML and session SQL, and its default iterations |
 | [`manifest.json`](manifest.json) | Config hashes, recipes, schedule and the published results |
-| [`config/`](config) | The four guide YAMLs, byte-identical to `guide-26b5caba/configs` |
+| [`config/`](config) | The four guide YAMLs as of November 23, byte-identical to [`guide-ktls-20261123/configs`](../../g7e/results/guide-ktls-20261123/configs) |
 | [`scripts/`](scripts) | `publish_results.py`, and the figure scripts `plot_sf_results.py`, `plot_variance.py` and `plot_ablation.py` |
 | [`DIFFERENCES.md`](DIFFERENCES.md) | Runner changes and the defaults that changed under the same YAMLs |
 | [`VARIANCE.md`](VARIANCE.md) | Run-to-run variance at SF100–SF1000, 5 iterations per cell |

@@ -1,14 +1,13 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""Recipes of the November 23 G7e guide (bench/g7e/guide-26b5caba), for core/replay.py.
+"""Recipes of the G7e guide (bench/g7e/guide-26b5caba) as London ran it on December 16
+(bench/g7e/results/guide-ktls-20261216), for core/replay.py.
 
 A study folder gives the common runner two functions: recipe(sf, profile) returns the
 config path and session SQL of a cell, and default_iterations(sf, profile) returns how
 many iterations a cell runs when --iterations is not given.
 
-Each config/<name>.yaml is the guide's config/guide/<name>.yaml with one line added under
-sirius.executor.scan_manager, `httpfs_external_file_cache: true` (issue #3187, PR #3188):
-6b81163 still defaults it to false, which makes every hot query fetch its Parquet
-metadata from S3 again.
+config/<name>.yaml and config/session/<name>.sql are byte-identical to London's December
+16 presets and session SQL: a 0.95 GPU usage limit, and DuckDB's external file cache off.
 """
 
 from pathlib import Path
@@ -18,13 +17,12 @@ HERE = Path(__file__).resolve().parent
 
 def recipe(sf, profile):
     family = "balanced" if sf >= 3000 else "cpu-budget"
-    suffix = "pinned" if profile == "pinned" and family == "cpu-budget" else profile
-    if suffix == "pinned":
-        suffix = "hot"
-    session = "SET enable_duckdb_fallback = false;"
-    if sf >= 1000:
-        session += " SET threads = 24;"
-    return HERE / "config" / f"{family}-{suffix}.yaml", session + "\n"
+    suffix = "hot" if profile == "pinned" else profile
+    session = "sf1000-10000.sql" if sf >= 1000 else "sf100-300.sql"
+    return (
+        HERE / "config" / f"{family}-{suffix}.yaml",
+        (HERE / "config/session" / session).read_text(),
+    )
 
 
 def default_iterations(sf, profile):
