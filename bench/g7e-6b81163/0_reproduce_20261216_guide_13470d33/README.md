@@ -25,7 +25,7 @@ after London's `13470d33`. The configs and session SQL are byte-identical. What 
   - the guide's original timeouts (300 s and 600 s) rather than 1,800 s;
   - no CPU validation.
 
-[DIFF.md](DIFF.md) has the full comparison: setup, runner, changed defaults, the changes with
+[diff-from-20261216-13470d33.md](diff-from-20261216-13470d33.md) has the full comparison: setup, runner, changed defaults, the changes with
 no option, and the state of the SF10000 Q13 failure.
 
 ## Results and Findings
@@ -51,7 +51,7 @@ SF1000 pinned is the only pinned cell, as in London; the YAML regions follow the
    - This run cannot separate the region and the state of S3 from the engine.
 4. **SF10000 Q13 completed in all four iterations,** in 59.0–61.6 s, against 123.8–147.1 s in
    London. The intermittent host-memory failure (#2977) did not recur. Nothing in `6b81163`
-   fixes its cause ([DIFF.md](DIFF.md#sf10000-q13-flaky-failure)).
+   fixes its cause ([diff-from-20261216-13470d33.md](diff-from-20261216-13470d33.md#sf10000-q13-flaky-failure)).
 
 ## Run the campaign
 
@@ -64,7 +64,7 @@ B=s3://YOUR_SAME_REGION_BUCKET/datasets
 bash bench/g7e-6b81163/scripts/stage_host_input.sh \
   $B/tpch_sf1000_regenerated/ /mnt/datasets/pinned-inputs/sf1000
 
-STUDY=0_reproduce_guide_26b5caba \
+STUDY=0_reproduce_20261216_guide_13470d33 \
 ENGINE=/mnt/sirius-data/worktrees/pin-6b81163-main-20261221 \
 INPUT_TEMPLATE="$B/tpch_sf{sf}_regenerated/" \
 HOST_INPUT_TEMPLATE='/mnt/datasets/pinned-inputs/sf{sf}' \
@@ -72,10 +72,10 @@ HOST_INPUT_TEMPLATE='/mnt/datasets/pinned-inputs/sf{sf}' \
     1000:cold 1000:hot 1000:pinned 3000:cold 3000:hot 10000:cold 10000:hot
 
 # Archive the raw outputs; publish run records, CSVs and <campaign>.md into results/.
-python3 bench/g7e-6b81163/0_reproduce_guide_26b5caba/scripts/publish_results.py \
+python3 bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts/publish_results.py \
   --run-dir /mnt/sirius-data/runs/g7e-6b81163-YYYYMMDD
 # Redraw results/sf-latency.svg.
-python3 bench/g7e-6b81163/0_reproduce_guide_26b5caba/scripts/plot_sf_results.py
+python3 bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts/plot_sf_results.py
 ```
 
 ## Recipes
@@ -101,7 +101,8 @@ compressed, to local NVMe.
 | [`study.py`](study.py) | Each cell's YAML and session SQL, and its default iterations |
 | [`manifest.json`](manifest.json) | Config and session hashes, the London reference, recipes, schedule and the published results |
 | [`config/`](config) | London's four December 16 YAMLs, and [`config/session/`](config/session) its two session SQL files, byte-identical |
-| [`DIFF.md`](DIFF.md) | What differs from London's December 16 run |
+| [`diff-from-20261216-13470d33.md`](diff-from-20261216-13470d33.md) | What differs from London's December 16 run on `13470d33` |
+| [`diff-from-20261123-26b5caba.md`](diff-from-20261123-26b5caba.md) | What differs from London's November 23 engine, `26b5caba`, for the archived November 23 campaign |
 | [`scripts/`](scripts) | `publish_results.py` and `plot_sf_results.py` |
 | [`results/`](results/README.md) | Result tables, the campaign page, run records and the plot |
 | [`nov23_configs/`](nov23_configs/README.md) | The earlier campaign on London's November 23 presets, kept as it ran |

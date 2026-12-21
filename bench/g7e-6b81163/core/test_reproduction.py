@@ -2,7 +2,7 @@
 """CPU-only checks of the common runner: scheduling, entry points and evidence.
 
 The guide reproduction study is the fixture; its own recipe and manifest checks are in
-../0_reproduce_guide_26b5caba/test_study.py.
+../0_reproduce_20261216_guide_13470d33/test_study.py.
 """
 
 import contextlib
@@ -24,7 +24,7 @@ MANIFEST = json.loads((ROOT / "manifest.json").read_text())
 spec = importlib.util.spec_from_file_location("guide_reproduction", HERE / "replay.py")
 reproduction = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(reproduction)
-STUDY_NAME = "0_reproduce_guide_26b5caba"
+STUDY_NAME = "0_reproduce_20261216_guide_13470d33"
 STUDY_DIR = ROOT / STUDY_NAME
 STUDY = reproduction.load_study(STUDY_NAME)
 
@@ -316,7 +316,9 @@ class Manifest(unittest.TestCase):
 
     def test_folder_name_matches_engine_pin(self):
         self.assertTrue(ROOT.name.startswith("g7e-"))
-        self.assertTrue(MANIFEST["engine"]["commit"].startswith(ROOT.name.removeprefix("g7e-")))
+        self.assertTrue(
+            MANIFEST["engine"]["commit"].startswith(ROOT.name.removeprefix("g7e-"))
+        )
         self.assertEqual(reproduction.PIN, MANIFEST["engine"]["commit"])
 
     def test_every_listed_study_loads(self):

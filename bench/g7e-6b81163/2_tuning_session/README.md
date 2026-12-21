@@ -5,7 +5,7 @@ Part of #3054 (configure Sirius for a given workload, dataset and hardware).
 
 Starting from study 1's samples, search for the best configuration of one cell (a scale
 factor and profile) within a fixed GPU budget. Then compare the result with the guide's
-YAML ([study 0](../0_reproduce_guide_26b5caba/README.md)) and with the engine defaults.
+YAML ([study 0](../0_reproduce_20261216_guide_13470d33/README.md)) and with the engine defaults.
 
 ## Design
 

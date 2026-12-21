@@ -46,7 +46,7 @@
     "setup": "sudo bash bench/g7e-6b81163/scripts/setup_nvme_spill.sh /dev/nvme1n1"
   },
   "studies": [
-    "0_reproduce_guide_26b5caba"
+    "0_reproduce_20261216_guide_13470d33"
   ],
   "toolchain": {
     "conda_override_cuda": "13.5",

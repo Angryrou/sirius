@@ -4,7 +4,7 @@
 November 23 presets with `httpfs_external_file_cache: true` added, and compares them with
 London's November 23 results. It is kept as it ran. The study scripts now publish against
 the December 16 reference, so to repeat this campaign, pass
-`--study bench/g7e-6b81163/0_reproduce_guide_26b5caba/nov23_configs` and publish with the
+`--study bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/nov23_configs` and publish with the
 scripts as they were at commit `8d1374ab`.
 
 
@@ -34,7 +34,7 @@ with the results:
   - a new downgrade and scheduling order (#2744, #2746, #2935, #2772);
   - GPU memory held across tasks (#2957, #3064, #3026).
 
-[DIFF.md](DIFF.md) has the full list: every default that changed under the same YAML, the
+[diff-from-20261123-26b5caba.md](../diff-from-20261123-26b5caba.md) has the full list: every default that changed under the same YAML, the
 changes with no option, the runner check and the state of the SF10000 Q13 failure.
 
 ## Results and Findings
@@ -57,7 +57,7 @@ SF1000 pinned is the only pinned cell, as in London; the YAML regions follow the
    - SF3000 cold has a single iteration, which is the first pass over its dataset.
 4. **SF10000 Q13 completed in all four iterations,** in 57.8–68.3 s against 204–240 s in
    London. The intermittent host-memory failure (#2977) did not recur. Nothing in `6b81163`
-   fixes its cause ([DIFF.md](DIFF.md#sf10000-q13-flaky-failure)), so one clean campaign does
+   fixes its cause ([diff-from-20261123-26b5caba.md](../diff-from-20261123-26b5caba.md#sf10000-q13-flaky-failure)), so one clean campaign does
    not show it is gone.
 5. **The file-cache line makes no measurable difference at SF1000 hot on `6b81163`.**
    - The cache-off control took 46.67 s, against 46.55 s with the cache on (0.998×).
@@ -80,14 +80,14 @@ export ENGINE=/mnt/sirius-data/worktrees/pin-6b81163-main-20261221
 export INPUT_TEMPLATE="$B/tpch_sf{sf}_regenerated/"
 export HOST_INPUT_TEMPLATE='/mnt/datasets/pinned-inputs/sf{sf}'
 R=/mnt/sirius-data/runs/g7e-6b81163-YYYYMMDD
-STUDY=0_reproduce_guide_26b5caba bash bench/g7e-6b81163/scripts/run_matrix.sh $R 1000:cold 1000:hot
-STUDY=$PWD/bench/g7e-6b81163/0_reproduce_guide_26b5caba/controls/cache_off \
+STUDY=$PWD/bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/nov23_configs bash bench/g7e-6b81163/scripts/run_matrix.sh $R 1000:cold 1000:hot
+STUDY=$PWD/bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/nov23_configs/controls/cache_off \
   bash bench/g7e-6b81163/scripts/run_matrix.sh $R-control 1000:hot
-STUDY=0_reproduce_guide_26b5caba bash bench/g7e-6b81163/scripts/run_matrix.sh $R \
+STUDY=$PWD/bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/nov23_configs bash bench/g7e-6b81163/scripts/run_matrix.sh $R \
   1000:pinned 3000:cold 3000:hot 10000:cold 10000:hot
 
 # Archive the raw outputs; publish run records, CSVs and <campaign>.md into results/.
-P=bench/g7e-6b81163/0_reproduce_guide_26b5caba/scripts
+P=bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts
 python3 $P/publish_results.py --run-dir $R
 python3 $P/publish_results.py --run-dir $R-control --campaign cacheoff-YYYYMMDD
 # Redraw results/sf-latency.svg from the dated campaigns.
@@ -118,7 +118,7 @@ Only the balanced preset spills, compressed, to local NVMe.
 | [`manifest.json`](manifest.json) | Config hashes, the one-line overlay, recipes, schedule, the control and the published results |
 | [`config/`](config) | The four YAMLs the study runs; [`config/guide/`](config/guide) holds London's, byte-identical |
 | [`controls/cache_off/`](controls/cache_off/study.py) | SF1000 hot with London's YAML, so the cache keeps `6b81163`'s default |
-| [`DIFF.md`](DIFF.md) | What differs from London's engine: runner, defaults, no-option changes, Q13 |
+| [`../diff-from-20261123-26b5caba.md`](../diff-from-20261123-26b5caba.md) | What differs from London's engine: runner, defaults, no-option changes, Q13 |
 | [`../scripts/`](../scripts) | `publish_results.py` and `plot_sf_results.py` |
 | [`results/`](results/README.md) | Result tables, campaign pages, run records and the plot |
 | [`test_study.py`](test_study.py) | Recipe, overlay, config-hash and manifest checks |

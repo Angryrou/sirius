@@ -2,7 +2,7 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
 """Plot this run against London per TPC-H scale factor as a two-panel SVG.
 
-    python3 bench/g7e-6b81163/0_reproduce_guide_26b5caba/scripts/plot_sf_results.py \
+    python3 bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts/plot_sf_results.py \
       [--results-dir DIR] [--output FILE]
 
 DIR defaults to this study's results/. Reads every *-iteration-sums.csv in the results

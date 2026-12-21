@@ -138,7 +138,7 @@ def main(argv=None):
     parser.add_argument(
         "--study",
         required=True,
-        help="Study folder name beside core/ (for example 0_reproduce_guide_26b5caba) "
+        help="Study folder name beside core/ (for example 0_reproduce_20261216_guide_13470d33) "
         "or a path to one",
     )
     parser.add_argument(

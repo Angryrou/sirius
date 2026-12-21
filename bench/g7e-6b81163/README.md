@@ -7,7 +7,7 @@ the `26b5caba` London reproduction and is not modified.
 
 | Study | Status |
 | --- | --- |
-| [`0_reproduce_guide_26b5caba/`](0_reproduce_guide_26b5caba/README.md) | London's December 16 guide matrix on `6b81163`: all 7 cells at SF1000–SF10000 complete; hot within 3% of London; SF10000 1.01× cold and 0.97× hot; cold 1.09× and 1.16× at SF1000 and SF3000, bound by the S3 read rate |
+| [`0_reproduce_20261216_guide_13470d33/`](0_reproduce_20261216_guide_13470d33/README.md) | London's December 16 guide matrix on `6b81163`: all 7 cells at SF1000–SF10000 complete; hot within 3% of London; SF10000 1.01× cold and 0.97× hot; cold 1.09× and 1.16× at SF1000 and SF3000, bound by the S3 read rate |
 | [`1_lhs_config_sampling/`](1_lhs_config_sampling/README.md) | Planned: Latin hypercube sampling of the configuration space |
 | [`2_tuning_session/`](2_tuning_session/README.md) | Planned: budgeted tuning sessions seeded by study 1 |
 
@@ -22,7 +22,7 @@ bash bench/g7e-6b81163/scripts/build_engine.sh /mnt/sirius-data/worktrees/pin-6b
 sudo bash bench/g7e-6b81163/scripts/setup_nvme_spill.sh /dev/nvme1n1
 sudo modprobe tls
 
-bash bench/g7e-6b81163/scripts/replay.sh --study 0_reproduce_guide_26b5caba \
+bash bench/g7e-6b81163/scripts/replay.sh --study 0_reproduce_20261216_guide_13470d33 \
   --sf 1000 --profile hot \
   --source-dir /mnt/sirius-data/worktrees/pin-6b81163-main-20261221 \
   --input s3://YOUR_SAME_REGION_BUCKET/datasets/tpch_sf1000_regenerated/ \
@@ -60,7 +60,7 @@ its configs and code:
 
 ```bash
 pixi run python -m unittest discover -s bench/g7e-6b81163/core -p 'test_*.py'
-pixi run python -m unittest discover -s bench/g7e-6b81163/0_reproduce_guide_26b5caba -p 'test_*.py'
+pixi run python -m unittest discover -s bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33 -p 'test_*.py'
 ```
 
 ## Reference machine

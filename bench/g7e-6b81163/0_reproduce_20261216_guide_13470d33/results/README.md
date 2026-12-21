@@ -79,4 +79,4 @@ page, CSVs and run directories, and its entries in the study's
 - London ran in `eu-west-2`; this campaign ran in `us-west-2`.
 - The data is regenerated, not proven identical: each inventory matched its own dataset
   `manifest.json`, and the file counts match London's, but every manifest hash differs
-  ([DIFF.md](../DIFF.md#setup-differences)).
+  ([DIFF.md](../diff-from-20261216-13470d33.md#setup-differences)).

@@ -7,7 +7,7 @@
 #   <run-dir>/sf<SF>-<profile>/        full replay output (logs, Quent traces, answers)
 #   <run-dir>/sf<SF>-<profile>.console.log
 #
-#   STUDY=0_reproduce_guide_26b5caba \
+#   STUDY=0_reproduce_20261216_guide_13470d33 \
 #   ENGINE=/mnt/sirius-data/worktrees/pin-6b81163-main-20261221 \
 #   INPUT_TEMPLATE='s3://BUCKET/datasets/tpch_sf{sf}_regenerated/' \
 #   HOST_INPUT_TEMPLATE='/mnt/datasets/pinned-inputs/sf{sf}' \
@@ -19,7 +19,7 @@ set -uo pipefail
 
 run_dir=${1:?usage: run_matrix.sh <run-dir> <sf:profile>...}
 shift
-: "${STUDY:?set STUDY to a study folder, for example 0_reproduce_guide_26b5caba}"
+: "${STUDY:?set STUDY to a study folder, for example 0_reproduce_20261216_guide_13470d33}"
 : "${ENGINE:?set ENGINE to the built engine checkout}"
 : "${INPUT_TEMPLATE:?set INPUT_TEMPLATE, with {sf} for the scale factor}"
 here=$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)

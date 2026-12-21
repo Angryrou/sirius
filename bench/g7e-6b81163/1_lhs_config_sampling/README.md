@@ -3,7 +3,7 @@
 **Status: planned; no runs yet.**
 Part of #3054 (configure Sirius for a given workload, dataset and hardware).
 
-The [guide reproduction](../0_reproduce_guide_26b5caba/README.md) measures one point per
+The [guide reproduction](../0_reproduce_20261216_guide_13470d33/README.md) measures one point per
 cell: the guide's YAML. This study samples the configuration space around it, so that
 defaults and the guide YAMLs can be judged against the space rather than against one
 point.

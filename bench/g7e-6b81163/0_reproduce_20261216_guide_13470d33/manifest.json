@@ -9,7 +9,7 @@
   "earlier_campaigns": {
     "nov23_configs": "The November 23 presets with httpfs_external_file_cache: true, against London's November 23 results"
   },
-  "name": "0_reproduce_guide_26b5caba",
+  "name": "0_reproduce_20261216_guide_13470d33",
   "protocol_source": "bench/g7e/guide-26b5caba",
   "recipes": {
     "1000": {

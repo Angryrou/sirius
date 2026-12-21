@@ -3,7 +3,7 @@
 """Publish one replay campaign of this study into ../results/ and compare it with the
 London snapshot.
 
-    python3 bench/g7e-6b81163/0_reproduce_guide_26b5caba/scripts/publish_results.py \
+    python3 bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts/publish_results.py \
       --run-dir /mnt/sirius-data/runs/g7e-6b81163-20261221
 
 The campaign date defaults to the run directory's trailing YYYYMMDD. For every
