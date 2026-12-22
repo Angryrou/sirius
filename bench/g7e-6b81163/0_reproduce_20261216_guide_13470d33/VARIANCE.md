@@ -16,22 +16,30 @@ in seconds; London is its [December 16 run](../../g7e/results/guide-ktls-2026121
    - The GPU is under half busy for 83–94% of the seconds in which queries run.
 2. **Its YAML's connection limit decides how much a slow S3 hurts.**
    - Without the engine, S3 delivered a steady 101 Gbit/s to this machine from both datasets.
-   - With SF1000's 512 connections, the engine read at anything from 39 to 98 Gbit/s, depending
-     on the run. With SF3000's 4,096 it stayed at 68–81, at both scales.
-   - So each connection's speed varies about twofold between runs, and 4,096 connections hide
-     that. Why it varies is not established.
-3. **The day matters more than the iteration at SF1000.** Best of the first two iterations:
-   138.87 s on 20261221, 196.93 s on 20261222 (1.42×). The published 1.09× London came from a
-   fast day; the best of 5 here is 1.32×.
+   - With SF1000's 512 connections, each query runs at a flat ceiling that moves between runs,
+     from 39 to 98 Gbit/s ([second by second](#second-by-second)). With 4,096 the speed is less
+     even within a query but steadier between runs: 68–81 at SF3000, and 55 and 56 over two
+     full SF1000 runs.
+   - So the speed of each connection varies about twofold between runs. Why is not established.
+3. **One SF1000 cold run is not a reliable number.** Best of the first two iterations: 138.87 s
+   on 20261221, 196.93 s on 20261222. Later on 20261222, two runs 24 minutes apart took 186.83
+   and 138.27 s. The published 1.09× London is a fast run; the best of 5 here is 1.32×.
 4. **SF3000 cold is steady, because it allows 4,096 connections.** Its iterations stay within
    4.5% (CV 2.0%), at 69–73 Gbit/s. The best of 5 is 1.10× London.
-5. **Do not lower SF3000's connections to 512.** Over all 22 queries that ran 1.42× slower cold
-   and 1.24× slower in the best hot iteration. An earlier test on six repeated queries had
-   shown the opposite, 0.88× and 0.82× ([below](#512-connections-at-sf3000)).
+5. **Keep both published connection limits.**
+   - 512 at SF3000 ran 1.42× slower cold and 1.24× slower in the best hot iteration. An earlier
+     test on six repeated queries had shown the opposite ([below](#512-connections-at-sf3000)).
+   - 4,096 at SF1000 was steadier but not faster: 175.52 and 171.65 s, against 186.83 and
+     138.27 s ([below](#4096-connections-at-sf1000)).
 6. **SF1000's remaining gap to London is not a bandwidth gap.** On 20261221's best iteration,
    21 of 22 queries were slower, by 0.5 s each at the median, with little relation to the data
    they read (correlation 0.28). The slowdown from that day to 20261222 does follow the data
    read (0.86). The cause of the fixed part is unknown.
+7. **The spread between runs is all scan time.** Between those two SF1000 runs, the time with a
+   table scan running fell from 149.4 to 99.8 s; the rest stayed at 37.4 and 38.5 s.
+8. **About 29 s of SF1000 cold passes before the first scan starts,** whatever the read speed:
+   20 s of planning and 9 s of setup ([below](#before-the-first-scan)). When the same process
+   runs a query again, the two take 7 s.
 
 ## Every iteration
 
@@ -70,6 +78,55 @@ run, not whether S3 is the limit: in the six-query test
 On 20261221 the same SF1000 cell read at 44 and then 66 Gbit/s. SF3000 also passes the
 instance's network allowance far more often: about 153 million packets per iteration, against
 at most 0.3 million at SF1000.
+
+## Second by second
+
+Each coloured band is one query. The first two SF1000 panels are the same YAML 24 minutes apart
+([`read-speed.csv`](results/variance-20261222/read-speed.csv)).
+
+![SF1000 cold: network read speed for every second of four runs, two with 512 and two with 4,096 connections, one coloured band per query](results/variance-20261222/sf1000-read-speed.svg)
+
+![SF3000 cold: network read speed for every second with 4,096 and with 512 connections, one coloured band per query](results/variance-20261222/sf3000-read-speed.svg)
+
+## Scan time and the rest
+
+Scan time counts every moment in which at least one table scan was running, from the Quent task
+events. It includes waiting for S3, copying to the GPU and decoding, which Quent does not
+separate.
+
+![SF1000 cold: total and scan time of every query with 512 and 4,096 connections, two rounds](results/variance-20261222/sf1000-scan-time.svg)
+
+![SF3000 cold: total and scan time of every query with 512 and 4,096 connections](results/variance-20261222/sf3000-scan-time.svg)
+
+Sums over Q1–Q22, in seconds ([`query-phases.csv`](results/variance-20261222/query-phases.csv)):
+
+| Scale | Connections | Round | Total | Scan time | No scan running | Planning | Setup |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| SF1000 | 512 | 1 | 186.8 | 149.4 | 37.4 | 19.5 | 9.4 |
+| SF1000 | 512 | 2 | 138.3 | 99.8 | 38.5 | 19.7 | 9.6 |
+| SF1000 | 4,096 | 1 | 175.5 | 128.2 | 47.3 | 20.1 | 18.3 |
+| SF1000 | 4,096 | 2 | 171.6 | 124.7 | 46.9 | 19.7 | 18.3 |
+| SF3000 | 4,096 | 1 | 402.1 | 329.7 | 72.3 | 35.3 | 16.1 |
+| SF3000 | 512 | 1 | 571.8 | 509.8 | 62.0 | 33.4 | 8.5 |
+
+## Before the first scan
+
+Planning runs from the start of the query until its plan starts executing. Setup runs from there
+until the first task is created. Sums over Q1–Q22, in seconds, from the 20261221 campaign:
+
+| Scale | Cold, iteration 1: planning | Setup | Hot, iteration 2: planning | Setup |
+| --- | ---: | ---: | ---: | ---: |
+| SF1000 | 19.2 | 9.0 | 6.7 | 0.7 |
+| SF3000 | 35.6 | 16.5 | 8.2 | 0.4 |
+| SF10000 | 80.5 | 16.6 | 15.1 | 0.7 |
+
+- **Most of it is first-time work.** Hot iteration 2 reuses its process, and needs about
+  a quarter of the time or less. SF1000 pinned, which has no S3 files to open, plans in 3.0 s and then 0.2 s.
+- **Planning grows with scale,** as the number of Parquet files does, so reading file metadata
+  from S3 is the likely cause. That has not been traced.
+- **Setup depends on the connection limit.** Allowing 4,096 connections instead of 512 doubles
+  it, at both scales, which points to opening connections.
+- London published no such timings, so whether this explains any of the gap to it is unknown.
 
 ## S3 without the engine
 
@@ -133,6 +190,19 @@ The YAML and data were the same; only the read speed differed. Repeating a few q
 apart may make S3 serve them faster, but that is not established. Read settings should be
 compared on the full query set.
 
+## 4,096 connections at SF1000
+
+SF1000 cold, all 22 queries, with only `rest_n_reactors: 8` (from 4) and `max_connections: 512`
+(from 128) changed. The first setting to run alternates by round:
+
+| Round | 512 allowed (s) | ÷ London | 4,096 allowed (s) | ÷ London | 4,096 ÷ 512 | Read speed (Gbit/s) |
+| ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| 1 | 186.83 | 1.47× | 175.52 | 1.38× | 0.94× | 45 → 55 |
+| 2 | 138.27 | 1.09× | 171.65 | 1.35× | 1.24× | 68 → 56 |
+
+With 4,096 connections 10 of 22 queries were faster in round 1, and none in round 2. Every query
+returned the same rows.
+
 ## Stalls and retries
 
 - **Two reads stalled.** SF1000 Q2 iteration 5 took 9.0 s against 3.1–3.6 s, and SF3000 Q14
@@ -144,8 +214,8 @@ compared on the full query set.
 ## Limits
 
 - London published no read speeds, so its S3 conditions are unknown.
-- The SF1000 settings test covers four repeated queries, and the full SF3000 comparison is one
-  pass. No value between 512 and 4,096 connections has been tried.
+- The SF1000 settings test covers four repeated queries, the full SF3000 comparison is one pass
+  and the full SF1000 one is two. No value between 512 and 4,096 connections has been tried.
 - Hot SF3000 still reads about 1,880 GB from S3 per iteration, so it is not an S3-free
   baseline for cold.
 
@@ -157,8 +227,9 @@ ENGINE=/mnt/sirius-data/worktrees/pin-6b81163-main-20261221 \
 INPUT_TEMPLATE='s3://YOUR_SAME_REGION_BUCKET/datasets/tpch_sf{sf}_regenerated/' \
 REPLAY_ARGS='--iterations 5' \
   bash bench/g7e-6b81163/scripts/run_matrix.sh /path/to/new-run 1000:cold 3000:cold
-# Redraw the figure from the data files.
+# Redraw the figures from the data files.
 python3 bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts/plot_variance.py
+python3 bench/g7e-6b81163/0_reproduce_20261216_guide_13470d33/scripts/plot_read_speed.py
 ```
 
 The runs took 40 minutes (SF1000) and 59 minutes (SF3000). Data, in
@@ -169,4 +240,5 @@ The runs took 40 minutes (SF1000) and 59 minutes (SF3000). Data, in
 | `iteration-sums.csv`, `per-query.csv` | Every cold Q1–Q22 sum (London, 20261221, 20261222) and query time (ours) |
 | `iterations.csv` | Data read, read speed, GPU time, waiting chunks and allowance hits per iteration |
 | `raw-s3-read.json`, `read-settings.csv`, `connections.csv` | The three follow-up tests |
-| `variance.svg` | The figure |
+| `read-speed.csv`, `query-phases.csv` | Read speed of every second, and planning, setup and scan time of every query, in the full connection tests |
+| `variance.svg`, `sf*-read-speed.svg`, `sf*-scan-time.svg` | The figures |

@@ -1,0 +1,257 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="674" viewBox="0 0 1100 674" role="img" aria-label="SF1000 cold: total and scan time per query" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>.surface{fill:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.axis{stroke:#262626;fill:none}.h0{fill:#257de0}.h1{fill:#f47230}.h2{fill:#00b894}.h3{fill:#f2a600}.h4{fill:#ee7fac}.h5{fill:#008a17}.h6{fill:#6a4ce2}.h7{fill:#ec4647}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.axis{stroke:#d0d0d0;fill:none}.h0{fill:#338ced}.h1{fill:#e76624}.h2{fill:#00a888}.h3{fill:#d28e05}.h4{fill:#e24d8b}.h5{fill:#0aac23}.h6{fill:#9887ef}.h7{fill:#eb6263}}</style>
+<rect class="surface" width="1100" height="674"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">SF1000 cold: total and scan time per query</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">The whole bar is the query's total time. The solid part is scan time: at least one table scan was running, including its wait for S3.</text>
+<text x="20.0" y="132.0" class="muted" font-size="14" text-anchor="start">Seconds</text>
+<rect x="20.0" y="77.0" width="14.0" height="14.0" class="h0" fill-opacity="1"><title>512 connections, scan</title></rect>
+<text x="40.0" y="89.0" class="muted" font-size="14" text-anchor="start">512 connections, scan</text>
+<rect x="211.3" y="77.0" width="14.0" height="14.0" class="h0" fill-opacity="0.32"><title>512 connections, total</title></rect>
+<text x="231.3" y="89.0" class="muted" font-size="14" text-anchor="start">512 connections, total</text>
+<rect x="409.9" y="77.0" width="14.0" height="14.0" class="h1" fill-opacity="1"><title>4,096 connections, scan</title></rect>
+<text x="429.9" y="89.0" class="muted" font-size="14" text-anchor="start">4,096 connections, scan</text>
+<rect x="615.8" y="77.0" width="14.0" height="14.0" class="h1" fill-opacity="0.32"><title>4,096 connections, total</title></rect>
+<text x="635.8" y="89.0" class="muted" font-size="14" text-anchor="start">4,096 connections, total</text>
+<text x="20.0" y="162.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Round 1: 512 connections 186.8 s, 4,096 connections 175.5 s</text>
+<path d="M52 368.0V178.0" class="axis"/>
+<path d="M52 368.0h-5" class="axis"/>
+<text x="43.0" y="368.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">0</text>
+<path d="M52 304.7h-5" class="axis"/>
+<text x="43.0" y="304.7" class="muted" font-size="14" text-anchor="end" dy="0.35em">5</text>
+<path d="M52 241.3h-5" class="axis"/>
+<text x="43.0" y="241.3" class="muted" font-size="14" text-anchor="end" dy="0.35em">10</text>
+<path d="M52 178.0h-5" class="axis"/>
+<text x="43.0" y="178.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">15</text>
+<path d="M58 368.5H1080" class="axis"/>
+<text x="81.2" y="388.0" class="muted" font-size="13" text-anchor="middle">Q1</text>
+<rect x="63.2" y="227.2" width="17.0" height="140.8" class="h0" fill-opacity="0.32"><title>Q1, 512 connections: 11.1 s, 9.9 s scan</title></rect>
+<rect x="63.2" y="242.5" width="17.0" height="125.5" class="h0" fill-opacity="1"><title>Q1, 512 connections: 11.1 s, 9.9 s scan</title></rect>
+<rect x="82.2" y="261.0" width="17.0" height="107.0" class="h1" fill-opacity="0.32"><title>Q1, 4,096 connections: 8.4 s, 6.7 s scan</title></rect>
+<rect x="82.2" y="282.8" width="17.0" height="85.2" class="h1" fill-opacity="1"><title>Q1, 4,096 connections: 8.4 s, 6.7 s scan</title></rect>
+<text x="127.7" y="388.0" class="muted" font-size="13" text-anchor="middle">Q2</text>
+<rect x="109.7" y="328.1" width="17.0" height="39.9" class="h0" fill-opacity="0.32"><title>Q2, 512 connections: 3.1 s, 1.3 s scan</title></rect>
+<rect x="109.7" y="351.3" width="17.0" height="16.7" class="h0" fill-opacity="1"><title>Q2, 512 connections: 3.1 s, 1.3 s scan</title></rect>
+<rect x="128.7" y="321.7" width="17.0" height="46.3" class="h1" fill-opacity="0.32"><title>Q2, 4,096 connections: 3.7 s, 1.2 s scan</title></rect>
+<rect x="128.7" y="352.6" width="17.0" height="15.4" class="h1" fill-opacity="1"><title>Q2, 4,096 connections: 3.7 s, 1.2 s scan</title></rect>
+<text x="174.1" y="388.0" class="muted" font-size="13" text-anchor="middle">Q3</text>
+<rect x="156.1" y="193.7" width="17.0" height="174.3" class="h0" fill-opacity="0.32"><title>Q3, 512 connections: 13.8 s, 12.0 s scan</title></rect>
+<rect x="156.1" y="216.3" width="17.0" height="151.7" class="h0" fill-opacity="1"><title>Q3, 512 connections: 13.8 s, 12.0 s scan</title></rect>
+<rect x="175.1" y="268.3" width="17.0" height="99.7" class="h1" fill-opacity="0.32"><title>Q3, 4,096 connections: 7.9 s, 5.8 s scan</title></rect>
+<rect x="175.1" y="294.9" width="17.0" height="73.1" class="h1" fill-opacity="1"><title>Q3, 4,096 connections: 7.9 s, 5.8 s scan</title></rect>
+<text x="220.6" y="388.0" class="muted" font-size="13" text-anchor="middle">Q4</text>
+<rect x="202.6" y="258.9" width="17.0" height="109.1" class="h0" fill-opacity="0.32"><title>Q4, 512 connections: 8.6 s, 7.2 s scan</title></rect>
+<rect x="202.6" y="277.4" width="17.0" height="90.6" class="h0" fill-opacity="1"><title>Q4, 512 connections: 8.6 s, 7.2 s scan</title></rect>
+<rect x="221.6" y="303.5" width="17.0" height="64.5" class="h1" fill-opacity="0.32"><title>Q4, 4,096 connections: 5.1 s, 3.4 s scan</title></rect>
+<rect x="221.6" y="324.3" width="17.0" height="43.7" class="h1" fill-opacity="1"><title>Q4, 4,096 connections: 5.1 s, 3.4 s scan</title></rect>
+<text x="267.0" y="388.0" class="muted" font-size="13" text-anchor="middle">Q5</text>
+<rect x="249.0" y="192.0" width="17.0" height="176.0" class="h0" fill-opacity="0.32"><title>Q5, 512 connections: 13.9 s, 11.7 s scan</title></rect>
+<rect x="249.0" y="219.6" width="17.0" height="148.4" class="h0" fill-opacity="1"><title>Q5, 512 connections: 13.9 s, 11.7 s scan</title></rect>
+<rect x="268.0" y="242.8" width="17.0" height="125.2" class="h1" fill-opacity="0.32"><title>Q5, 4,096 connections: 9.9 s, 7.3 s scan</title></rect>
+<rect x="268.0" y="275.9" width="17.0" height="92.1" class="h1" fill-opacity="1"><title>Q5, 4,096 connections: 9.9 s, 7.3 s scan</title></rect>
+<text x="313.5" y="388.0" class="muted" font-size="13" text-anchor="middle">Q6</text>
+<rect x="295.5" y="284.7" width="17.0" height="83.3" class="h0" fill-opacity="0.32"><title>Q6, 512 connections: 6.6 s, 5.7 s scan</title></rect>
+<rect x="295.5" y="295.9" width="17.0" height="72.1" class="h0" fill-opacity="1"><title>Q6, 512 connections: 6.6 s, 5.7 s scan</title></rect>
+<rect x="314.5" y="293.4" width="17.0" height="74.6" class="h1" fill-opacity="0.32"><title>Q6, 4,096 connections: 5.9 s, 4.7 s scan</title></rect>
+<rect x="314.5" y="308.8" width="17.0" height="59.2" class="h1" fill-opacity="1"><title>Q6, 4,096 connections: 5.9 s, 4.7 s scan</title></rect>
+<text x="360.0" y="388.0" class="muted" font-size="13" text-anchor="middle">Q7</text>
+<rect x="342.0" y="215.8" width="17.0" height="152.2" class="h0" fill-opacity="0.32"><title>Q7, 512 connections: 12.0 s, 10.0 s scan</title></rect>
+<rect x="342.0" y="241.7" width="17.0" height="126.3" class="h0" fill-opacity="1"><title>Q7, 512 connections: 12.0 s, 10.0 s scan</title></rect>
+<rect x="361.0" y="213.7" width="17.0" height="154.3" class="h1" fill-opacity="0.32"><title>Q7, 4,096 connections: 12.2 s, 9.6 s scan</title></rect>
+<rect x="361.0" y="245.9" width="17.0" height="122.1" class="h1" fill-opacity="1"><title>Q7, 4,096 connections: 12.2 s, 9.6 s scan</title></rect>
+<text x="406.4" y="388.0" class="muted" font-size="13" text-anchor="middle">Q8</text>
+<rect x="388.4" y="201.7" width="17.0" height="166.3" class="h0" fill-opacity="0.32"><title>Q8, 512 connections: 13.1 s, 10.7 s scan</title></rect>
+<rect x="388.4" y="232.0" width="17.0" height="136.0" class="h0" fill-opacity="1"><title>Q8, 512 connections: 13.1 s, 10.7 s scan</title></rect>
+<rect x="407.4" y="216.0" width="17.0" height="152.0" class="h1" fill-opacity="0.32"><title>Q8, 4,096 connections: 12.0 s, 9.3 s scan</title></rect>
+<rect x="407.4" y="249.8" width="17.0" height="118.2" class="h1" fill-opacity="1"><title>Q8, 4,096 connections: 12.0 s, 9.3 s scan</title></rect>
+<text x="452.9" y="388.0" class="muted" font-size="13" text-anchor="middle">Q9</text>
+<rect x="434.9" y="199.5" width="17.0" height="168.5" class="h0" fill-opacity="0.32"><title>Q9, 512 connections: 13.3 s, 10.5 s scan</title></rect>
+<rect x="434.9" y="235.0" width="17.0" height="133.0" class="h0" fill-opacity="1"><title>Q9, 512 connections: 13.3 s, 10.5 s scan</title></rect>
+<rect x="453.9" y="192.4" width="17.0" height="175.6" class="h1" fill-opacity="0.32"><title>Q9, 4,096 connections: 13.9 s, 10.2 s scan</title></rect>
+<rect x="453.9" y="239.0" width="17.0" height="129.0" class="h1" fill-opacity="1"><title>Q9, 4,096 connections: 13.9 s, 10.2 s scan</title></rect>
+<text x="499.3" y="388.0" class="muted" font-size="13" text-anchor="middle">Q10</text>
+<rect x="481.3" y="250.2" width="17.0" height="117.8" class="h0" fill-opacity="0.32"><title>Q10, 512 connections: 9.3 s, 7.5 s scan</title></rect>
+<rect x="481.3" y="273.2" width="17.0" height="94.8" class="h0" fill-opacity="1"><title>Q10, 512 connections: 9.3 s, 7.5 s scan</title></rect>
+<rect x="500.3" y="253.7" width="17.0" height="114.3" class="h1" fill-opacity="0.32"><title>Q10, 4,096 connections: 9.0 s, 6.6 s scan</title></rect>
+<rect x="500.3" y="284.0" width="17.0" height="84.0" class="h1" fill-opacity="1"><title>Q10, 4,096 connections: 9.0 s, 6.6 s scan</title></rect>
+<text x="545.8" y="388.0" class="muted" font-size="13" text-anchor="middle">Q11</text>
+<rect x="527.8" y="336.3" width="17.0" height="31.7" class="h0" fill-opacity="0.32"><title>Q11, 512 connections: 2.5 s, 1.0 s scan</title></rect>
+<rect x="527.8" y="355.1" width="17.0" height="12.9" class="h0" fill-opacity="1"><title>Q11, 512 connections: 2.5 s, 1.0 s scan</title></rect>
+<rect x="546.8" y="328.5" width="17.0" height="39.5" class="h1" fill-opacity="0.32"><title>Q11, 4,096 connections: 3.1 s, 1.0 s scan</title></rect>
+<rect x="546.8" y="355.2" width="17.0" height="12.8" class="h1" fill-opacity="1"><title>Q11, 4,096 connections: 3.1 s, 1.0 s scan</title></rect>
+<text x="592.2" y="388.0" class="muted" font-size="13" text-anchor="middle">Q12</text>
+<rect x="574.2" y="268.8" width="17.0" height="99.2" class="h0" fill-opacity="0.32"><title>Q12, 512 connections: 7.8 s, 6.5 s scan</title></rect>
+<rect x="574.2" y="286.2" width="17.0" height="81.8" class="h0" fill-opacity="1"><title>Q12, 512 connections: 7.8 s, 6.5 s scan</title></rect>
+<rect x="593.2" y="283.2" width="17.0" height="84.8" class="h1" fill-opacity="0.32"><title>Q12, 4,096 connections: 6.7 s, 4.7 s scan</title></rect>
+<rect x="593.2" y="307.9" width="17.0" height="60.1" class="h1" fill-opacity="1"><title>Q12, 4,096 connections: 6.7 s, 4.7 s scan</title></rect>
+<text x="638.7" y="388.0" class="muted" font-size="13" text-anchor="middle">Q13</text>
+<rect x="620.7" y="274.9" width="17.0" height="93.1" class="h0" fill-opacity="0.32"><title>Q13, 512 connections: 7.3 s, 6.1 s scan</title></rect>
+<rect x="620.7" y="290.9" width="17.0" height="77.1" class="h0" fill-opacity="1"><title>Q13, 512 connections: 7.3 s, 6.1 s scan</title></rect>
+<rect x="639.7" y="250.6" width="17.0" height="117.4" class="h1" fill-opacity="0.32"><title>Q13, 4,096 connections: 9.3 s, 7.5 s scan</title></rect>
+<rect x="639.7" y="272.5" width="17.0" height="95.5" class="h1" fill-opacity="1"><title>Q13, 4,096 connections: 9.3 s, 7.5 s scan</title></rect>
+<text x="685.1" y="388.0" class="muted" font-size="13" text-anchor="middle">Q14</text>
+<rect x="667.1" y="247.6" width="17.0" height="120.4" class="h0" fill-opacity="0.32"><title>Q14, 512 connections: 9.5 s, 8.0 s scan</title></rect>
+<rect x="667.1" y="267.3" width="17.0" height="100.7" class="h0" fill-opacity="1"><title>Q14, 512 connections: 9.5 s, 8.0 s scan</title></rect>
+<rect x="686.1" y="255.6" width="17.0" height="112.4" class="h1" fill-opacity="0.32"><title>Q14, 4,096 connections: 8.9 s, 6.9 s scan</title></rect>
+<rect x="686.1" y="281.2" width="17.0" height="86.8" class="h1" fill-opacity="1"><title>Q14, 4,096 connections: 8.9 s, 6.9 s scan</title></rect>
+<text x="731.6" y="388.0" class="muted" font-size="13" text-anchor="middle">Q15</text>
+<rect x="713.6" y="271.6" width="17.0" height="96.4" class="h0" fill-opacity="0.32"><title>Q15, 512 connections: 7.6 s, 6.3 s scan</title></rect>
+<rect x="713.6" y="288.6" width="17.0" height="79.4" class="h0" fill-opacity="1"><title>Q15, 512 connections: 7.6 s, 6.3 s scan</title></rect>
+<rect x="732.6" y="269.2" width="17.0" height="98.8" class="h1" fill-opacity="0.32"><title>Q15, 4,096 connections: 7.8 s, 6.2 s scan</title></rect>
+<rect x="732.6" y="289.6" width="17.0" height="78.4" class="h1" fill-opacity="1"><title>Q15, 4,096 connections: 7.8 s, 6.2 s scan</title></rect>
+<text x="778.0" y="388.0" class="muted" font-size="13" text-anchor="middle">Q16</text>
+<rect x="760.0" y="337.3" width="17.0" height="30.7" class="h0" fill-opacity="0.32"><title>Q16, 512 connections: 2.4 s, 0.9 s scan</title></rect>
+<rect x="760.0" y="356.3" width="17.0" height="11.7" class="h0" fill-opacity="1"><title>Q16, 512 connections: 2.4 s, 0.9 s scan</title></rect>
+<rect x="779.0" y="331.3" width="17.0" height="36.7" class="h1" fill-opacity="0.32"><title>Q16, 4,096 connections: 2.9 s, 0.9 s scan</title></rect>
+<rect x="779.0" y="356.7" width="17.0" height="11.3" class="h1" fill-opacity="1"><title>Q16, 4,096 connections: 2.9 s, 0.9 s scan</title></rect>
+<text x="824.5" y="388.0" class="muted" font-size="13" text-anchor="middle">Q17</text>
+<rect x="806.5" y="273.3" width="17.0" height="94.7" class="h0" fill-opacity="0.32"><title>Q17, 512 connections: 7.5 s, 6.0 s scan</title></rect>
+<rect x="806.5" y="292.4" width="17.0" height="75.6" class="h0" fill-opacity="1"><title>Q17, 512 connections: 7.5 s, 6.0 s scan</title></rect>
+<rect x="825.5" y="271.6" width="17.0" height="96.4" class="h1" fill-opacity="0.32"><title>Q17, 4,096 connections: 7.6 s, 5.9 s scan</title></rect>
+<rect x="825.5" y="293.6" width="17.0" height="74.4" class="h1" fill-opacity="1"><title>Q17, 4,096 connections: 7.6 s, 5.9 s scan</title></rect>
+<text x="871.0" y="388.0" class="muted" font-size="13" text-anchor="middle">Q18</text>
+<rect x="853.0" y="288.0" width="17.0" height="80.0" class="h0" fill-opacity="0.32"><title>Q18, 512 connections: 6.3 s, 4.1 s scan</title></rect>
+<rect x="853.0" y="315.7" width="17.0" height="52.3" class="h0" fill-opacity="1"><title>Q18, 512 connections: 6.3 s, 4.1 s scan</title></rect>
+<rect x="872.0" y="275.9" width="17.0" height="92.1" class="h1" fill-opacity="0.32"><title>Q18, 4,096 connections: 7.3 s, 4.6 s scan</title></rect>
+<rect x="872.0" y="310.1" width="17.0" height="57.9" class="h1" fill-opacity="1"><title>Q18, 4,096 connections: 7.3 s, 4.6 s scan</title></rect>
+<text x="917.4" y="388.0" class="muted" font-size="13" text-anchor="middle">Q19</text>
+<rect x="899.4" y="263.7" width="17.0" height="104.3" class="h0" fill-opacity="0.32"><title>Q19, 512 connections: 8.2 s, 7.0 s scan</title></rect>
+<rect x="899.4" y="279.1" width="17.0" height="88.9" class="h0" fill-opacity="1"><title>Q19, 512 connections: 8.2 s, 7.0 s scan</title></rect>
+<rect x="918.4" y="244.0" width="17.0" height="124.0" class="h1" fill-opacity="0.32"><title>Q19, 4,096 connections: 9.8 s, 8.0 s scan</title></rect>
+<rect x="918.4" y="266.8" width="17.0" height="101.2" class="h1" fill-opacity="1"><title>Q19, 4,096 connections: 9.8 s, 8.0 s scan</title></rect>
+<text x="963.9" y="388.0" class="muted" font-size="13" text-anchor="middle">Q20</text>
+<rect x="945.9" y="244.2" width="17.0" height="123.8" class="h0" fill-opacity="0.32"><title>Q20, 512 connections: 9.8 s, 7.9 s scan</title></rect>
+<rect x="945.9" y="267.8" width="17.0" height="100.2" class="h0" fill-opacity="1"><title>Q20, 512 connections: 9.8 s, 7.9 s scan</title></rect>
+<rect x="964.9" y="247.3" width="17.0" height="120.7" class="h1" fill-opacity="0.32"><title>Q20, 4,096 connections: 9.5 s, 7.4 s scan</title></rect>
+<rect x="964.9" y="273.8" width="17.0" height="94.2" class="h1" fill-opacity="1"><title>Q20, 4,096 connections: 9.5 s, 7.4 s scan</title></rect>
+<text x="1010.3" y="388.0" class="muted" font-size="13" text-anchor="middle">Q21</text>
+<rect x="992.3" y="240.3" width="17.0" height="127.7" class="h0" fill-opacity="0.32"><title>Q21, 512 connections: 10.1 s, 7.8 s scan</title></rect>
+<rect x="992.3" y="269.8" width="17.0" height="98.2" class="h0" fill-opacity="1"><title>Q21, 512 connections: 10.1 s, 7.8 s scan</title></rect>
+<rect x="1011.3" y="222.5" width="17.0" height="145.5" class="h1" fill-opacity="0.32"><title>Q21, 4,096 connections: 11.5 s, 8.7 s scan</title></rect>
+<rect x="1011.3" y="257.7" width="17.0" height="110.3" class="h1" fill-opacity="1"><title>Q21, 4,096 connections: 11.5 s, 8.7 s scan</title></rect>
+<text x="1056.8" y="388.0" class="muted" font-size="13" text-anchor="middle">Q22</text>
+<rect x="1038.8" y="331.7" width="17.0" height="36.3" class="h0" fill-opacity="0.32"><title>Q22, 512 connections: 2.9 s, 1.5 s scan</title></rect>
+<rect x="1038.8" y="349.3" width="17.0" height="18.7" class="h0" fill-opacity="1"><title>Q22, 512 connections: 2.9 s, 1.5 s scan</title></rect>
+<rect x="1057.8" y="326.5" width="17.0" height="41.5" class="h1" fill-opacity="0.32"><title>Q22, 4,096 connections: 3.3 s, 1.5 s scan</title></rect>
+<rect x="1057.8" y="348.7" width="17.0" height="19.3" class="h1" fill-opacity="1"><title>Q22, 4,096 connections: 3.3 s, 1.5 s scan</title></rect>
+<text x="20.0" y="428.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Round 2: 512 connections 138.3 s, 4,096 connections 171.6 s</text>
+<path d="M52 634.0V444.0" class="axis"/>
+<path d="M52 634.0h-5" class="axis"/>
+<text x="43.0" y="634.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">0</text>
+<path d="M52 570.7h-5" class="axis"/>
+<text x="43.0" y="570.7" class="muted" font-size="14" text-anchor="end" dy="0.35em">5</text>
+<path d="M52 507.3h-5" class="axis"/>
+<text x="43.0" y="507.3" class="muted" font-size="14" text-anchor="end" dy="0.35em">10</text>
+<path d="M52 444.0h-5" class="axis"/>
+<text x="43.0" y="444.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">15</text>
+<path d="M58 634.5H1080" class="axis"/>
+<text x="81.2" y="654.0" class="muted" font-size="13" text-anchor="middle">Q1</text>
+<rect x="63.2" y="572.5" width="17.0" height="61.5" class="h0" fill-opacity="0.32"><title>Q1, 512 connections: 4.9 s, 3.7 s scan</title></rect>
+<rect x="63.2" y="586.9" width="17.0" height="47.1" class="h0" fill-opacity="1"><title>Q1, 512 connections: 4.9 s, 3.7 s scan</title></rect>
+<rect x="82.2" y="541.6" width="17.0" height="92.4" class="h1" fill-opacity="0.32"><title>Q1, 4,096 connections: 7.3 s, 5.7 s scan</title></rect>
+<rect x="82.2" y="562.1" width="17.0" height="71.9" class="h1" fill-opacity="1"><title>Q1, 4,096 connections: 7.3 s, 5.7 s scan</title></rect>
+<text x="127.7" y="654.0" class="muted" font-size="13" text-anchor="middle">Q2</text>
+<rect x="109.7" y="595.9" width="17.0" height="38.1" class="h0" fill-opacity="0.32"><title>Q2, 512 connections: 3.0 s, 1.2 s scan</title></rect>
+<rect x="109.7" y="618.7" width="17.0" height="15.3" class="h0" fill-opacity="1"><title>Q2, 512 connections: 3.0 s, 1.2 s scan</title></rect>
+<rect x="128.7" y="588.7" width="17.0" height="45.3" class="h1" fill-opacity="0.32"><title>Q2, 4,096 connections: 3.6 s, 1.2 s scan</title></rect>
+<rect x="128.7" y="618.7" width="17.0" height="15.3" class="h1" fill-opacity="1"><title>Q2, 4,096 connections: 3.6 s, 1.2 s scan</title></rect>
+<text x="174.1" y="654.0" class="muted" font-size="13" text-anchor="middle">Q3</text>
+<rect x="156.1" y="542.3" width="17.0" height="91.7" class="h0" fill-opacity="0.32"><title>Q3, 512 connections: 7.2 s, 5.6 s scan</title></rect>
+<rect x="156.1" y="563.4" width="17.0" height="70.6" class="h0" fill-opacity="1"><title>Q3, 512 connections: 7.2 s, 5.6 s scan</title></rect>
+<rect x="175.1" y="527.7" width="17.0" height="106.3" class="h1" fill-opacity="0.32"><title>Q3, 4,096 connections: 8.4 s, 6.2 s scan</title></rect>
+<rect x="175.1" y="555.1" width="17.0" height="78.9" class="h1" fill-opacity="1"><title>Q3, 4,096 connections: 8.4 s, 6.2 s scan</title></rect>
+<text x="220.6" y="654.0" class="muted" font-size="13" text-anchor="middle">Q4</text>
+<rect x="202.6" y="569.7" width="17.0" height="64.3" class="h0" fill-opacity="0.32"><title>Q4, 512 connections: 5.1 s, 3.8 s scan</title></rect>
+<rect x="202.6" y="585.4" width="17.0" height="48.6" class="h0" fill-opacity="1"><title>Q4, 512 connections: 5.1 s, 3.8 s scan</title></rect>
+<rect x="221.6" y="565.8" width="17.0" height="68.2" class="h1" fill-opacity="0.32"><title>Q4, 4,096 connections: 5.4 s, 3.7 s scan</title></rect>
+<rect x="221.6" y="587.5" width="17.0" height="46.5" class="h1" fill-opacity="1"><title>Q4, 4,096 connections: 5.4 s, 3.7 s scan</title></rect>
+<text x="267.0" y="654.0" class="muted" font-size="13" text-anchor="middle">Q5</text>
+<rect x="249.0" y="537.3" width="17.0" height="96.7" class="h0" fill-opacity="0.32"><title>Q5, 512 connections: 7.6 s, 5.5 s scan</title></rect>
+<rect x="249.0" y="563.8" width="17.0" height="70.2" class="h0" fill-opacity="1"><title>Q5, 512 connections: 7.6 s, 5.5 s scan</title></rect>
+<rect x="268.0" y="502.2" width="17.0" height="131.8" class="h1" fill-opacity="0.32"><title>Q5, 4,096 connections: 10.4 s, 8.0 s scan</title></rect>
+<rect x="268.0" y="532.6" width="17.0" height="101.4" class="h1" fill-opacity="1"><title>Q5, 4,096 connections: 10.4 s, 8.0 s scan</title></rect>
+<text x="313.5" y="654.0" class="muted" font-size="13" text-anchor="middle">Q6</text>
+<rect x="295.5" y="582.0" width="17.0" height="52.0" class="h0" fill-opacity="0.32"><title>Q6, 512 connections: 4.1 s, 3.1 s scan</title></rect>
+<rect x="295.5" y="594.7" width="17.0" height="39.3" class="h0" fill-opacity="1"><title>Q6, 512 connections: 4.1 s, 3.1 s scan</title></rect>
+<rect x="314.5" y="558.7" width="17.0" height="75.3" class="h1" fill-opacity="0.32"><title>Q6, 4,096 connections: 5.9 s, 4.6 s scan</title></rect>
+<rect x="314.5" y="576.1" width="17.0" height="57.9" class="h1" fill-opacity="1"><title>Q6, 4,096 connections: 5.9 s, 4.6 s scan</title></rect>
+<text x="360.0" y="654.0" class="muted" font-size="13" text-anchor="middle">Q7</text>
+<rect x="342.0" y="515.0" width="17.0" height="119.0" class="h0" fill-opacity="0.32"><title>Q7, 512 connections: 9.4 s, 6.3 s scan</title></rect>
+<rect x="342.0" y="553.6" width="17.0" height="80.4" class="h0" fill-opacity="1"><title>Q7, 512 connections: 9.4 s, 6.3 s scan</title></rect>
+<rect x="361.0" y="489.8" width="17.0" height="144.2" class="h1" fill-opacity="0.32"><title>Q7, 4,096 connections: 11.4 s, 8.9 s scan</title></rect>
+<rect x="361.0" y="521.5" width="17.0" height="112.5" class="h1" fill-opacity="1"><title>Q7, 4,096 connections: 11.4 s, 8.9 s scan</title></rect>
+<text x="406.4" y="654.0" class="muted" font-size="13" text-anchor="middle">Q8</text>
+<rect x="388.4" y="515.9" width="17.0" height="118.1" class="h0" fill-opacity="0.32"><title>Q8, 512 connections: 9.3 s, 7.0 s scan</title></rect>
+<rect x="388.4" y="545.8" width="17.0" height="88.2" class="h0" fill-opacity="1"><title>Q8, 512 connections: 9.3 s, 7.0 s scan</title></rect>
+<rect x="407.4" y="475.7" width="17.0" height="158.3" class="h1" fill-opacity="0.32"><title>Q8, 4,096 connections: 12.5 s, 9.6 s scan</title></rect>
+<rect x="407.4" y="512.4" width="17.0" height="121.6" class="h1" fill-opacity="1"><title>Q8, 4,096 connections: 12.5 s, 9.6 s scan</title></rect>
+<text x="452.9" y="654.0" class="muted" font-size="13" text-anchor="middle">Q9</text>
+<rect x="434.9" y="495.6" width="17.0" height="138.4" class="h0" fill-opacity="0.32"><title>Q9, 512 connections: 10.9 s, 8.0 s scan</title></rect>
+<rect x="434.9" y="532.3" width="17.0" height="101.7" class="h0" fill-opacity="1"><title>Q9, 512 connections: 10.9 s, 8.0 s scan</title></rect>
+<rect x="453.9" y="456.9" width="17.0" height="177.1" class="h1" fill-opacity="0.32"><title>Q9, 4,096 connections: 14.0 s, 10.5 s scan</title></rect>
+<rect x="453.9" y="500.5" width="17.0" height="133.5" class="h1" fill-opacity="1"><title>Q9, 4,096 connections: 14.0 s, 10.5 s scan</title></rect>
+<text x="499.3" y="654.0" class="muted" font-size="13" text-anchor="middle">Q10</text>
+<rect x="481.3" y="536.4" width="17.0" height="97.6" class="h0" fill-opacity="0.32"><title>Q10, 512 connections: 7.7 s, 5.9 s scan</title></rect>
+<rect x="481.3" y="558.7" width="17.0" height="75.3" class="h0" fill-opacity="1"><title>Q10, 512 connections: 7.7 s, 5.9 s scan</title></rect>
+<rect x="500.3" y="522.7" width="17.0" height="111.3" class="h1" fill-opacity="0.32"><title>Q10, 4,096 connections: 8.8 s, 6.4 s scan</title></rect>
+<rect x="500.3" y="553.1" width="17.0" height="80.9" class="h1" fill-opacity="1"><title>Q10, 4,096 connections: 8.8 s, 6.4 s scan</title></rect>
+<text x="545.8" y="654.0" class="muted" font-size="13" text-anchor="middle">Q11</text>
+<rect x="527.8" y="600.1" width="17.0" height="33.9" class="h0" fill-opacity="0.32"><title>Q11, 512 connections: 2.7 s, 1.0 s scan</title></rect>
+<rect x="527.8" y="620.8" width="17.0" height="13.2" class="h0" fill-opacity="1"><title>Q11, 512 connections: 2.7 s, 1.0 s scan</title></rect>
+<rect x="546.8" y="598.0" width="17.0" height="36.0" class="h1" fill-opacity="0.32"><title>Q11, 4,096 connections: 2.8 s, 0.9 s scan</title></rect>
+<rect x="546.8" y="623.2" width="17.0" height="10.8" class="h1" fill-opacity="1"><title>Q11, 4,096 connections: 2.8 s, 0.9 s scan</title></rect>
+<text x="592.2" y="654.0" class="muted" font-size="13" text-anchor="middle">Q12</text>
+<rect x="574.2" y="558.9" width="17.0" height="75.1" class="h0" fill-opacity="0.32"><title>Q12, 512 connections: 5.9 s, 4.7 s scan</title></rect>
+<rect x="574.2" y="574.7" width="17.0" height="59.3" class="h0" fill-opacity="1"><title>Q12, 512 connections: 5.9 s, 4.7 s scan</title></rect>
+<rect x="593.2" y="549.4" width="17.0" height="84.6" class="h1" fill-opacity="0.32"><title>Q12, 4,096 connections: 6.7 s, 4.7 s scan</title></rect>
+<rect x="593.2" y="574.1" width="17.0" height="59.9" class="h1" fill-opacity="1"><title>Q12, 4,096 connections: 6.7 s, 4.7 s scan</title></rect>
+<text x="638.7" y="654.0" class="muted" font-size="13" text-anchor="middle">Q13</text>
+<rect x="620.7" y="556.7" width="17.0" height="77.3" class="h0" fill-opacity="0.32"><title>Q13, 512 connections: 6.1 s, 4.9 s scan</title></rect>
+<rect x="620.7" y="572.5" width="17.0" height="61.5" class="h0" fill-opacity="1"><title>Q13, 512 connections: 6.1 s, 4.9 s scan</title></rect>
+<rect x="639.7" y="545.1" width="17.0" height="88.9" class="h1" fill-opacity="0.32"><title>Q13, 4,096 connections: 7.0 s, 5.5 s scan</title></rect>
+<rect x="639.7" y="565.0" width="17.0" height="69.0" class="h1" fill-opacity="1"><title>Q13, 4,096 connections: 7.0 s, 5.5 s scan</title></rect>
+<text x="685.1" y="654.0" class="muted" font-size="13" text-anchor="middle">Q14</text>
+<rect x="667.1" y="544.1" width="17.0" height="89.9" class="h0" fill-opacity="0.32"><title>Q14, 512 connections: 7.1 s, 5.8 s scan</title></rect>
+<rect x="667.1" y="560.9" width="17.0" height="73.1" class="h0" fill-opacity="1"><title>Q14, 512 connections: 7.1 s, 5.8 s scan</title></rect>
+<rect x="686.1" y="519.6" width="17.0" height="114.4" class="h1" fill-opacity="0.32"><title>Q14, 4,096 connections: 9.0 s, 7.0 s scan</title></rect>
+<rect x="686.1" y="545.1" width="17.0" height="88.9" class="h1" fill-opacity="1"><title>Q14, 4,096 connections: 9.0 s, 7.0 s scan</title></rect>
+<text x="731.6" y="654.0" class="muted" font-size="13" text-anchor="middle">Q15</text>
+<rect x="713.6" y="559.9" width="17.0" height="74.1" class="h0" fill-opacity="0.32"><title>Q15, 512 connections: 5.8 s, 4.4 s scan</title></rect>
+<rect x="713.6" y="578.7" width="17.0" height="55.3" class="h0" fill-opacity="1"><title>Q15, 512 connections: 5.8 s, 4.4 s scan</title></rect>
+<rect x="732.6" y="533.7" width="17.0" height="100.3" class="h1" fill-opacity="0.32"><title>Q15, 4,096 connections: 7.9 s, 6.4 s scan</title></rect>
+<rect x="732.6" y="553.2" width="17.0" height="80.8" class="h1" fill-opacity="1"><title>Q15, 4,096 connections: 7.9 s, 6.4 s scan</title></rect>
+<text x="778.0" y="654.0" class="muted" font-size="13" text-anchor="middle">Q16</text>
+<rect x="760.0" y="603.0" width="17.0" height="31.0" class="h0" fill-opacity="0.32"><title>Q16, 512 connections: 2.4 s, 1.0 s scan</title></rect>
+<rect x="760.0" y="621.7" width="17.0" height="12.3" class="h0" fill-opacity="1"><title>Q16, 512 connections: 2.4 s, 1.0 s scan</title></rect>
+<rect x="779.0" y="598.5" width="17.0" height="35.5" class="h1" fill-opacity="0.32"><title>Q16, 4,096 connections: 2.8 s, 1.0 s scan</title></rect>
+<rect x="779.0" y="621.7" width="17.0" height="12.3" class="h1" fill-opacity="1"><title>Q16, 4,096 connections: 2.8 s, 1.0 s scan</title></rect>
+<text x="824.5" y="654.0" class="muted" font-size="13" text-anchor="middle">Q17</text>
+<rect x="806.5" y="561.1" width="17.0" height="72.9" class="h0" fill-opacity="0.32"><title>Q17, 512 connections: 5.8 s, 4.4 s scan</title></rect>
+<rect x="806.5" y="577.9" width="17.0" height="56.1" class="h0" fill-opacity="1"><title>Q17, 512 connections: 5.8 s, 4.4 s scan</title></rect>
+<rect x="825.5" y="529.3" width="17.0" height="104.7" class="h1" fill-opacity="0.32"><title>Q17, 4,096 connections: 8.3 s, 6.4 s scan</title></rect>
+<rect x="825.5" y="553.2" width="17.0" height="80.8" class="h1" fill-opacity="1"><title>Q17, 4,096 connections: 8.3 s, 6.4 s scan</title></rect>
+<text x="871.0" y="654.0" class="muted" font-size="13" text-anchor="middle">Q18</text>
+<rect x="853.0" y="561.8" width="17.0" height="72.2" class="h0" fill-opacity="0.32"><title>Q18, 512 connections: 5.7 s, 3.3 s scan</title></rect>
+<rect x="853.0" y="592.3" width="17.0" height="41.7" class="h0" fill-opacity="1"><title>Q18, 512 connections: 5.7 s, 3.3 s scan</title></rect>
+<rect x="872.0" y="549.7" width="17.0" height="84.3" class="h1" fill-opacity="0.32"><title>Q18, 4,096 connections: 6.7 s, 3.8 s scan</title></rect>
+<rect x="872.0" y="585.8" width="17.0" height="48.2" class="h1" fill-opacity="1"><title>Q18, 4,096 connections: 6.7 s, 3.8 s scan</title></rect>
+<text x="917.4" y="654.0" class="muted" font-size="13" text-anchor="middle">Q19</text>
+<rect x="899.4" y="548.2" width="17.0" height="85.8" class="h0" fill-opacity="0.32"><title>Q19, 512 connections: 6.8 s, 5.6 s scan</title></rect>
+<rect x="899.4" y="563.0" width="17.0" height="71.0" class="h0" fill-opacity="1"><title>Q19, 512 connections: 6.8 s, 5.6 s scan</title></rect>
+<rect x="918.4" y="516.2" width="17.0" height="117.8" class="h1" fill-opacity="0.32"><title>Q19, 4,096 connections: 9.3 s, 7.5 s scan</title></rect>
+<rect x="918.4" y="538.5" width="17.0" height="95.5" class="h1" fill-opacity="1"><title>Q19, 4,096 connections: 9.3 s, 7.5 s scan</title></rect>
+<text x="963.9" y="654.0" class="muted" font-size="13" text-anchor="middle">Q20</text>
+<rect x="945.9" y="523.3" width="17.0" height="110.7" class="h0" fill-opacity="0.32"><title>Q20, 512 connections: 8.7 s, 6.7 s scan</title></rect>
+<rect x="945.9" y="548.8" width="17.0" height="85.2" class="h0" fill-opacity="1"><title>Q20, 512 connections: 8.7 s, 6.7 s scan</title></rect>
+<rect x="964.9" y="496.4" width="17.0" height="137.6" class="h1" fill-opacity="0.32"><title>Q20, 4,096 connections: 10.9 s, 8.6 s scan</title></rect>
+<rect x="964.9" y="524.5" width="17.0" height="109.5" class="h1" fill-opacity="1"><title>Q20, 4,096 connections: 10.9 s, 8.6 s scan</title></rect>
+<text x="1010.3" y="654.0" class="muted" font-size="13" text-anchor="middle">Q21</text>
+<rect x="992.3" y="516.1" width="17.0" height="117.9" class="h0" fill-opacity="0.32"><title>Q21, 512 connections: 9.3 s, 6.7 s scan</title></rect>
+<rect x="992.3" y="549.3" width="17.0" height="84.7" class="h0" fill-opacity="1"><title>Q21, 512 connections: 9.3 s, 6.7 s scan</title></rect>
+<rect x="1011.3" y="513.7" width="17.0" height="120.3" class="h1" fill-opacity="0.32"><title>Q21, 4,096 connections: 9.5 s, 6.8 s scan</title></rect>
+<rect x="1011.3" y="548.0" width="17.0" height="86.0" class="h1" fill-opacity="1"><title>Q21, 4,096 connections: 9.5 s, 6.8 s scan</title></rect>
+<text x="1056.8" y="654.0" class="muted" font-size="13" text-anchor="middle">Q22</text>
+<rect x="1038.8" y="600.9" width="17.0" height="33.1" class="h0" fill-opacity="0.32"><title>Q22, 512 connections: 2.6 s, 1.1 s scan</title></rect>
+<rect x="1038.8" y="620.2" width="17.0" height="13.8" class="h0" fill-opacity="1"><title>Q22, 512 connections: 2.6 s, 1.1 s scan</title></rect>
+<rect x="1057.8" y="594.4" width="17.0" height="39.6" class="h1" fill-opacity="0.32"><title>Q22, 4,096 connections: 3.1 s, 1.4 s scan</title></rect>
+<rect x="1057.8" y="616.6" width="17.0" height="17.4" class="h1" fill-opacity="1"><title>Q22, 4,096 connections: 3.1 s, 1.4 s scan</title></rect>
+</svg>

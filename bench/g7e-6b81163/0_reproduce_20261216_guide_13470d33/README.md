@@ -45,8 +45,8 @@ SF1000 pinned is the only pinned cell, as in London; the YAML regions follow the
 3. **Cold is slower at SF1000 and SF3000, 1.09× and 1.16×, and SF1000 depends on the day.**
    - A 5-iteration rerun a day later gave a best of 1.32× at SF1000 and 1.10× at SF3000
      ([VARIANCE.md](VARIANCE.md)).
-   - SF1000 waits for its S3 reads, whose speed changed from run to run. Its YAML allows 512
-     S3 connections; SF3000's allows 4,096, which kept reads at a steady 68–81 Gbit/s.
+   - SF1000 waits for its S3 reads, whose speed changes from run to run: the same YAML took
+     186.8 and 138.3 s within half an hour. All of that difference is scan time.
    - The 1.09× itself is mostly not bandwidth: nearly every query is about 0.5 s slower,
      however much it reads. The cause is unknown.
 4. **SF10000 Q13 completed in all four iterations,** in 59.0–61.6 s, against 123.8–147.1 s in
@@ -104,7 +104,7 @@ compressed, to local NVMe.
 | [`diff-from-20261216-13470d33.md`](diff-from-20261216-13470d33.md) | What differs from London's December 16 run on `13470d33` |
 | [`diff-from-20261123-26b5caba.md`](diff-from-20261123-26b5caba.md) | What differs from London's November 23 engine, `26b5caba`, for the archived November 23 campaign |
 | [`VARIANCE.md`](VARIANCE.md) | Cold SF1000 and SF3000 repeated 5 times, and what limits them |
-| [`scripts/`](scripts) | `publish_results.py`, and the figure scripts `plot_sf_results.py` and `plot_variance.py` |
+| [`scripts/`](scripts) | `publish_results.py`, and the figure scripts `plot_sf_results.py`, `plot_variance.py` and `plot_read_speed.py` |
 | [`results/`](results/README.md) | Result tables, the campaign page, run records and the plot |
 | [`nov23_configs/`](nov23_configs/README.md) | The earlier campaign on London's November 23 presets, kept as it ran |
 | [`test_study.py`](test_study.py) | Recipe, London-identity, hash and manifest checks |
