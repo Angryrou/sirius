@@ -2,7 +2,7 @@
   "config_sha256": "a96d6e0715fddcd807c7b5e69fc8d0ecfcfd93c5ecf11f26a13556dad325e642",
   "cpu_validation_requested": false,
   "dataset": {
-    "bucket": "clyu-duckdb-sirius-bench-us-west-2",
+    "bucket": "YOUR_SAME_REGION_BUCKET",
     "region": "us-west-2",
     "tables_present": [
       "region",

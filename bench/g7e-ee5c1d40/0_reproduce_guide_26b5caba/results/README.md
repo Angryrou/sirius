@@ -93,7 +93,7 @@ page, CSVs and run directories, and its entries in the study's
 | `<campaign>-sf<SF>-<profile>/summary.json` | Iteration sums and coverage, per-query proofs, errors, `cpu_validated`, `complete` |
 | `…/per-query.csv` | Per-query, per-iteration seconds |
 | `…/plan.json` | The executed schedule, engine commit and config |
-| `…/provenance.json` | Engine, config, extension and library hashes, EC2 identity, dataset and storage evidence |
+| `…/provenance.json` | Engine, config, extension and library hashes, EC2 instance type and region, dataset and storage evidence. Published records name the bucket `YOUR_SAME_REGION_BUCKET` |
 | `…/measurements.json` | One record per worker process: command, exit code, timeout, last event, kTLS evidence |
 | `…/session.sql`, `…/dataset-manifest.json` | The session SQL and the dataset generation manifest |
 | `…/archive.json` | Path, size and SHA256 of the raw archive (native logs, Quent traces, answers), kept outside Git |

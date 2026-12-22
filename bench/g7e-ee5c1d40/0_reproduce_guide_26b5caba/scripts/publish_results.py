@@ -43,13 +43,21 @@ RECORDS = (
 # The EC2 fields London published; account, instance, IP and launch time stay in the archive.
 EC2_PUBLIC = ("architecture", "availabilityZone", "imageId", "instanceType", "region")
 PROFILES = ("cold", "hot", "pinned")
+# Published records name no bucket; the archive keeps the real one.
+BUCKET = "YOUR_SAME_REGION_BUCKET"
+
+
+def redact(text):
+    """Replace the bucket in S3 URIs and in JSON "bucket" fields."""
+    text = re.sub(r"s3://[^/\s\"'\\]+", f"s3://{BUCKET}", text)
+    return re.sub(r'("bucket": )"[^"]*"', rf'\1"{BUCKET}"', text)
 
 
 def write_json(path, value):
     """Write JSON as the pretty-format-json hook would, so lint leaves it alone.
 
     The byte-exact originals stay in the raw archive."""
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n")
+    path.write_text(redact(json.dumps(value, indent=2, sort_keys=True)) + "\n")
 
 
 def sha256(path):
@@ -401,7 +409,7 @@ def main():
         "records and `archive.json`, which names the raw archive (native logs, Quent "
         "traces, answers) kept outside Git with its size and SHA256.",
     ]
-    (RESULTS / f"{args.campaign}.md").write_text("\n".join(lines) + "\n")
+    (RESULTS / f"{args.campaign}.md").write_text(redact("\n".join(lines)) + "\n")
 
     kept = [
         r
