@@ -42,13 +42,13 @@ SF1000 pinned is the only pinned cell, as in London; the YAML regions follow the
      gains 15 s cold and 96 s hot.
    - Other queries run slower, mostly Q20, Q21, Q8 and Q15, by 9–18 s each. Cold loses more
      than the whole gain this way, and hot about two thirds of it.
-3. **Cold is slower at SF1000 and SF3000, 1.09× and 1.16×, because of the S3 read rate.**
-   - SF1000's best cold iteration read 874 GB at 50.0 Gbit/s; London's 127.2 s on the same
-     bytes would take about 55.
-   - SF3000 cold's single iteration, the first pass over its dataset, read 2,799 GB at 53.5
-     Gbit/s, against about 62 for London's 359.5 s.
-   - At SF10000 the two rates match, 48.9 against about 50 Gbit/s.
-   - This run cannot separate the region and the state of S3 from the engine.
+3. **Cold is slower at SF1000 and SF3000, 1.09× and 1.16×, and SF1000 depends on the day.**
+   - A 5-iteration rerun a day later gave a best of 1.32× at SF1000 and 1.10× at SF3000
+     ([VARIANCE.md](VARIANCE.md)).
+   - SF1000 waits for its S3 reads, whose speed changed from run to run. Its YAML allows 512
+     S3 connections; SF3000's allows 4,096, which kept reads at a steady 68–81 Gbit/s.
+   - The 1.09× itself is mostly not bandwidth: nearly every query is about 0.5 s slower,
+     however much it reads. The cause is unknown.
 4. **SF10000 Q13 completed in all four iterations,** in 59.0–61.6 s, against 123.8–147.1 s in
    London. The intermittent host-memory failure (#2977) did not recur. Nothing in `6b81163`
    fixes its cause ([diff-from-20261216-13470d33.md](diff-from-20261216-13470d33.md#sf10000-q13-flaky-failure)).
@@ -103,7 +103,8 @@ compressed, to local NVMe.
 | [`config/`](config) | London's four December 16 YAMLs, and [`config/session/`](config/session) its two session SQL files, byte-identical |
 | [`diff-from-20261216-13470d33.md`](diff-from-20261216-13470d33.md) | What differs from London's December 16 run on `13470d33` |
 | [`diff-from-20261123-26b5caba.md`](diff-from-20261123-26b5caba.md) | What differs from London's November 23 engine, `26b5caba`, for the archived November 23 campaign |
-| [`scripts/`](scripts) | `publish_results.py` and `plot_sf_results.py` |
+| [`VARIANCE.md`](VARIANCE.md) | Cold SF1000 and SF3000 repeated 5 times, and what limits them |
+| [`scripts/`](scripts) | `publish_results.py`, and the figure scripts `plot_sf_results.py` and `plot_variance.py` |
 | [`results/`](results/README.md) | Result tables, the campaign page, run records and the plot |
 | [`nov23_configs/`](nov23_configs/README.md) | The earlier campaign on London's November 23 presets, kept as it ran |
 | [`test_study.py`](test_study.py) | Recipe, London-identity, hash and manifest checks |

@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="524" viewBox="0 0 1100 524" role="img" aria-labelledby="title desc" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">TPC-H cold runs repeated 5 times, g7e.8xlarge</title>
+<desc id="desc">London 13470d33, SF1000 cold, iteration 1: 160.1 s; London 13470d33, SF1000 cold, iteration 2: 127.2 s; 6b81163, 20261221, SF1000 cold, iteration 1: 178.4 s; 6b81163, 20261221, SF1000 cold, iteration 2: 138.9 s; 6b81163, 20261222 (5 iterations), SF1000 cold, iteration 1: 218.7 s; 6b81163, 20261222 (5 iterations), SF1000 cold, iteration 2: 196.9 s; 6b81163, 20261222 (5 iterations), SF1000 cold, iteration 3: 186.2 s; 6b81163, 20261222 (5 iterations), SF1000 cold, iteration 4: 172.3 s; 6b81163, 20261222 (5 iterations), SF1000 cold, iteration 5: 167.5 s; London 13470d33, SF3000 cold, iteration 1: 359.5 s; 6b81163, 20261221, SF3000 cold, iteration 1: 415.2 s; 6b81163, 20261222 (5 iterations), SF3000 cold, iteration 1: 414.2 s; 6b81163, 20261222 (5 iterations), SF3000 cold, iteration 2: 410.2 s; 6b81163, 20261222 (5 iterations), SF3000 cold, iteration 3: 407.0 s; 6b81163, 20261222 (5 iterations), SF3000 cold, iteration 4: 396.4 s; 6b81163, 20261222 (5 iterations), SF3000 cold, iteration 5: 396.8 s; 6b81163, 20261221, SF1000, iteration 1: 44.5 Gbit/s; 6b81163, 20261221, SF1000, iteration 2: 65.8 Gbit/s; 6b81163, 20261222 (5 iterations), SF1000, iteration 1: 39.3 Gbit/s; 6b81163, 20261222 (5 iterations), SF1000, iteration 2: 44.2 Gbit/s; 6b81163, 20261222 (5 iterations), SF1000, iteration 3: 48.4 Gbit/s; 6b81163, 20261222 (5 iterations), SF1000, iteration 4: 50.2 Gbit/s; 6b81163, 20261222 (5 iterations), SF1000, iteration 5: 53.5 Gbit/s; 6b81163, 20261221, SF3000, iteration 1: 68.4 Gbit/s; 6b81163, 20261222 (5 iterations), SF3000, iteration 1: 68.8 Gbit/s; 6b81163, 20261222 (5 iterations), SF3000, iteration 2: 70.6 Gbit/s; 6b81163, 20261222 (5 iterations), SF3000, iteration 3: 72.2 Gbit/s; 6b81163, 20261222 (5 iterations), SF3000, iteration 4: 70.7 Gbit/s; 6b81163, 20261222 (5 iterations), SF3000, iteration 5: 72.6 Gbit/s.</desc>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-key{fill:#666666}.line-key{stroke:#666666}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}}</style>
+<rect class="surface" width="1100" height="524" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">TPC-H cold runs repeated 5 times, g7e.8xlarge</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">6b81163 ran the same configs on the same data both days. Read speed is the median one-second network rate while queries ran.</text>
+<polyline points="20.0,100.0 50.0,100.0" class="line-cold" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<circle cx="35.0" cy="100.0" r="5" class="fill-cold" stroke-width="2"/>
+<text x="58.0" y="100.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">6b81163, 20261222 (5 iterations)</text>
+<circle cx="324.3" cy="100.0" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/>
+<text x="337.8" y="100.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">6b81163, 20261221</text>
+<path d="M496.1 91.5l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/>
+<text x="512.6" y="100.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">London 13470d33</text>
+<text x="20.0" y="136.0" class="ink" font-size="15" text-anchor="start" font-weight="600">SF1000 cold, Q1–Q22 sum (s)</text>
+<text x="42.0" y="440.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">0</text>
+<text x="42.0" y="384.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">50</text>
+<text x="42.0" y="328.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">100</text>
+<text x="42.0" y="272.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">150</text>
+<text x="42.0" y="216.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">200</text>
+<text x="42.0" y="160.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">250</text>
+<text x="85.0" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">1</text>
+<text x="145.2" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">2</text>
+<text x="205.3" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">3</text>
+<text x="265.5" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">4</text>
+<text x="325.7" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">5</text>
+<path d="M52.0 440.0V160.0M52.0 440.0h-6M52.0 384.0h-6M52.0 328.0h-6M52.0 272.0h-6M52.0 216.0h-6M52.0 160.0h-6M85.0 448H325.7M85.0 448v6M145.2 448v6M205.3 448v6M265.5 448v6M325.7 448v6" class="spine" fill="none" stroke-width="1.25" stroke-linecap="square"/>
+<polyline points="85.0,195.0 145.2,219.4 205.3,231.4 265.5,247.0 325.7,252.4" class="line-cold" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g><title>London 13470d33, SF1000 cold, iteration 1: 160.1 s</title><path d="M73.5 252.2l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>London 13470d33, SF1000 cold, iteration 2: 127.2 s</title><path d="M133.7 289.0l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>6b81163, 20261221, SF1000 cold, iteration 1: 178.4 s</title><circle cx="96.5" cy="240.2" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/></g>
+<g><title>6b81163, 20261221, SF1000 cold, iteration 2: 138.9 s</title><circle cx="156.7" cy="284.5" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000 cold, iteration 1: 218.7 s</title><circle cx="85.0" cy="195.0" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000 cold, iteration 2: 196.9 s</title><circle cx="145.2" cy="219.4" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000 cold, iteration 3: 186.2 s</title><circle cx="205.3" cy="231.4" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000 cold, iteration 4: 172.3 s</title><circle cx="265.5" cy="247.0" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000 cold, iteration 5: 167.5 s</title><circle cx="325.7" cy="252.4" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<text x="384.7" y="136.0" class="ink" font-size="15" text-anchor="start" font-weight="600">SF3000 cold, Q1–Q22 sum (s)</text>
+<text x="406.7" y="440.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">0</text>
+<text x="406.7" y="384.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">100</text>
+<text x="406.7" y="328.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">200</text>
+<text x="406.7" y="272.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">300</text>
+<text x="406.7" y="216.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">400</text>
+<text x="406.7" y="160.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">500</text>
+<text x="449.7" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">1</text>
+<text x="509.8" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">2</text>
+<text x="570.0" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">3</text>
+<text x="630.2" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">4</text>
+<text x="690.3" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">5</text>
+<path d="M416.7 440.0V160.0M416.7 440.0h-6M416.7 384.0h-6M416.7 328.0h-6M416.7 272.0h-6M416.7 216.0h-6M416.7 160.0h-6M449.7 448H690.3M449.7 448v6M509.8 448v6M570.0 448v6M630.2 448v6M690.3 448v6" class="spine" fill="none" stroke-width="1.25" stroke-linecap="square"/>
+<polyline points="449.7,208.1 509.8,210.3 570.0,212.1 630.2,218.0 690.3,217.8" class="line-cold" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g><title>London 13470d33, SF3000 cold, iteration 1: 359.5 s</title><path d="M438.2 230.2l8.5 8.5l-8.5 8.5l-8.5-8.5z" class="line-cold" fill="none" stroke-width="1.5" stroke-linejoin="round"/></g>
+<g><title>6b81163, 20261221, SF3000 cold, iteration 1: 415.2 s</title><circle cx="461.2" cy="207.5" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000 cold, iteration 1: 414.2 s</title><circle cx="449.7" cy="208.1" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000 cold, iteration 2: 410.2 s</title><circle cx="509.8" cy="210.3" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000 cold, iteration 3: 407.0 s</title><circle cx="570.0" cy="212.1" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000 cold, iteration 4: 396.4 s</title><circle cx="630.2" cy="218.0" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000 cold, iteration 5: 396.8 s</title><circle cx="690.3" cy="217.8" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<text x="749.3" y="136.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Network read speed (Gbit/s)</text>
+<text x="771.3" y="440.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">0</text>
+<text x="771.3" y="393.3" class="tick" font-size="14" text-anchor="end" dy="0.35em">20</text>
+<text x="771.3" y="346.7" class="tick" font-size="14" text-anchor="end" dy="0.35em">40</text>
+<text x="771.3" y="300.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">60</text>
+<text x="771.3" y="253.3" class="tick" font-size="14" text-anchor="end" dy="0.35em">80</text>
+<text x="771.3" y="206.7" class="tick" font-size="14" text-anchor="end" dy="0.35em">100</text>
+<text x="771.3" y="160.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">120</text>
+<text x="814.3" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">1</text>
+<text x="874.5" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">2</text>
+<text x="934.7" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">3</text>
+<text x="994.8" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">4</text>
+<text x="1055.0" y="468.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">5</text>
+<path d="M781.3 440.0V160.0M781.3 440.0h-6M781.3 393.3h-6M781.3 346.7h-6M781.3 300.0h-6M781.3 253.3h-6M781.3 206.7h-6M781.3 160.0h-6M814.3 448H1055.0M814.3 448v6M874.5 448v6M934.7 448v6M994.8 448v6M1055.0 448v6" class="spine" fill="none" stroke-width="1.25" stroke-linecap="square"/>
+<polyline points="789.3,204.3 1080.0,204.3" class="line-key" fill="none" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+<text x="793.3" y="192.3" class="muted" font-size="14" text-anchor="start" dy="0.35em">S3 read without the engine: 101</text>
+<polyline points="814.3,348.3 874.5,336.9 934.7,327.1 994.8,322.9 1055.0,315.2" class="line-cold" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g><title>6b81163, 20261221, SF1000, iteration 1: 44.5 Gbit/s</title><circle cx="825.8" cy="336.2" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/></g>
+<g><title>6b81163, 20261221, SF1000, iteration 2: 65.8 Gbit/s</title><circle cx="886.0" cy="286.5" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000, iteration 1: 39.3 Gbit/s</title><circle cx="814.3" cy="348.3" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000, iteration 2: 44.2 Gbit/s</title><circle cx="874.5" cy="336.9" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000, iteration 3: 48.4 Gbit/s</title><circle cx="934.7" cy="327.1" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000, iteration 4: 50.2 Gbit/s</title><circle cx="994.8" cy="322.9" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF1000, iteration 5: 53.5 Gbit/s</title><circle cx="1055.0" cy="315.2" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<text x="896.0" y="293.5" class="muted" font-size="14" text-anchor="start" dy="0.35em">SF1000 on 20261221</text>
+<text x="1060.0" y="335.2" class="ink" font-size="14" text-anchor="end" dy="0.35em">SF1000</text>
+<polyline points="814.3,279.5 874.5,275.3 934.7,271.5 994.8,275.0 1055.0,270.6" class="line-cold" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+<g><title>6b81163, 20261221, SF3000, iteration 1: 68.4 Gbit/s</title><circle cx="825.8" cy="280.4" r="4.5" class="line-cold" fill="none" stroke-width="1.5"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000, iteration 1: 68.8 Gbit/s</title><circle cx="814.3" cy="279.5" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000, iteration 2: 70.6 Gbit/s</title><circle cx="874.5" cy="275.3" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000, iteration 3: 72.2 Gbit/s</title><circle cx="934.7" cy="271.5" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000, iteration 4: 70.7 Gbit/s</title><circle cx="994.8" cy="275.0" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<g><title>6b81163, 20261222 (5 iterations), SF3000, iteration 5: 72.6 Gbit/s</title><circle cx="1055.0" cy="270.6" r="5" class="fill-cold ring" stroke-width="2"/></g>
+<text x="1060.0" y="254.6" class="ink" font-size="14" text-anchor="end" dy="0.35em">SF3000</text>
+<text x="550.0" y="496.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">Cold iteration, in the order they ran</text>
+</svg>

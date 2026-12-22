@@ -1,0 +1,59 @@
+{
+  "method": "Ranged 8 MiB GETs of the same Parquet files through the AWS CRT client, discarded on arrival; NIC rx_bytes once a second, after a 4 s ramp. Run after the cold cells.",
+  "runs": [
+    {
+      "cpu_busy_pct": 49,
+      "gbit_s": [
+        62,
+        60,
+        61,
+        59,
+        60,
+        59,
+        67,
+        71,
+        69
+      ],
+      "median_gbit_s": 61,
+      "processes": 4,
+      "requests_each": 32,
+      "scale_factor": 1000
+    },
+    {
+      "cpu_busy_pct": 93,
+      "gbit_s": [
+        102,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101
+      ],
+      "median_gbit_s": 101,
+      "processes": 8,
+      "requests_each": 64,
+      "scale_factor": 1000
+    },
+    {
+      "cpu_busy_pct": 90,
+      "gbit_s": [
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        101,
+        100,
+        101
+      ],
+      "median_gbit_s": 101,
+      "processes": 8,
+      "requests_each": 64,
+      "scale_factor": 3000
+    }
+  ]
+}
