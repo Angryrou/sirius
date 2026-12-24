@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="440" viewBox="0 0 1100 440" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">Ablation update: footer cache on hot SF100–SF1000, g7e.8xlarge</title>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-pinned{fill:#00b894}.line-pinned{stroke:#00b894}.fill-key{fill:#666666}.line-key{stroke:#666666}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-pinned{fill:#00a888}.line-pinned{stroke:#00a888}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}}</style>
+<rect class="surface" width="1100" height="440" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">Ablation update: footer cache on hot SF100–SF1000, g7e.8xlarge</text>
+<circle cx="26.0" cy="66.0" r="5.5" class="fill-hot"/>
+<text x="38.0" y="66.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">cache on</text>
+<circle cx="131.2" cy="66.0" r="5" class="line-hot" fill="none" stroke-width="1.75"/>
+<text x="143.2" y="66.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">control, cache off</text>
+<circle cx="310.4" cy="66.0" r="5.5" class="fill-pinned"/>
+<text x="322.4" y="66.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">footer cache (recommended)</text>
+<text x="20.0" y="108.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Hot best ÷ London (iterations 2–5)</text>
+<text x="560.0" y="108.0" class="ink" font-size="15" text-anchor="start" font-weight="600">First EXPLAIN over 1,000 small files</text>
+<text x="560.0" y="130.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">GET requests to S3, and data read</text>
+<text x="62.0" y="380.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">0.95×</text>
+<text x="62.0" y="343.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.00×</text>
+<text x="62.0" y="306.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.05×</text>
+<text x="62.0" y="269.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.10×</text>
+<text x="62.0" y="232.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.15×</text>
+<text x="62.0" y="195.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.20×</text>
+<text x="62.0" y="158.0" class="tick" font-size="14" text-anchor="end" dy="0.35em">1.25×</text>
+<line x1="80" y1="343.0" x2="490" y2="343.0" class="line-key" stroke-width="1.5"/>
+<text x="490.0" y="359.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">1× = London 26b5caba hot best</text>
+<text x="148.3" y="408.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF100</text>
+<g><title>SF100, control, cache off: 10.45 s, London 8.72 s</title><circle cx="148.3" cy="196.4" r="5" class="line-hot" fill="none" stroke-width="1.75"/></g>
+<text x="159.3" y="196.4" class="ink" font-size="14" text-anchor="start" dy="0.35em">1.20×</text>
+<g><title>SF100, cache on: 8.75 s, London 8.72 s</title><circle cx="137.3" cy="340.3" r="5.5" class="fill-hot"/></g>
+<text x="126.3" y="331.3" class="ink" font-size="14" text-anchor="end" dy="0.35em">1.00×</text>
+<g><title>SF100, footer cache (recommended): 8.68 s, London 8.72 s</title><circle cx="159.3" cy="345.9" r="5.5" class="fill-pinned"/></g>
+<text x="170.3" y="336.9" class="ink" font-size="14" text-anchor="start" dy="0.35em">1.00×</text>
+<text x="285.0" y="408.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF300</text>
+<g><title>SF300, control, cache off: 18.76 s, London 16.50 s</title><circle cx="285.0" cy="241.6" r="5" class="line-hot" fill="none" stroke-width="1.75"/></g>
+<text x="296.0" y="241.6" class="ink" font-size="14" text-anchor="start" dy="0.35em">1.14×</text>
+<g><title>SF300, cache on: 16.93 s, London 16.50 s</title><circle cx="274.0" cy="323.7" r="5.5" class="fill-hot"/></g>
+<text x="263.0" y="314.7" class="ink" font-size="14" text-anchor="end" dy="0.35em">1.03×</text>
+<g><title>SF300, footer cache (recommended): 16.92 s, London 16.50 s</title><circle cx="296.0" cy="324.0" r="5.5" class="fill-pinned"/></g>
+<text x="307.0" y="315.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">1.03×</text>
+<text x="421.7" y="408.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">SF1000</text>
+<g><title>SF1000, control, cache off: 48.27 s, London 45.81 s</title><circle cx="421.7" cy="303.2" r="5" class="line-hot" fill="none" stroke-width="1.75"/></g>
+<text x="432.7" y="303.2" class="ink" font-size="14" text-anchor="start" dy="0.35em">1.05×</text>
+<g><title>SF1000, cache on: 46.28 s, London 45.81 s</title><circle cx="410.7" cy="335.3" r="5.5" class="fill-hot"/></g>
+<text x="399.7" y="326.3" class="ink" font-size="14" text-anchor="end" dy="0.35em">1.01×</text>
+<g><title>SF1000, footer cache (recommended): 46.06 s, London 45.81 s</title><circle cx="432.7" cy="338.9" r="5.5" class="fill-pinned"/></g>
+<text x="443.7" y="329.9" class="ink" font-size="14" text-anchor="start" dy="0.35em">1.01×</text>
+<text x="756.0" y="180.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">control, cache off</text>
+<g><title>control, cache off: 1,001 footer reads</title><rect x="770.0" y="166" width="120.1" height="28" class="fill-key"/></g>
+<text x="772.0" y="210.0" class="tick" font-size="14" text-anchor="start" dy="0.35em">1,001 footer reads</text>
+<text x="900.1" y="180.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">525 MB</text>
+<text x="756.0" y="254.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">cache on</text>
+<g><title>cache on: 1,001 footer reads</title><rect x="770.0" y="240" width="120.1" height="28" class="fill-key"/></g>
+<text x="772.0" y="284.0" class="tick" font-size="14" text-anchor="start" dy="0.35em">1,001 footer reads</text>
+<g><title>cache on: 1,000 whole-file reads</title><rect x="892.1" y="240" width="119.9" height="28" class="fill-hot"/></g>
+<text x="894.1" y="284.0" class="tick" font-size="14" text-anchor="start" dy="0.35em">1,000 whole-file reads</text>
+<text x="1022.0" y="254.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">1,072 MB</text>
+<text x="756.0" y="328.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">footer cache (recommended)</text>
+<g><title>footer cache (recommended): 1,001 footer reads</title><rect x="770.0" y="314" width="120.1" height="28" class="fill-key"/></g>
+<text x="772.0" y="358.0" class="tick" font-size="14" text-anchor="start" dy="0.35em">1,001 footer reads</text>
+<text x="900.1" y="328.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">525 MB</text>
+<path d="M72 380.0V158.0M72 380.0h-6M72 343.0h-6M72 306.0h-6M72 269.0h-6M72 232.0h-6M72 195.0h-6M72 158.0h-6M148.3 388H421.7M148.3 388v6M285.0 388v6M421.7 388v6" class="spine" fill="none" stroke-width="1.25"/>
+</svg>

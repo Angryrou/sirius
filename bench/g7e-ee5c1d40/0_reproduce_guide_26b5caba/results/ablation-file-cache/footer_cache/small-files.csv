@@ -1,0 +1,13 @@
+setup,step,list,head,footer_probe,whole_object,other_range,mb
+control,first EXPLAIN,1,1,1001,0,1,524.8
+control,second EXPLAIN,1,1,1,0,0,0.5
+control,first run,513,2,1001,0,2000,591.8
+control,second run,1,1002,1,0,0,0.5
+footer-cache,first EXPLAIN,1,1,1001,0,0,524.8
+footer-cache,second EXPLAIN,1,1,1,0,0,0.5
+footer-cache,first run,513,2,1001,0,2000,591.8
+footer-cache,second run,1,1002,1,0,0,0.5
+cache-on,first EXPLAIN,1,1,1001,1000,0,1072.3
+cache-on,second EXPLAIN,1,1,1,0,0,0.5
+cache-on,first run,513,2,1001,0,2000,591.8
+cache-on,second run,1,1002,1,0,0,0.5

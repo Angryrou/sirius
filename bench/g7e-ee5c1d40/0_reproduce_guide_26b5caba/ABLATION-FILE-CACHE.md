@@ -241,3 +241,91 @@ Both arms write a cell named `sf<SF>-hot`, so keep them in separate run director
 | [`results/ablation-file-cache/network.csv`](results/ablation-file-cache/network.csv) | Per SF, arm, query and window (iterations 1–5, and `2-5` for the span from iteration 2's start to iteration 5's end): the window's length, the whole-sample seconds inside it, and the rx bytes, rx packets and five ENA allowance-counter deltas over those whole samples. Most single hot iterations 2–5 are shorter than one sample, so their rows hold zeros; use the `2-5` rows |
 | [`results/ablation-file-cache/summary.json`](results/ablation-file-cache/summary.json) | Per SF and arm: run window, config and study evidence, iteration sums, median, best, CV, ratios to the control, the campaign and London, readahead and S3 checks, network totals; per-query ratios and the answer checks |
 | [`results/ablation-file-cache/efc_on/`](results/ablation-file-cache/efc_on/study.py) | The treatment study that ran for SF300 and SF1000: `study.py` (with a relative `REAL` path, see [Checks](#checks)) and `config/cpu-budget-hot-efc.yaml`. It is not under this study's `config/`, which `test_study.py` pins to `manifest.json` |
+
+## Update 2026-12-23: the footer cache
+
+**Recommendation: use the footer cache and keep `httpfs_external_file_cache` at `false`.** It is
+as fast as cache on, without the extra downloads on small files.
+
+A [reply on #3187](https://github.com/sirius-db/sirius/issues/3187#issuecomment-7911380526)
+proposed it as a third setup, next to the two compared above:
+
+| Setup | `httpfs_external_file_cache` | Session SQL added | What DuckDB keeps between queries |
+| --- | --- | --- | --- |
+| Control, cache off | `false` | none | nothing it read from S3 |
+| Cache on | `true` | none | the bytes it read from S3 |
+| **Footer cache (recommended)** | `false` | `SET parquet_metadata_cache = true;` | only the parsed Parquet footers |
+
+![Left: hot best ÷ London at SF100, SF300 and SF1000 for cache on, the control with the cache off, and the footer cache. Right: GET requests of the first EXPLAIN over 1,000 small files for the same three setups](results/ablation-file-cache/footer_cache/footer-cache.svg)
+
+Names and marks are those of the first figure; the footer cache is green.
+
+### Hot speed
+
+All three setups were run again, 5 iterations each, in two rounds of opposite order. So these
+numbers compare with each other, not with the tables above. Statistics are over iterations 2–5
+of both rounds.
+
+| Scale | Setup | Median (s) | Median ÷ control | Saved vs control (s) | Best ÷ London | S3 per query (MB) |
+| --- | --- | ---: | ---: | ---: | ---: | ---: |
+| SF100 | control, cache off | 10.65 | 1.00× | 0.00 | 1.20× | 0.90 |
+| SF100 | cache on | 8.87 | 0.83× | 1.78 | 1.00× | 0.02 |
+| SF100 | **footer cache** | 8.83 | 0.83× | 1.82 | 1.00× | 0.02 |
+| SF300 | control, cache off | 19.00 | 1.00× | 0.00 | 1.14× | 0.89 |
+| SF300 | cache on | 17.08 | 0.90× | 1.92 | 1.03× | 0.03 |
+| SF300 | **footer cache** | 17.05 | 0.90× | 1.96 | 1.03× | 0.03 |
+| SF1000 | control, cache off | 48.45 | 1.00× | 0.00 | 1.05× | 0.91 |
+| SF1000 | cache on | 46.73 | 0.96× | 1.72 | 1.01× | 0.11 |
+| SF1000 | **footer cache** | 46.36 | 0.96× | 2.09 | 1.01× | 0.11 |
+
+- **The footer cache is as fast as cache on.** Their medians differ by 0.2–0.8%, too little to
+  rank them.
+- **Both help almost every query:** 22 of 22 at SF100 and SF300, and 20 of 22 at SF1000.
+- **The rounds agree** within about 1% for every setup, so drift does not explain the gains.
+
+### Many small files
+
+The first `EXPLAIN` over a glob of 1,000 Parquet files of 0.55 MB, below the 1,024-file limit
+for reading footer statistics. A local server stood in for S3 and counted every request:
+
+| Setup | Footer reads | Whole-file reads | Data read (MB) |
+| --- | ---: | ---: | ---: |
+| control, cache off | 1,001 | 0 | 525 |
+| cache on | 1,001 | 1,000 | 1,072 |
+| **footer cache** | 1,001 | 0 | 525 |
+
+Cache on brings back the whole-file reads that #2611 removed; the footer cache does not. A second
+`EXPLAIN` read one footer in every setup, and running the query made the same requests in all
+three.
+
+### Checks and limits
+
+- All 18 cells completed with 110 of 110 measurements. Answers are identical across the three
+  setups, apart from the order of tied rows in Q11.
+- Two SF1000 processes, both with the footer cache, retried a table-data read after a connection
+  reset. That affects only iteration 1, which is not scored.
+- The small-files counts are exact, but they come from a local server, so its times mean
+  nothing for S3 and are not reported.
+- Like the runs above, this is `ee5c1d40`. On the later `6b81163`, SF1000 hot no longer gained
+  from cache on (46.55 against 46.67 s), because each query re-read only 0.13 MB. SF100 and SF300
+  have not been run there.
+
+### Reproduce this update
+
+```bash
+S=bench/g7e-ee5c1d40/0_reproduce_guide_26b5caba
+# One footer-cache cell; the other two setups are under "Reproduce" above.
+STUDY=$PWD/$S/results/ablation-file-cache/footer_cache ENGINE=$ENGINE INPUT_TEMPLATE=$INPUT \
+  REPLAY_ARGS='--iterations 5' \
+  bash bench/g7e-ee5c1d40/scripts/run_matrix.sh /path/to/runs/footer-cache-sf100 100:hot
+# The small-files counts.
+pixi run --manifest-path $ENGINE/pixi.toml python $S/scripts/count_footer_requests.py \
+  --source-dir $ENGINE
+```
+
+| Path | Contents |
+| --- | --- |
+| [`footer_cache/study.py`](results/ablation-file-cache/footer_cache/study.py) | The published recipe plus the one line of session SQL |
+| [`iteration-sums.csv`](results/ablation-file-cache/footer_cache/iteration-sums.csv), [`per-query.csv`](results/ablation-file-cache/footer_cache/per-query.csv), [`network.csv`](results/ablation-file-cache/footer_cache/network.csv) | The three setups in both rounds, as `control`, `cache-on` and `footer-cache` |
+| [`small-files.csv`](results/ablation-file-cache/footer_cache/small-files.csv) | Requests per setup and step, from [`scripts/count_footer_requests.py`](scripts/count_footer_requests.py) |
+| [`footer-cache.svg`](results/ablation-file-cache/footer_cache/footer-cache.svg) | The figure, from [`scripts/plot_footer_cache.py`](scripts/plot_footer_cache.py) |

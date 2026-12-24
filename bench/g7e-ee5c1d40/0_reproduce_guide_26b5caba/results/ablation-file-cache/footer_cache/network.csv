@@ -1,0 +1,10 @@
+sf,arm,mb_per_query_iteration,packets_per_query_iteration,queries_measured
+100,control,0.895,187,30
+100,footer-cache,0.020,45,23
+100,cache-on,0.021,44,25
+300,control,0.891,201,42
+300,footer-cache,0.033,72,40
+300,cache-on,0.030,63,40
+1000,control,0.913,629,44
+1000,footer-cache,0.111,546,44
+1000,cache-on,0.107,537,44
