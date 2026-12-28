@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="228" viewBox="0 0 1100 228" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">SF3000 hot, g7e.8xlarge: where the Q1–Q22 time goes</title>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-key{fill:#666666}.line-key{stroke:#666666}.p0{fill:#257de0}.p1{fill:#f47230}.p2{fill:#00b894}.p3{fill:#f2a600}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}.p0{fill:#338ced}.p1{fill:#e76624}.p2{fill:#00a888}.p3{fill:#d28e05}}</style>
+<rect class="surface" width="1100" height="228" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">SF3000 hot, g7e.8xlarge: where the Q1–Q22 time goes</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">Seconds over all 22 queries, split by what was running.</text>
+<rect x="20" y="78" width="12" height="12" class="p0"/>
+<text x="38.0" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">planning and setup</text>
+<rect x="197.20000000000002" y="78" width="12" height="12" class="p1"/>
+<text x="215.2" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">scans running</text>
+<rect x="337.4" y="78" width="12" height="12" class="p2"/>
+<text x="355.4" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">other tasks only</text>
+<rect x="499.79999999999995" y="78" width="12" height="12" class="p3"/>
+<text x="517.8" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">no task running</text>
+<text x="318.0" y="127.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">published</text>
+<rect x="330.0" y="116" width="16.6" height="22" class="p0"><title>published, planning and setup: 8.2 s</title></rect>
+<rect x="348.6" y="116" width="584.1" height="22" class="p1"><title>published, scans running: 258.6 s</title></rect>
+<text x="355.6" y="127" font-size="13" fill="#ffffff" dy="0.35em">259</text>
+<rect x="934.7" y="116" width="37.6" height="22" class="p2"><title>published, other tasks only: 17.5 s</title></rect>
+<text x="941.7" y="127" font-size="13" fill="#ffffff" dy="0.35em">17</text>
+<rect x="974.4" y="116" width="0.5" height="22" class="p3"><title>published, no task running: 0.8 s</title></rect>
+<text x="982.2" y="127.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">285.1 s</text>
+<text x="318.0" y="161.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">candidate</text>
+<rect x="330.0" y="150" width="8.9" height="22" class="p0"><title>candidate, planning and setup: 4.8 s</title></rect>
+<rect x="340.9" y="150" width="344.1" height="22" class="p1"><title>candidate, scans running: 152.7 s</title></rect>
+<text x="347.9" y="161" font-size="13" fill="#ffffff" dy="0.35em">153</text>
+<rect x="687.0" y="150" width="34.2" height="22" class="p2"><title>candidate, other tasks only: 16.0 s</title></rect>
+<text x="694.0" y="161" font-size="13" fill="#ffffff" dy="0.35em">16</text>
+<rect x="723.2" y="150" width="0.5" height="22" class="p3"><title>candidate, no task running: 0.6 s</title></rect>
+<text x="730.5" y="161.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">174.0 s</text>
+<path d="M330.0 186H1010.0M330.0 186v6M443.3 186v6M556.7 186v6M670.0 186v6M783.3 186v6M896.7 186v6M1010.0 186v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="330.0" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="443.3" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">50</text>
+<text x="556.7" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">100</text>
+<text x="670.0" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">150</text>
+<text x="783.3" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">200</text>
+<text x="896.7" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">250</text>
+<text x="1010.0" y="206.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">300</text>
+</svg>

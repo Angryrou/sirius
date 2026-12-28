@@ -1,0 +1,9 @@
+run,pass,role,sql
+control-start,1,fill,q00
+control-start,2,score,q00
+candidate-1,1,fill,q01
+candidate-1,2,score,q01
+candidate-2,1,fill,q01
+candidate-2,2,score,q01
+control-end,1,fill,q00
+control-end,2,score,q00

@@ -1,0 +1,12 @@
+layer,setting,value,published,hot_pct,hot_ci95,first_pct,first_ci95
+session,pipeline_threads,8,4,-3.09,5.53,0.58,1.67
+session,host_block,2,1,21.81,6.41,-1.25,1.94
+session,host_block,4,1,37.42,6.41,0.60,1.94
+session,cache_limit,90,80,-12.52,6.41,-2.48,1.94
+session,cache_limit,95,80,-16.85,6.41,-2.43,1.94
+session,host_memory,224,200,-11.37,5.45,-0.93,1.65
+session,prefetch_reserve,1,5,-2.26,5.54,-1.52,1.68
+session,partition_size,4GB,2GB,0.72,5.64,0.43,1.71
+session,merge_batch,2GB,1GB,-2.37,5.53,0.28,1.67
+session,join_memory,16GB,8GB,-0.59,5.52,1.12,1.67
+sql,planning,true/96,false/24,5.16,5.41,-2.30,1.64

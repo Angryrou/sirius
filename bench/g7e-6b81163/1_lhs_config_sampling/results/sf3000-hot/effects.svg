@@ -1,0 +1,86 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="464" viewBox="0 0 1100 464" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">What each setting does at SF3000 hot, g7e.8xlarge</title>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-key{fill:#666666}.line-key{stroke:#666666}.p0{fill:#257de0}.p1{fill:#f47230}.p2{fill:#00b894}.p3{fill:#f2a600}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}.p0{fill:#338ced}.p1{fill:#e76624}.p2{fill:#00a888}.p3{fill:#d28e05}}</style>
+<rect class="surface" width="1100" height="464" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">What each setting does at SF3000 hot, g7e.8xlarge</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">18 sampled configurations and 2 published ones. Lines are 95% intervals; a hollow dot means no clear effect.</text>
+<circle cx="25.0" cy="122.0" r="5" class="fill-cold"><title>YAML setting</title></circle>
+<text x="36.0" y="122.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">YAML setting</text>
+<circle cx="143.0" cy="122.0" r="5" class="fill-hot"><title>SQL setting</title></circle>
+<text x="154.0" y="122.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">SQL setting</text>
+<text x="352.0" y="98.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Hot Q1–Q22 (%)</text>
+<text x="352.0" y="122.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">left is faster</text>
+<line x1="487.2" y1="142" x2="487.2" y2="410" class="axis"/>
+<text x="338.0" y="158.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">pipeline threads: 4 → 8</text>
+<line x1="458.1" y1="158" x2="495.4" y2="158" class="line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: -3.1% ± 5.5</title></line>
+<circle cx="476.8" cy="158.0" r="4" class="surface line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: -3.1% ± 5.5</title></circle>
+<text x="338.0" y="182.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">host block, MiB: 1 → 2</text>
+<line x1="539.3" y1="182" x2="582.6" y2="182" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 2: +21.8% ± 6.4</title></line>
+<circle cx="560.9" cy="182.0" r="4.5" class="fill-cold"><title>host block, MiB: 1 → 2: +21.8% ± 6.4</title></circle>
+<text x="338.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">host block, MiB: 1 → 4</text>
+<line x1="592.0" y1="206" x2="635.3" y2="206" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 4: +37.4% ± 6.4</title></line>
+<circle cx="613.7" cy="206.0" r="4.5" class="fill-cold"><title>host block, MiB: 1 → 4: +37.4% ± 6.4</title></circle>
+<text x="338.0" y="230.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">cache evicts at, %: 80 → 90</text>
+<line x1="423.2" y1="230" x2="466.5" y2="230" class="line-cold" stroke-width="2"><title>cache evicts at, %: 80 → 90: -12.5% ± 6.4</title></line>
+<circle cx="444.9" cy="230.0" r="4.5" class="fill-cold"><title>cache evicts at, %: 80 → 90: -12.5% ± 6.4</title></circle>
+<text x="338.0" y="254.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">cache evicts at, %: 80 → 95</text>
+<line x1="408.6" y1="254" x2="451.9" y2="254" class="line-cold" stroke-width="2"><title>cache evicts at, %: 80 → 95: -16.8% ± 6.4</title></line>
+<circle cx="430.3" cy="254.0" r="4.5" class="fill-cold"><title>cache evicts at, %: 80 → 95: -16.8% ± 6.4</title></circle>
+<text x="338.0" y="278.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">host memory, GiB: 200 → 224</text>
+<line x1="430.3" y1="278" x2="467.2" y2="278" class="line-cold" stroke-width="2"><title>host memory, GiB: 200 → 224: -11.4% ± 5.5</title></line>
+<circle cx="448.8" cy="278.0" r="4.5" class="fill-cold"><title>host memory, GiB: 200 → 224: -11.4% ± 5.5</title></circle>
+<text x="338.0" y="302.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">prefetch reserve, %: 5 → 1</text>
+<line x1="460.8" y1="302" x2="498.3" y2="302" class="line-cold" stroke-width="2"><title>prefetch reserve, %: 5 → 1: -2.3% ± 5.5</title></line>
+<circle cx="479.6" cy="302.0" r="4" class="surface line-cold" stroke-width="2"><title>prefetch reserve, %: 5 → 1: -2.3% ± 5.5</title></circle>
+<text x="338.0" y="326.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">hash partition: 2GB → 4GB</text>
+<line x1="470.6" y1="326" x2="508.7" y2="326" class="line-cold" stroke-width="2"><title>hash partition: 2GB → 4GB: +0.7% ± 5.6</title></line>
+<circle cx="489.6" cy="326.0" r="4" class="surface line-cold" stroke-width="2"><title>hash partition: 2GB → 4GB: +0.7% ± 5.6</title></circle>
+<text x="338.0" y="350.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">merge batch: 1GB → 2GB</text>
+<line x1="460.5" y1="350" x2="497.9" y2="350" class="line-cold" stroke-width="2"><title>merge batch: 1GB → 2GB: -2.4% ± 5.5</title></line>
+<circle cx="479.2" cy="350.0" r="4" class="surface line-cold" stroke-width="2"><title>merge batch: 1GB → 2GB: -2.4% ± 5.5</title></circle>
+<text x="338.0" y="374.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">join budgets: 8GB → 16GB</text>
+<line x1="466.5" y1="374" x2="503.9" y2="374" class="line-cold" stroke-width="2"><title>join budgets: 8GB → 16GB: -0.6% ± 5.5</title></line>
+<circle cx="485.2" cy="374.0" r="4" class="surface line-cold" stroke-width="2"><title>join budgets: 8GB → 16GB: -0.6% ± 5.5</title></circle>
+<text x="338.0" y="398.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">footer cache/threads: false/24 → true/96</text>
+<line x1="486.4" y1="398" x2="522.9" y2="398" class="line-hot" stroke-width="2"><title>footer cache/threads: false/24 → true/96: +5.2% ± 5.4</title></line>
+<circle cx="504.7" cy="398.0" r="4" class="surface line-hot" stroke-width="2"><title>footer cache/threads: false/24 → true/96: +5.2% ± 5.4</title></circle>
+<path d="M352.0 420H690.0M352.0 420v6M419.6 420v6M487.2 420v6M554.8 420v6M622.4 420v6M690.0 420v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="352.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−40</text>
+<text x="419.6" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−20</text>
+<text x="487.2" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="554.8" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+20</text>
+<text x="622.4" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+40</text>
+<text x="690.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+60</text>
+<text x="742.0" y="98.0" class="ink" font-size="15" text-anchor="start" font-weight="600">First pass, from S3 (%)</text>
+<text x="742.0" y="122.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">left is faster</text>
+<line x1="940.0" y1="142" x2="940.0" y2="410" class="axis"/>
+<line x1="903.8" y1="158" x2="1014.1" y2="158" class="line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: +0.6% ± 1.7</title></line>
+<circle cx="959.0" cy="158.0" r="4" class="surface line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: +0.6% ± 1.7</title></circle>
+<line x1="835.0" y1="182" x2="962.8" y2="182" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 2: -1.2% ± 1.9</title></line>
+<circle cx="898.9" cy="182.0" r="4" class="surface line-cold" stroke-width="2"><title>host block, MiB: 1 → 2: -1.2% ± 1.9</title></circle>
+<line x1="895.8" y1="206" x2="1023.6" y2="206" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 4: +0.6% ± 1.9</title></line>
+<circle cx="959.7" cy="206.0" r="4" class="surface line-cold" stroke-width="2"><title>host block, MiB: 1 → 4: +0.6% ± 1.9</title></circle>
+<line x1="794.3" y1="230" x2="922.1" y2="230" class="line-cold" stroke-width="2"><title>cache evicts at, %: 80 → 90: -2.5% ± 1.9</title></line>
+<circle cx="858.2" cy="230.0" r="4.5" class="fill-cold"><title>cache evicts at, %: 80 → 90: -2.5% ± 1.9</title></circle>
+<line x1="795.8" y1="254" x2="923.6" y2="254" class="line-cold" stroke-width="2"><title>cache evicts at, %: 80 → 95: -2.4% ± 1.9</title></line>
+<circle cx="859.7" cy="254.0" r="4.5" class="fill-cold"><title>cache evicts at, %: 80 → 95: -2.4% ± 1.9</title></circle>
+<line x1="854.8" y1="278" x2="963.7" y2="278" class="line-cold" stroke-width="2"><title>host memory, GiB: 200 → 224: -0.9% ± 1.6</title></line>
+<circle cx="909.3" cy="278.0" r="4" class="surface line-cold" stroke-width="2"><title>host memory, GiB: 200 → 224: -0.9% ± 1.6</title></circle>
+<line x1="834.5" y1="302" x2="945.2" y2="302" class="line-cold" stroke-width="2"><title>prefetch reserve, %: 5 → 1: -1.5% ± 1.7</title></line>
+<circle cx="889.9" cy="302.0" r="4" class="surface line-cold" stroke-width="2"><title>prefetch reserve, %: 5 → 1: -1.5% ± 1.7</title></circle>
+<line x1="897.8" y1="326" x2="1010.3" y2="326" class="line-cold" stroke-width="2"><title>hash partition: 2GB → 4GB: +0.4% ± 1.7</title></line>
+<circle cx="954.1" cy="326.0" r="4" class="surface line-cold" stroke-width="2"><title>hash partition: 2GB → 4GB: +0.4% ± 1.7</title></circle>
+<line x1="894.0" y1="350" x2="1004.3" y2="350" class="line-cold" stroke-width="2"><title>merge batch: 1GB → 2GB: +0.3% ± 1.7</title></line>
+<circle cx="949.2" cy="350.0" r="4" class="surface line-cold" stroke-width="2"><title>merge batch: 1GB → 2GB: +0.3% ± 1.7</title></circle>
+<line x1="921.7" y1="374" x2="1032.0" y2="374" class="line-cold" stroke-width="2"><title>join budgets: 8GB → 16GB: +1.1% ± 1.7</title></line>
+<circle cx="976.8" cy="374.0" r="4" class="surface line-cold" stroke-width="2"><title>join budgets: 8GB → 16GB: +1.1% ± 1.7</title></circle>
+<line x1="810.2" y1="398" x2="918.1" y2="398" class="line-hot" stroke-width="2"><title>footer cache/threads: false/24 → true/96: -2.3% ± 1.6</title></line>
+<circle cx="864.1" cy="398.0" r="4.5" class="fill-hot"><title>footer cache/threads: false/24 → true/96: -2.3% ± 1.6</title></circle>
+<path d="M742.0 420H1072.0M742.0 420v6M808.0 420v6M874.0 420v6M940.0 420v6M1006.0 420v6M1072.0 420v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="742.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−6</text>
+<text x="808.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−4</text>
+<text x="874.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−2</text>
+<text x="940.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="1006.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+2</text>
+<text x="1072.0" y="440.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+4</text>
+</svg>

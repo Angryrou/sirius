@@ -1,0 +1,15 @@
+run,pipeline_threads,host_block,cache_eviction,partition_size,merge_batch,join_memory,gpu_spill,spill_compress_from
+control-start,4,1,lru,2GB,1GB,8GB,80/60,64Mi
+s01,8,1,lru,2GB,2GB,8GB,90/70,64Mi
+s02,4,4,idle,2GB,2GB,16GB,90/70,64Mi
+s03,4,1,idle,8GB,2GB,8GB,80/60,8Mi
+s04,4,4,lru,8GB,2GB,8GB,90/70,8Mi
+s05,4,1,idle,2GB,1GB,8GB,80/60,64Mi
+s06,8,4,idle,2GB,2GB,16GB,80/60,8Mi
+s07,4,1,lru,2GB,1GB,16GB,90/70,8Mi
+s08,8,1,lru,8GB,2GB,16GB,80/60,64Mi
+s09,8,1,idle,8GB,1GB,16GB,90/70,8Mi
+s10,4,4,lru,8GB,1GB,16GB,80/60,64Mi
+s11,8,4,lru,2GB,1GB,8GB,80/60,8Mi
+s12,8,4,idle,8GB,1GB,8GB,90/70,64Mi
+control-end,4,1,lru,2GB,1GB,8GB,80/60,64Mi

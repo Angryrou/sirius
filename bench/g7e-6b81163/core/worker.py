@@ -71,7 +71,16 @@ def main():
     parser.add_argument("--iterations", type=int, required=True)
     parser.add_argument("--config", type=Path)
     parser.add_argument("--cpu-temp", type=Path)
+    parser.add_argument(
+        "--pass-sql",
+        type=Path,
+        help="JSON list with one list of SQL statements per iteration, run untimed "
+        "before that iteration",
+    )
     args = parser.parse_args()
+    pass_sql = json.loads(args.pass_sql.read_text()) if args.pass_sql else None
+    if pass_sql is not None and len(pass_sql) != args.iterations:
+        parser.error("--pass-sql needs one list of statements per iteration")
     args.output.mkdir(parents=True, exist_ok=True)
     from checks import verify_spill
     import yaml
@@ -162,6 +171,10 @@ def main():
         iteration = 0 if phase == "warmup" else state["iteration"].get(query, 0) + 1
         if phase != "warmup":
             state["iteration"][query] = iteration
+        if pass_sql is not None and phase != "warmup":
+            for statement in pass_sql[iteration - 1]:
+                con.execute(statement).fetchall()
+            event("pass_sql", iteration=iteration, sql=pass_sql[iteration - 1])
         event("query_begin", phase=phase, query=query, iteration=iteration, gpu=use_gpu)
         try:
             elapsed, rows = original_time(

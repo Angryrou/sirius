@@ -1,0 +1,468 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="820" viewBox="0 0 1100 820" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">SF10000 hot, g7e.8xlarge: the first pass, which reads everything from S3</title>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-key{fill:#666666}.line-key{stroke:#666666}.p0{fill:#257de0}.p1{fill:#f47230}.p2{fill:#00b894}.p3{fill:#f2a600}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}.p0{fill:#338ced}.p1{fill:#e76624}.p2{fill:#00a888}.p3{fill:#d28e05}}</style>
+<rect class="surface" width="1100" height="820" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">SF10000 hot, g7e.8xlarge: the first pass, which reads everything from S3</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">Bars: the full runs. Dots: the sampled configurations.</text>
+<text x="20.0" y="104.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Seconds</text>
+<rect x="20" y="123" width="12" height="10" class="fill-key"/>
+<text x="38.0" y="128.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">published</text>
+<rect x="150" y="123" width="12" height="10" class="fill-cold"/>
+<text x="168.0" y="128.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">candidate</text>
+<text x="506.0" y="128.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">before</text>
+<text x="582.0" y="128.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">after</text>
+<text x="652.0" y="128.0" class="muted" font-size="14" text-anchor="end" dy="0.35em">change</text>
+<text x="692.0" y="104.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Change against published (%)</text>
+<circle cx="698.0" cy="128.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>sample</title></circle>
+<text x="708.0" y="128.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">each sampled configuration</text>
+<circle cx="906.0" cy="128.0" r="5" class="fill-cold"><title>candidate</title></circle>
+<text x="917.0" y="128.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">candidate</text>
+<line x1="886.0" y1="164" x2="886.0" y2="766" class="axis"/>
+<text x="20.0" y="180.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">Q1–Q22</text>
+<text x="506.0" y="180.0" class="ink" font-size="14" text-anchor="end" dy="0.35em" font-weight="600">1651.6</text>
+<text x="582.0" y="180.0" class="ink" font-size="14" text-anchor="end" dy="0.35em" font-weight="600">1226.3</text>
+<text x="652.0" y="180.0" class="ink" font-size="14" text-anchor="end" dy="0.35em" font-weight="600">−26%</text>
+<circle cx="908.9" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s01: +9.9%</title></circle>
+<circle cx="900.3" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s02: +6.1%</title></circle>
+<circle cx="846.6" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s03: -17.0%</title></circle>
+<circle cx="866.8" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s04: -8.2%</title></circle>
+<circle cx="871.9" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s05: -6.1%</title></circle>
+<circle cx="860.7" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s06: -10.9%</title></circle>
+<circle cx="880.9" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s08: -2.2%</title></circle>
+<circle cx="861.3" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s09: -10.6%</title></circle>
+<circle cx="873.4" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s10: -5.4%</title></circle>
+<circle cx="865.0" cy="180.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1–Q22, s11: -9.0%</title></circle>
+<circle cx="826.1" cy="180.0" r="5" class="fill-cold ring"><title>Q1–Q22, candidate: -25.8%</title></circle>
+<text x="44.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q1</text>
+<path d="M52.0 197.0h48.8q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-48.8z" class="fill-key"><title>Q1, published: 54.76 s</title></path>
+<path d="M52.0 207.0h35.6q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-35.6z" class="fill-cold"><title>Q1, candidate: 40.87 s</title></path>
+<text x="506.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">54.8</text>
+<text x="582.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">40.9</text>
+<text x="652.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−25%</text>
+<circle cx="875.1" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s01: -4.7%</title></circle>
+<circle cx="821.8" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s02: -27.6%</title></circle>
+<circle cx="863.0" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s03: -9.9%</title></circle>
+<circle cx="825.4" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s04: -26.1%</title></circle>
+<circle cx="873.3" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s05: -5.5%</title></circle>
+<circle cx="820.9" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s06: -28.0%</title></circle>
+<circle cx="873.3" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s07: -5.4%</title></circle>
+<circle cx="883.8" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s08: -1.0%</title></circle>
+<circle cx="884.9" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s09: -0.5%</title></circle>
+<circle cx="815.8" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s10: -30.2%</title></circle>
+<circle cx="820.4" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s11: -28.2%</title></circle>
+<circle cx="816.1" cy="206.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q1, s12: -30.1%</title></circle>
+<circle cx="827.0" cy="206.0" r="5" class="fill-cold ring"><title>Q1, candidate: -25.4%</title></circle>
+<text x="44.0" y="232.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q2</text>
+<path d="M52.0 223.0h6.6q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-6.6z" class="fill-key"><title>Q2, published: 10.19 s</title></path>
+<path d="M52.0 233.0h5.4q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-5.4z" class="fill-cold"><title>Q2, candidate: 8.92 s</title></path>
+<text x="506.0" y="232.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">10.2</text>
+<text x="582.0" y="232.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">8.9</text>
+<text x="652.0" y="232.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−12%</text>
+<circle cx="873.0" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s01: -5.6%</title></circle>
+<circle cx="892.5" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s02: +2.8%</title></circle>
+<circle cx="858.7" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s03: -11.7%</title></circle>
+<circle cx="949.2" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s04: +27.2%</title></circle>
+<circle cx="903.0" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s05: +7.3%</title></circle>
+<circle cx="879.0" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s06: -3.0%</title></circle>
+<circle cx="866.5" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s07: -8.4%</title></circle>
+<circle cx="871.4" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s08: -6.3%</title></circle>
+<circle cx="905.5" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s09: +8.4%</title></circle>
+<circle cx="871.7" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s10: -6.2%</title></circle>
+<circle cx="889.4" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s11: +1.4%</title></circle>
+<circle cx="867.6" cy="232.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q2, s12: -7.9%</title></circle>
+<circle cx="857.0" cy="232.0" r="5" class="fill-cold ring"><title>Q2, candidate: -12.5%</title></circle>
+<text x="44.0" y="258.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q3</text>
+<path d="M52.0 249.0h57.5q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-57.5z" class="fill-key"><title>Q3, published: 63.99 s</title></path>
+<path d="M52.0 259.0h51.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-51.3z" class="fill-cold"><title>Q3, candidate: 57.51 s</title></path>
+<text x="506.0" y="258.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">64.0</text>
+<text x="582.0" y="258.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">57.5</text>
+<text x="652.0" y="258.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−10%</text>
+<circle cx="865.4" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s01: -8.9%</title></circle>
+<circle cx="872.9" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s02: -5.6%</title></circle>
+<circle cx="868.8" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s03: -7.4%</title></circle>
+<circle cx="872.9" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s04: -5.6%</title></circle>
+<circle cx="875.5" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s05: -4.5%</title></circle>
+<circle cx="866.1" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s06: -8.6%</title></circle>
+<circle cx="873.8" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s07: -5.2%</title></circle>
+<circle cx="885.1" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s08: -0.4%</title></circle>
+<circle cx="875.1" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s09: -4.7%</title></circle>
+<circle cx="869.5" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s10: -7.1%</title></circle>
+<circle cx="877.6" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s11: -3.6%</title></circle>
+<circle cx="864.9" cy="258.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q3, s12: -9.1%</title></circle>
+<circle cx="862.5" cy="258.0" r="5" class="fill-cold ring"><title>Q3, candidate: -10.1%</title></circle>
+<text x="44.0" y="284.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q4</text>
+<path d="M52.0 275.0h31.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-31.1z" class="fill-key"><title>Q4, published: 36.07 s</title></path>
+<path d="M52.0 285.0h29.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-29.1z" class="fill-cold"><title>Q4, candidate: 33.98 s</title></path>
+<text x="506.0" y="284.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">36.1</text>
+<text x="582.0" y="284.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">34.0</text>
+<text x="652.0" y="284.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−6%</text>
+<circle cx="866.8" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s01: -8.3%</title></circle>
+<circle cx="889.3" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s02: +1.4%</title></circle>
+<circle cx="860.5" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s03: -11.0%</title></circle>
+<circle cx="889.2" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s04: +1.4%</title></circle>
+<circle cx="897.2" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s05: +4.8%</title></circle>
+<circle cx="870.1" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s06: -6.8%</title></circle>
+<circle cx="864.4" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s07: -9.3%</title></circle>
+<circle cx="892.0" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s08: +2.6%</title></circle>
+<circle cx="877.1" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s09: -3.8%</title></circle>
+<circle cx="916.5" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s10: +13.1%</title></circle>
+<circle cx="893.0" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s11: +3.0%</title></circle>
+<circle cx="872.9" cy="284.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q4, s12: -5.6%</title></circle>
+<circle cx="872.5" cy="284.0" r="5" class="fill-cold ring"><title>Q4, candidate: -5.8%</title></circle>
+<text x="44.0" y="310.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q5</text>
+<path d="M52.0 301.0h61.5q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-61.5z" class="fill-key"><title>Q5, published: 68.28 s</title></path>
+<path d="M52.0 311.0h59.2q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-59.2z" class="fill-cold"><title>Q5, candidate: 65.77 s</title></path>
+<text x="506.0" y="310.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">68.3</text>
+<text x="582.0" y="310.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">65.8</text>
+<text x="652.0" y="310.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−4%</text>
+<circle cx="876.2" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s01: -4.2%</title></circle>
+<circle cx="895.2" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s02: +3.9%</title></circle>
+<circle cx="878.5" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s03: -3.2%</title></circle>
+<circle cx="877.3" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s04: -3.8%</title></circle>
+<circle cx="897.9" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s05: +5.1%</title></circle>
+<circle cx="878.3" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s06: -3.3%</title></circle>
+<circle cx="877.6" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s07: -3.6%</title></circle>
+<circle cx="898.1" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s08: +5.2%</title></circle>
+<circle cx="880.4" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s09: -2.4%</title></circle>
+<circle cx="898.4" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s10: +5.3%</title></circle>
+<circle cx="881.3" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s11: -2.0%</title></circle>
+<circle cx="868.5" cy="310.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q5, s12: -7.5%</title></circle>
+<circle cx="877.5" cy="310.0" r="5" class="fill-cold ring"><title>Q5, candidate: -3.7%</title></circle>
+<text x="44.0" y="336.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q6</text>
+<path d="M52.0 327.0h40.8q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-40.8z" class="fill-key"><title>Q6, published: 46.35 s</title></path>
+<path d="M52.0 337.0h34.7q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-34.7z" class="fill-cold"><title>Q6, candidate: 39.86 s</title></path>
+<text x="506.0" y="336.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">46.3</text>
+<text x="582.0" y="336.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">39.9</text>
+<text x="652.0" y="336.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−14%</text>
+<circle cx="871.0" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s01: -6.5%</title></circle>
+<circle cx="862.6" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s02: -10.1%</title></circle>
+<circle cx="874.6" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s03: -4.9%</title></circle>
+<circle cx="862.0" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s04: -10.3%</title></circle>
+<circle cx="884.0" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s05: -0.8%</title></circle>
+<circle cx="848.8" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s06: -16.0%</title></circle>
+<circle cx="876.5" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s07: -4.1%</title></circle>
+<circle cx="888.0" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s08: +0.8%</title></circle>
+<circle cx="890.6" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s09: +2.0%</title></circle>
+<circle cx="856.0" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s10: -12.9%</title></circle>
+<circle cx="865.0" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s11: -9.0%</title></circle>
+<circle cx="856.2" cy="336.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q6, s12: -12.8%</title></circle>
+<circle cx="853.4" cy="336.0" r="5" class="fill-cold ring"><title>Q6, candidate: -14.0%</title></circle>
+<text x="44.0" y="362.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q7</text>
+<path d="M52.0 353.0h69.5q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-69.5z" class="fill-key"><title>Q7, published: 76.70 s</title></path>
+<path d="M52.0 363.0h67.6q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-67.6z" class="fill-cold"><title>Q7, candidate: 74.74 s</title></path>
+<text x="506.0" y="362.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">76.7</text>
+<text x="582.0" y="362.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">74.7</text>
+<text x="652.0" y="362.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−3%</text>
+<circle cx="882.2" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s01: -1.6%</title></circle>
+<circle cx="881.4" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s02: -2.0%</title></circle>
+<circle cx="875.0" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s03: -4.7%</title></circle>
+<circle cx="890.1" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s04: +1.7%</title></circle>
+<circle cx="882.4" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s05: -1.6%</title></circle>
+<circle cx="872.6" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s06: -5.7%</title></circle>
+<circle cx="878.4" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s07: -3.3%</title></circle>
+<circle cx="885.3" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s08: -0.3%</title></circle>
+<circle cx="883.2" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s09: -1.2%</title></circle>
+<circle cx="893.3" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s10: +3.1%</title></circle>
+<circle cx="888.5" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s11: +1.1%</title></circle>
+<circle cx="887.6" cy="362.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q7, s12: +0.7%</title></circle>
+<circle cx="880.1" cy="362.0" r="5" class="fill-cold ring"><title>Q7, candidate: -2.5%</title></circle>
+<text x="44.0" y="388.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q8</text>
+<path d="M52.0 379.0h84.6q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-84.6z" class="fill-key"><title>Q8, published: 92.69 s</title></path>
+<path d="M52.0 389.0h74.6q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-74.6z" class="fill-cold"><title>Q8, candidate: 82.11 s</title></path>
+<text x="506.0" y="388.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">92.7</text>
+<text x="582.0" y="388.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">82.1</text>
+<text x="652.0" y="388.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−11%</text>
+<circle cx="878.1" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s01: -3.4%</title></circle>
+<circle cx="864.5" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s02: -9.3%</title></circle>
+<circle cx="876.4" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s03: -4.1%</title></circle>
+<circle cx="867.0" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s04: -8.2%</title></circle>
+<circle cx="890.6" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s05: +2.0%</title></circle>
+<circle cx="859.9" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s06: -11.2%</title></circle>
+<circle cx="881.5" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s07: -1.9%</title></circle>
+<circle cx="889.6" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s08: +1.5%</title></circle>
+<circle cx="887.0" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s09: +0.4%</title></circle>
+<circle cx="857.1" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s10: -12.4%</title></circle>
+<circle cx="860.0" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s11: -11.2%</title></circle>
+<circle cx="857.7" cy="388.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q8, s12: -12.2%</title></circle>
+<circle cx="859.5" cy="388.0" r="5" class="fill-cold ring"><title>Q8, candidate: -11.4%</title></circle>
+<text x="44.0" y="414.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q9</text>
+<path d="M52.0 405.0h199.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-199.1z" class="fill-key"><title>Q9, published: 213.83 s</title></path>
+<path d="M52.0 415.0h106.9q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-106.9z" class="fill-cold"><title>Q9, candidate: 116.30 s</title></path>
+<text x="506.0" y="414.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">213.8</text>
+<text x="582.0" y="414.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">116.3</text>
+<text x="652.0" y="414.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−46%</text>
+<circle cx="910.5" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s01: +10.5%</title></circle>
+<circle cx="820.0" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s02: -28.4%</title></circle>
+<circle cx="811.1" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s03: -32.2%</title></circle>
+<circle cx="830.8" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s04: -23.7%</title></circle>
+<circle cx="782.9" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s05: -44.4%</title></circle>
+<circle cx="788.7" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s06: -41.8%</title></circle>
+<circle cx="860.8" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s07: -10.8%</title></circle>
+<circle cx="821.9" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s08: -27.6%</title></circle>
+<circle cx="800.6" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s09: -36.7%</title></circle>
+<circle cx="810.4" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s10: -32.5%</title></circle>
+<circle cx="802.6" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s11: -35.9%</title></circle>
+<circle cx="802.3" cy="414.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q9, s12: -36.0%</title></circle>
+<circle cx="779.9" cy="414.0" r="5" class="fill-cold ring"><title>Q9, candidate: -45.6%</title></circle>
+<text x="44.0" y="440.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q10</text>
+<path d="M52.0 431.0h57.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-57.3z" class="fill-key"><title>Q10, published: 63.81 s</title></path>
+<path d="M52.0 441.0h53.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-53.1z" class="fill-cold"><title>Q10, candidate: 59.40 s</title></path>
+<text x="506.0" y="440.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">63.8</text>
+<text x="582.0" y="440.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">59.4</text>
+<text x="652.0" y="440.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−7%</text>
+<circle cx="886.8" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s01: +0.4%</title></circle>
+<circle cx="883.7" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s02: -1.0%</title></circle>
+<circle cx="877.9" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s03: -3.5%</title></circle>
+<circle cx="878.4" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s04: -3.3%</title></circle>
+<circle cx="892.4" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s05: +2.8%</title></circle>
+<circle cx="871.0" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s06: -6.5%</title></circle>
+<circle cx="872.4" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s07: -5.9%</title></circle>
+<circle cx="897.5" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s08: +5.0%</title></circle>
+<circle cx="879.2" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s09: -2.9%</title></circle>
+<circle cx="869.0" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s10: -7.3%</title></circle>
+<circle cx="883.3" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s11: -1.2%</title></circle>
+<circle cx="878.7" cy="440.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q10, s12: -3.1%</title></circle>
+<circle cx="870.0" cy="440.0" r="5" class="fill-cold ring"><title>Q10, candidate: -6.9%</title></circle>
+<text x="44.0" y="466.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q11</text>
+<path d="M52.0 457.0h4.9q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-4.9z" class="fill-key"><title>Q11, published: 8.36 s</title></path>
+<path d="M52.0 467.0h3.7q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-3.7z" class="fill-cold"><title>Q11, candidate: 7.13 s</title></path>
+<text x="506.0" y="466.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">8.36</text>
+<text x="582.0" y="466.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">7.13</text>
+<text x="652.0" y="466.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−15%</text>
+<circle cx="864.8" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s01: -9.1%</title></circle>
+<circle cx="864.5" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s02: -9.3%</title></circle>
+<circle cx="876.7" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s03: -4.0%</title></circle>
+<circle cx="862.4" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s04: -10.2%</title></circle>
+<circle cx="886.2" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s05: +0.1%</title></circle>
+<circle cx="840.3" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s06: -19.6%</title></circle>
+<circle cx="872.2" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s07: -5.9%</title></circle>
+<circle cx="882.8" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s08: -1.4%</title></circle>
+<circle cx="875.1" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s09: -4.7%</title></circle>
+<circle cx="864.7" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s10: -9.2%</title></circle>
+<circle cx="860.6" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s11: -10.9%</title></circle>
+<circle cx="859.2" cy="466.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q11, s12: -11.5%</title></circle>
+<circle cx="851.9" cy="466.0" r="5" class="fill-cold ring"><title>Q11, candidate: -14.6%</title></circle>
+<text x="44.0" y="492.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q12</text>
+<path d="M52.0 483.0h44.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-44.1z" class="fill-key"><title>Q12, published: 49.79 s</title></path>
+<path d="M52.0 493.0h39.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-39.1z" class="fill-cold"><title>Q12, candidate: 44.59 s</title></path>
+<text x="506.0" y="492.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">49.8</text>
+<text x="582.0" y="492.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">44.6</text>
+<text x="652.0" y="492.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−10%</text>
+<circle cx="869.2" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s01: -7.2%</title></circle>
+<circle cx="876.6" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s02: -4.0%</title></circle>
+<circle cx="861.3" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s03: -10.6%</title></circle>
+<circle cx="873.8" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s04: -5.2%</title></circle>
+<circle cx="875.5" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s05: -4.5%</title></circle>
+<circle cx="859.6" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s06: -11.3%</title></circle>
+<circle cx="860.2" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s07: -11.1%</title></circle>
+<circle cx="902.7" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s08: +7.2%</title></circle>
+<circle cx="882.3" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s09: -1.6%</title></circle>
+<circle cx="856.9" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s10: -12.5%</title></circle>
+<circle cx="864.7" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s11: -9.2%</title></circle>
+<circle cx="869.9" cy="492.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q12, s12: -6.9%</title></circle>
+<circle cx="861.7" cy="492.0" r="5" class="fill-cold ring"><title>Q12, candidate: -10.4%</title></circle>
+<text x="44.0" y="518.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q13</text>
+<path d="M52.0 509.0h73.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-73.3z" class="fill-key"><title>Q13, published: 80.75 s</title></path>
+<path d="M52.0 519.0h47.7q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-47.7z" class="fill-cold"><title>Q13, candidate: 53.67 s</title></path>
+<text x="506.0" y="518.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">80.7</text>
+<text x="582.0" y="518.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">53.7</text>
+<text x="652.0" y="518.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−34%</text>
+<circle cx="877.9" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s01: -3.5%</title></circle>
+<circle cx="841.1" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s02: -19.3%</title></circle>
+<circle cx="958.2" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s03: +31.1%</title></circle>
+<circle cx="856.1" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s04: -12.9%</title></circle>
+<circle cx="875.7" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s05: -4.4%</title></circle>
+<circle cx="845.1" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s06: -17.6%</title></circle>
+<circle cx="912.3" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s07: +11.3%</title></circle>
+<circle cx="883.3" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s08: -1.2%</title></circle>
+<circle cx="887.8" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s09: +0.8%</title></circle>
+<circle cx="874.8" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s10: -4.8%</title></circle>
+<circle cx="867.9" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s11: -7.8%</title></circle>
+<circle cx="857.6" cy="518.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q13, s12: -12.2%</title></circle>
+<circle cx="808.0" cy="518.0" r="5" class="fill-cold ring"><title>Q13, candidate: -33.5%</title></circle>
+<text x="44.0" y="544.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q14</text>
+<path d="M52.0 535.0h59.0q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-59.0z" class="fill-key"><title>Q14, published: 65.63 s</title></path>
+<path d="M52.0 545.0h53.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-53.3z" class="fill-cold"><title>Q14, candidate: 59.58 s</title></path>
+<text x="506.0" y="544.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">65.6</text>
+<text x="582.0" y="544.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">59.6</text>
+<text x="652.0" y="544.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−9%</text>
+<circle cx="876.5" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s01: -4.1%</title></circle>
+<circle cx="878.5" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s02: -3.2%</title></circle>
+<circle cx="886.6" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s03: +0.3%</title></circle>
+<circle cx="872.1" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s04: -6.0%</title></circle>
+<circle cx="886.7" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s05: +0.3%</title></circle>
+<circle cx="874.3" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s06: -5.0%</title></circle>
+<circle cx="880.9" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s07: -2.2%</title></circle>
+<circle cx="889.2" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s08: +1.4%</title></circle>
+<circle cx="899.9" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s09: +6.0%</title></circle>
+<circle cx="869.0" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s10: -7.3%</title></circle>
+<circle cx="872.6" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s11: -5.8%</title></circle>
+<circle cx="864.8" cy="544.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q14, s12: -9.1%</title></circle>
+<circle cx="864.6" cy="544.0" r="5" class="fill-cold ring"><title>Q14, candidate: -9.2%</title></circle>
+<text x="44.0" y="570.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q15</text>
+<path d="M52.0 561.0h62.1q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-62.1z" class="fill-key"><title>Q15, published: 68.91 s</title></path>
+<path d="M52.0 571.0h52.4q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-52.4z" class="fill-cold"><title>Q15, candidate: 58.59 s</title></path>
+<text x="506.0" y="570.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">68.9</text>
+<text x="582.0" y="570.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">58.6</text>
+<text x="652.0" y="570.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−15%</text>
+<circle cx="878.2" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s01: -3.4%</title></circle>
+<circle cx="884.7" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s02: -0.5%</title></circle>
+<circle cx="880.8" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s03: -2.2%</title></circle>
+<circle cx="888.3" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s04: +1.0%</title></circle>
+<circle cx="887.3" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s05: +0.6%</title></circle>
+<circle cx="886.1" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s06: +0.1%</title></circle>
+<circle cx="879.7" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s07: -2.7%</title></circle>
+<circle cx="889.9" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s08: +1.7%</title></circle>
+<circle cx="894.0" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s09: +3.4%</title></circle>
+<circle cx="878.9" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s10: -3.0%</title></circle>
+<circle cx="880.6" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s11: -2.3%</title></circle>
+<circle cx="876.1" cy="570.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q15, s12: -4.3%</title></circle>
+<circle cx="851.2" cy="570.0" r="5" class="fill-cold ring"><title>Q15, candidate: -15.0%</title></circle>
+<text x="44.0" y="596.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q16</text>
+<path d="M52.0 587.0h5.2q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-5.2z" class="fill-key"><title>Q16, published: 8.66 s</title></path>
+<path d="M52.0 597.0h4.9q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-4.9z" class="fill-cold"><title>Q16, candidate: 8.32 s</title></path>
+<text x="506.0" y="596.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">8.66</text>
+<text x="582.0" y="596.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">8.32</text>
+<text x="652.0" y="596.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−4%</text>
+<circle cx="863.9" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s01: -9.5%</title></circle>
+<circle cx="870.5" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s02: -6.7%</title></circle>
+<circle cx="882.8" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s03: -1.4%</title></circle>
+<circle cx="867.5" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s04: -8.0%</title></circle>
+<circle cx="880.8" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s05: -2.2%</title></circle>
+<circle cx="876.9" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s06: -3.9%</title></circle>
+<circle cx="871.9" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s07: -6.1%</title></circle>
+<circle cx="873.1" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s08: -5.6%</title></circle>
+<circle cx="859.6" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s09: -11.4%</title></circle>
+<circle cx="889.2" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s10: +1.4%</title></circle>
+<circle cx="863.5" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s11: -9.7%</title></circle>
+<circle cx="874.3" cy="596.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q16, s12: -5.0%</title></circle>
+<circle cx="876.9" cy="596.0" r="5" class="fill-cold ring"><title>Q16, candidate: -3.9%</title></circle>
+<text x="44.0" y="622.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q17</text>
+<path d="M52.0 613.0h52.8q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-52.8z" class="fill-key"><title>Q17, published: 59.00 s</title></path>
+<path d="M52.0 623.0h40.8q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-40.8z" class="fill-cold"><title>Q17, candidate: 46.36 s</title></path>
+<text x="506.0" y="622.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">59.0</text>
+<text x="582.0" y="622.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">46.4</text>
+<text x="652.0" y="622.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−21%</text>
+<circle cx="864.3" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s01: -9.3%</title></circle>
+<circle cx="858.3" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s02: -11.9%</title></circle>
+<circle cx="872.2" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s03: -5.9%</title></circle>
+<circle cx="858.6" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s04: -11.8%</title></circle>
+<circle cx="882.6" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s05: -1.4%</title></circle>
+<circle cx="845.4" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s06: -17.4%</title></circle>
+<circle cx="885.4" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s07: -0.2%</title></circle>
+<circle cx="893.1" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s08: +3.1%</title></circle>
+<circle cx="884.1" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s09: -0.8%</title></circle>
+<circle cx="848.0" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s10: -16.3%</title></circle>
+<circle cx="861.0" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s11: -10.7%</title></circle>
+<circle cx="846.8" cy="622.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q17, s12: -16.9%</title></circle>
+<circle cx="836.2" cy="622.0" r="5" class="fill-cold ring"><title>Q17, candidate: -21.4%</title></circle>
+<text x="44.0" y="648.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q18</text>
+<path d="M52.0 639.0h294.5q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-294.5z" class="fill-key"><title>Q18, published: 314.83 s</title></path>
+<path d="M52.0 649.0h90.7q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-90.7z" class="fill-cold"><title>Q18, candidate: 99.16 s</title></path>
+<text x="506.0" y="648.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">314.8</text>
+<text x="582.0" y="648.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">99.2</text>
+<text x="652.0" y="648.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−69%</text>
+<circle cx="1024.7" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s01: +59.7%</title></circle>
+<circle cx="1057.0" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s02: +73.6%</title></circle>
+<circle cx="750.5" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s03: -58.3%</title></circle>
+<circle cx="868.4" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s04: -7.6%</title></circle>
+<circle cx="880.6" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s05: -2.3%</title></circle>
+<circle cx="902.1" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s06: +6.9%</title></circle>
+<circle cx="895.4" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s08: +4.0%</title></circle>
+<circle cx="822.6" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s09: -27.2%</title></circle>
+<circle cx="930.5" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s10: +19.1%</title></circle>
+<circle cx="885.4" cy="648.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q18, s11: -0.3%</title></circle>
+<circle cx="726.7" cy="648.0" r="5" class="fill-cold ring"><title>Q18, candidate: -68.5%</title></circle>
+<text x="44.0" y="674.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q19</text>
+<path d="M52.0 665.0h66.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-66.3z" class="fill-key"><title>Q19, published: 73.29 s</title></path>
+<path d="M52.0 675.0h59.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-59.3z" class="fill-cold"><title>Q19, candidate: 65.97 s</title></path>
+<text x="506.0" y="674.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">73.3</text>
+<text x="582.0" y="674.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">66.0</text>
+<text x="652.0" y="674.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−10%</text>
+<circle cx="873.0" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s01: -5.6%</title></circle>
+<circle cx="853.7" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s02: -13.9%</title></circle>
+<circle cx="875.6" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s03: -4.5%</title></circle>
+<circle cx="860.2" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s04: -11.1%</title></circle>
+<circle cx="884.8" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s05: -0.5%</title></circle>
+<circle cx="860.8" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s06: -10.8%</title></circle>
+<circle cx="872.6" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s07: -5.8%</title></circle>
+<circle cx="887.0" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s08: +0.4%</title></circle>
+<circle cx="870.1" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s09: -6.9%</title></circle>
+<circle cx="858.7" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s10: -11.7%</title></circle>
+<circle cx="866.7" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s11: -8.3%</title></circle>
+<circle cx="857.7" cy="674.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q19, s12: -12.2%</title></circle>
+<circle cx="862.8" cy="674.0" r="5" class="fill-cold ring"><title>Q19, candidate: -10.0%</title></circle>
+<text x="44.0" y="700.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q20</text>
+<path d="M52.0 691.0h67.8q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-67.8z" class="fill-key"><title>Q20, published: 74.95 s</title></path>
+<path d="M52.0 701.0h59.2q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-59.2z" class="fill-cold"><title>Q20, candidate: 65.83 s</title></path>
+<text x="506.0" y="700.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">74.9</text>
+<text x="582.0" y="700.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">65.8</text>
+<text x="652.0" y="700.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">−12%</text>
+<circle cx="874.5" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s01: -4.9%</title></circle>
+<circle cx="862.1" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s02: -10.3%</title></circle>
+<circle cx="887.7" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s03: +0.7%</title></circle>
+<circle cx="862.6" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s04: -10.1%</title></circle>
+<circle cx="890.3" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s05: +1.8%</title></circle>
+<circle cx="855.4" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s06: -13.2%</title></circle>
+<circle cx="881.1" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s07: -2.1%</title></circle>
+<circle cx="883.4" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s08: -1.1%</title></circle>
+<circle cx="884.7" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s09: -0.6%</title></circle>
+<circle cx="860.4" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s10: -11.0%</title></circle>
+<circle cx="864.6" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s11: -9.2%</title></circle>
+<circle cx="857.9" cy="700.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q20, s12: -12.1%</title></circle>
+<circle cx="857.7" cy="700.0" r="5" class="fill-cold ring"><title>Q20, candidate: -12.2%</title></circle>
+<text x="44.0" y="726.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q21</text>
+<path d="M52.0 717.0h95.3q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-95.3z" class="fill-key"><title>Q21, published: 104.02 s</title></path>
+<path d="M52.0 727.0h109.0q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-109.0z" class="fill-cold"><title>Q21, candidate: 118.57 s</title></path>
+<text x="506.0" y="726.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">104.0</text>
+<text x="582.0" y="726.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">118.6</text>
+<text x="652.0" y="726.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">+14%</text>
+<circle cx="881.7" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s01: -1.9%</title></circle>
+<circle cx="890.2" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s02: +1.8%</title></circle>
+<circle cx="880.4" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s03: -2.4%</title></circle>
+<circle cx="907.6" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s04: +9.3%</title></circle>
+<circle cx="887.5" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s05: +0.7%</title></circle>
+<circle cx="868.3" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s06: -7.6%</title></circle>
+<circle cx="870.8" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s07: -6.5%</title></circle>
+<circle cx="875.6" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s08: -4.5%</title></circle>
+<circle cx="878.2" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s09: -3.4%</title></circle>
+<circle cx="878.5" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s10: -3.2%</title></circle>
+<circle cx="884.0" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s11: -0.9%</title></circle>
+<circle cx="899.2" cy="726.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q21, s12: +5.7%</title></circle>
+<circle cx="918.5" cy="726.0" r="5" class="fill-cold ring"><title>Q21, candidate: +14.0%</title></circle>
+<text x="44.0" y="752.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">Q22</text>
+<path d="M52.0 743.0h12.9q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-12.9z" class="fill-key"><title>Q22, published: 16.80 s</title></path>
+<path d="M52.0 753.0h15.0q3.0 0 3.0 3.0v2.0q0 3.0 -3.0 3.0h-15.0z" class="fill-cold"><title>Q22, candidate: 19.09 s</title></path>
+<text x="506.0" y="752.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">16.8</text>
+<text x="582.0" y="752.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">19.1</text>
+<text x="652.0" y="752.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">+14%</text>
+<circle cx="865.7" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s01: -8.7%</title></circle>
+<circle cx="876.0" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s02: -4.3%</title></circle>
+<circle cx="933.6" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s03: +20.5%</title></circle>
+<circle cx="866.5" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s04: -8.4%</title></circle>
+<circle cx="948.9" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s05: +27.0%</title></circle>
+<circle cx="892.0" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s06: +2.6%</title></circle>
+<circle cx="904.5" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s07: +8.0%</title></circle>
+<circle cx="903.6" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s08: +7.6%</title></circle>
+<circle cx="937.3" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s09: +22.0%</title></circle>
+<circle cx="884.7" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s10: -0.6%</title></circle>
+<circle cx="872.0" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s11: -6.0%</title></circle>
+<circle cx="922.4" cy="752.0" r="3.5" class="fill-key" fill-opacity="0.45"><title>Q22, s12: +15.6%</title></circle>
+<circle cx="917.7" cy="752.0" r="5" class="fill-cold ring"><title>Q22, candidate: +13.6%</title></circle>
+<path d="M52.0 776H430.0M52.0 776v6M146.5 776v6M241.0 776v6M335.5 776v6M430.0 776v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="52.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="146.5" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">100</text>
+<text x="241.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">200</text>
+<text x="335.5" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">300</text>
+<text x="430.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">400</text>
+<path d="M700.0 776H1072.0M700.0 776v6M746.5 776v6M793.0 776v6M839.5 776v6M886.0 776v6M932.5 776v6M979.0 776v6M1025.5 776v6M1072.0 776v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="700.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−80</text>
+<text x="746.5" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−60</text>
+<text x="793.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−40</text>
+<text x="839.5" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−20</text>
+<text x="886.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="932.5" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+20</text>
+<text x="979.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+40</text>
+<text x="1025.5" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+60</text>
+<text x="1072.0" y="796.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+80</text>
+</svg>

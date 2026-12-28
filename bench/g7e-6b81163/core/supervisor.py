@@ -97,7 +97,13 @@ def run_worker(
     output_root=None,
     allow_pinned_suite=False,
     stage_timeout_s=None,
+    pass_sql=None,
+    pass_timeouts_s=None,
 ):
+    """Run one fresh worker process and record its events and evidence.
+
+    pass_sql gives each iteration its own SQL statements, and pass_timeouts_s its own
+    limit in place of the scale factor's. Both hold one entry per iteration."""
     label = "suite" if len(selected) > 1 else f"q{selected[0]:02}"
     out = (output_root or ROOT) / "runs" / f"sf{sf}" / kind / label
     out.mkdir(parents=True, exist_ok=False)
@@ -133,6 +139,9 @@ def run_worker(
     ]
     if effective:
         args += ["--config", str(effective)]
+    if pass_sql is not None:
+        save(out / "pass-sql.json", pass_sql)
+        args += ["--pass-sql", str(out / "pass-sql.json")]
     record = {
         "scale_factor": sf,
         "kind": kind,
@@ -220,6 +229,8 @@ def run_worker(
                                 if kind == "reference"
                                 else (180 if sf <= 300 else 300 if sf == 1000 else 600)
                             )
+                            if pass_timeouts_s is not None:
+                                seconds = pass_timeouts_s[item["iteration"] - 1]
                             deadline = time.monotonic() + seconds
                         elif item["event"] == "pin_begin":
                             deadline = time.monotonic() + (600 if sf == 1000 else 300)

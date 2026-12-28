@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="296" viewBox="0 0 1100 296" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">SF1000 hot, g7e.8xlarge: where the Q1–Q22 time goes</title>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-key{fill:#666666}.line-key{stroke:#666666}.p0{fill:#257de0}.p1{fill:#f47230}.p2{fill:#00b894}.p3{fill:#f2a600}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}.p0{fill:#338ced}.p1{fill:#e76624}.p2{fill:#00a888}.p3{fill:#d28e05}}</style>
+<rect class="surface" width="1100" height="296" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">SF1000 hot, g7e.8xlarge: where the Q1–Q22 time goes</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">Seconds over all 22 queries, split by what was running.</text>
+<rect x="20" y="78" width="12" height="12" class="p0"/>
+<text x="38.0" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">planning and setup</text>
+<rect x="197.20000000000002" y="78" width="12" height="12" class="p1"/>
+<text x="215.2" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">scans running</text>
+<rect x="337.4" y="78" width="12" height="12" class="p2"/>
+<text x="355.4" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">other tasks only</text>
+<rect x="499.79999999999995" y="78" width="12" height="12" class="p3"/>
+<text x="517.8" y="84.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">no task running</text>
+<text x="318.0" y="127.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">published</text>
+<rect x="330.0" y="116" width="93.2" height="22" class="p0"><title>published, planning and setup: 7.0 s</title></rect>
+<text x="337.0" y="127" font-size="13" fill="#ffffff" dy="0.35em">7.0</text>
+<rect x="425.2" y="116" width="469.7" height="22" class="p1"><title>published, scans running: 34.7 s</title></rect>
+<text x="432.2" y="127" font-size="13" fill="#ffffff" dy="0.35em">34.7</text>
+<rect x="896.9" y="116" width="53.5" height="22" class="p2"><title>published, other tasks only: 4.1 s</title></rect>
+<text x="903.9" y="127" font-size="13" fill="#ffffff" dy="0.35em">4.1</text>
+<rect x="952.4" y="116" width="6.6" height="22" class="p3"><title>published, no task running: 0.6 s</title></rect>
+<text x="967.0" y="127.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">46.4 s</text>
+<text x="318.0" y="161.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">settings only</text>
+<rect x="330.0" y="150" width="59.2" height="22" class="p0"><title>settings only, planning and setup: 4.5 s</title></rect>
+<text x="337.0" y="161" font-size="13" fill="#ffffff" dy="0.35em">4.5</text>
+<rect x="391.2" y="150" width="465.3" height="22" class="p1"><title>settings only, scans running: 34.4 s</title></rect>
+<text x="398.2" y="161" font-size="13" fill="#ffffff" dy="0.35em">34.4</text>
+<rect x="858.5" y="150" width="54.8" height="22" class="p2"><title>settings only, other tasks only: 4.2 s</title></rect>
+<text x="865.5" y="161" font-size="13" fill="#ffffff" dy="0.35em">4.2</text>
+<rect x="915.3" y="150" width="0.5" height="22" class="p3"><title>settings only, no task running: 0.1 s</title></rect>
+<text x="922.5" y="161.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">43.1 s</text>
+<text x="318.0" y="195.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">settings, engine patch</text>
+<rect x="330.0" y="184" width="58.7" height="22" class="p0"><title>settings, engine patch, planning and setup: 4.5 s</title></rect>
+<text x="337.0" y="195" font-size="13" fill="#ffffff" dy="0.35em">4.5</text>
+<rect x="390.7" y="184" width="423.6" height="22" class="p1"><title>settings, engine patch, scans running: 31.3 s</title></rect>
+<text x="397.7" y="195" font-size="13" fill="#ffffff" dy="0.35em">31.3</text>
+<rect x="816.3" y="184" width="55.2" height="22" class="p2"><title>settings, engine patch, other tasks only: 4.2 s</title></rect>
+<text x="823.3" y="195" font-size="13" fill="#ffffff" dy="0.35em">4.2</text>
+<rect x="873.5" y="184" width="0.5" height="22" class="p3"><title>settings, engine patch, no task running: 0.1 s</title></rect>
+<text x="880.5" y="195.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">40.0 s</text>
+<text x="318.0" y="229.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">settings, patch, copy threshold</text>
+<rect x="330.0" y="218" width="56.6" height="22" class="p0"><title>settings, patch, copy threshold, planning and setup: 4.3 s</title></rect>
+<text x="337.0" y="229" font-size="13" fill="#ffffff" dy="0.35em">4.3</text>
+<rect x="388.6" y="218" width="377.3" height="22" class="p1"><title>settings, patch, copy threshold, scans running: 27.9 s</title></rect>
+<text x="395.6" y="229" font-size="13" fill="#ffffff" dy="0.35em">27.9</text>
+<rect x="767.9" y="218" width="55.4" height="22" class="p2"><title>settings, patch, copy threshold, other tasks only: 4.2 s</title></rect>
+<text x="774.9" y="229" font-size="13" fill="#ffffff" dy="0.35em">4.2</text>
+<rect x="825.3" y="218" width="0.5" height="22" class="p3"><title>settings, patch, copy threshold, no task running: 0.1 s</title></rect>
+<text x="832.1" y="229.0" class="ink" font-size="14" text-anchor="start" dy="0.35em" font-weight="600">36.5 s</text>
+<path d="M330.0 254H1010.0M330.0 254v6M466.0 254v6M602.0 254v6M738.0 254v6M874.0 254v6M1010.0 254v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="330.0" y="274.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="466.0" y="274.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">10</text>
+<text x="602.0" y="274.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">20</text>
+<text x="738.0" y="274.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">30</text>
+<text x="874.0" y="274.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">40</text>
+<text x="1010.0" y="274.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">50</text>
+</svg>

@@ -1,0 +1,102 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="584" viewBox="0 0 1100 584" role="img" aria-labelledby="title" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<title id="title">What each setting does at SF1000 hot, g7e.8xlarge</title>
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-key{fill:#666666}.line-key{stroke:#666666}.p0{fill:#257de0}.p1{fill:#f47230}.p2{fill:#00b894}.p3{fill:#f2a600}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}.p0{fill:#338ced}.p1{fill:#e76624}.p2{fill:#00a888}.p3{fill:#d28e05}}</style>
+<rect class="surface" width="1100" height="584" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">What each setting does at SF1000 hot, g7e.8xlarge</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">18 sampled configurations and 2 published ones. Lines are 95% intervals; a hollow dot means no clear effect.</text>
+<circle cx="25.0" cy="122.0" r="5" class="fill-cold"><title>YAML setting</title></circle>
+<text x="36.0" y="122.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">YAML setting</text>
+<circle cx="143.0" cy="122.0" r="5" class="fill-hot"><title>SQL setting</title></circle>
+<text x="154.0" y="122.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">SQL setting</text>
+<text x="352.0" y="98.0" class="ink" font-size="15" text-anchor="start" font-weight="600">Hot Q1–Q22 (%)</text>
+<text x="352.0" y="122.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">left is faster</text>
+<line x1="448.6" y1="142" x2="448.6" y2="530" class="axis"/>
+<text x="338.0" y="158.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">pipeline threads: 4 → 6</text>
+<line x1="400.4" y1="158" x2="445.9" y2="158" class="line-cold" stroke-width="2"><title>pipeline threads: 4 → 6: -1.1% ± 0.9</title></line>
+<circle cx="423.2" cy="158.0" r="4.5" class="fill-cold"><title>pipeline threads: 4 → 6: -1.1% ± 0.9</title></circle>
+<text x="338.0" y="182.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">pipeline threads: 4 → 8</text>
+<line x1="383.5" y1="182" x2="429.0" y2="182" class="line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: -1.8% ± 0.9</title></line>
+<circle cx="406.2" cy="182.0" r="4.5" class="fill-cold"><title>pipeline threads: 4 → 8: -1.8% ± 0.9</title></circle>
+<text x="338.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">scan batch, MiB: 2310 → 1024</text>
+<line x1="466.7" y1="206" x2="512.2" y2="206" class="line-cold" stroke-width="2"><title>scan batch, MiB: 2310 → 1024: +1.7% ± 0.9</title></line>
+<circle cx="489.5" cy="206.0" r="4.5" class="fill-cold"><title>scan batch, MiB: 2310 → 1024: +1.7% ± 0.9</title></circle>
+<text x="338.0" y="230.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">scan batch, MiB: 2310 → 4096</text>
+<line x1="487.5" y1="230" x2="533.0" y2="230" class="line-cold" stroke-width="2"><title>scan batch, MiB: 2310 → 4096: +2.6% ± 0.9</title></line>
+<circle cx="510.3" cy="230.0" r="4.5" class="fill-cold"><title>scan batch, MiB: 2310 → 4096: +2.6% ± 0.9</title></circle>
+<text x="338.0" y="254.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">host block, MiB: 1 → 2</text>
+<line x1="492.3" y1="254" x2="537.8" y2="254" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 2: +2.8% ± 0.9</title></line>
+<circle cx="515.0" cy="254.0" r="4.5" class="fill-cold"><title>host block, MiB: 1 → 2: +2.8% ± 0.9</title></circle>
+<text x="338.0" y="278.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">host block, MiB: 1 → 4</text>
+<line x1="622.5" y1="278" x2="668.0" y2="278" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 4: +8.1% ± 0.9</title></line>
+<circle cx="645.2" cy="278.0" r="4.5" class="fill-cold"><title>host block, MiB: 1 → 4: +8.1% ± 0.9</title></circle>
+<text x="338.0" y="302.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">merge batch, MiB: 2310 → 1024</text>
+<line x1="423.0" y1="302" x2="460.9" y2="302" class="line-cold" stroke-width="2"><title>merge batch, MiB: 2310 → 1024: -0.3% ± 0.8</title></line>
+<circle cx="441.9" cy="302.0" r="4" class="surface line-cold" stroke-width="2"><title>merge batch, MiB: 2310 → 1024: -0.3% ± 0.8</title></circle>
+<text x="338.0" y="326.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">hardware decompression: false → true</text>
+<line x1="416.7" y1="326" x2="455.0" y2="326" class="line-cold" stroke-width="2"><title>hardware decompression: false → true: -0.5% ± 0.8</title></line>
+<circle cx="435.8" cy="326.0" r="4" class="surface line-cold" stroke-width="2"><title>hardware decompression: false → true: -0.5% ± 0.8</title></circle>
+<text x="338.0" y="350.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">scan-manager threads: 8 → 18</text>
+<line x1="379.8" y1="350" x2="417.8" y2="350" class="line-cold" stroke-width="2"><title>scan-manager threads: 8 → 18: -2.1% ± 0.8</title></line>
+<circle cx="398.8" cy="350.0" r="4.5" class="fill-cold"><title>scan-manager threads: 8 → 18: -2.1% ± 0.8</title></circle>
+<text x="338.0" y="374.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">task-creator threads: 2 → 4</text>
+<line x1="406.5" y1="374" x2="444.9" y2="374" class="line-cold" stroke-width="2"><title>task-creator threads: 2 → 4: -0.9% ± 0.8</title></line>
+<circle cx="425.7" cy="374.0" r="4.5" class="fill-cold"><title>task-creator threads: 2 → 4: -0.9% ± 0.8</title></circle>
+<text x="338.0" y="398.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">late dimension join: false → true</text>
+<line x1="431.1" y1="398" x2="469.4" y2="398" class="line-cold" stroke-width="2"><title>late dimension join: false → true: +0.1% ± 0.8</title></line>
+<circle cx="450.3" cy="398.0" r="4" class="surface line-cold" stroke-width="2"><title>late dimension join: false → true: +0.1% ± 0.8</title></circle>
+<text x="338.0" y="422.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">evaluator: ast_interpret → nvrtc_jit</text>
+<line x1="433.0" y1="422" x2="440.8" y2="422" class="line-hot" stroke-width="2"><title>evaluator: ast_interpret → nvrtc_jit: -0.5% ± 0.2</title></line>
+<circle cx="436.9" cy="422.0" r="4.5" class="fill-hot"><title>evaluator: ast_interpret → nvrtc_jit: -0.5% ± 0.2</title></circle>
+<text x="338.0" y="446.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">hash partition, MiB: 2310 → 1024</text>
+<line x1="459.9" y1="446" x2="469.8" y2="446" class="line-hot" stroke-width="2"><title>hash partition, MiB: 2310 → 1024: +0.7% ± 0.2</title></line>
+<circle cx="464.9" cy="446.0" r="4.5" class="fill-hot"><title>hash partition, MiB: 2310 → 1024: +0.7% ± 0.2</title></circle>
+<text x="338.0" y="470.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">hash partition, MiB: 2310 → 4096</text>
+<line x1="449.9" y1="470" x2="462.8" y2="470" class="line-hot" stroke-width="2"><title>hash partition, MiB: 2310 → 4096: +0.3% ± 0.3</title></line>
+<circle cx="456.3" cy="470.0" r="4.5" class="fill-hot"><title>hash partition, MiB: 2310 → 4096: +0.3% ± 0.3</title></circle>
+<text x="338.0" y="494.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">join budgets, MiB: 18478/18478 → 8192/8192</text>
+<line x1="444.5" y1="494" x2="462.4" y2="494" class="line-hot" stroke-width="2"><title>join budgets, MiB: 18478/18478 → 8192/8192: +0.2% ± 0.4</title></line>
+<circle cx="453.4" cy="494.0" r="4" class="surface line-hot" stroke-width="2"><title>join budgets, MiB: 18478/18478 → 8192/8192: +0.2% ± 0.4</title></circle>
+<text x="338.0" y="518.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">join budgets, MiB: 18478/18478 → 32768/24576</text>
+<line x1="461.1" y1="518" x2="471.9" y2="518" class="line-hot" stroke-width="2"><title>join budgets, MiB: 18478/18478 → 32768/24576: +0.7% ± 0.2</title></line>
+<circle cx="466.5" cy="518.0" r="4.5" class="fill-hot"><title>join budgets, MiB: 18478/18478 → 32768/24576: +0.7% ± 0.2</title></circle>
+<path d="M352.0 540H690.0M352.0 540v6M400.3 540v6M448.6 540v6M496.9 540v6M545.1 540v6M593.4 540v6M641.7 540v6M690.0 540v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="352.0" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−4</text>
+<text x="400.3" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−2</text>
+<text x="448.6" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="496.9" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+2</text>
+<text x="545.1" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+4</text>
+<text x="593.4" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+6</text>
+<text x="641.7" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+8</text>
+<text x="690.0" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+10</text>
+<text x="742.0" y="98.0" class="ink" font-size="15" text-anchor="start" font-weight="600">First pass, from S3 (%)</text>
+<text x="742.0" y="122.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">left is faster</text>
+<line x1="989.5" y1="142" x2="989.5" y2="530" class="axis"/>
+<line x1="971.7" y1="158" x2="1044.5" y2="158" class="line-cold" stroke-width="2"><title>pipeline threads: 4 → 6: +4.5% ± 8.8</title></line>
+<circle cx="1008.1" cy="158.0" r="4" class="surface line-cold" stroke-width="2"><title>pipeline threads: 4 → 6: +4.5% ± 8.8</title></circle>
+<line x1="973.2" y1="182" x2="1046.0" y2="182" class="line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: +4.9% ± 8.8</title></line>
+<circle cx="1009.6" cy="182.0" r="4" class="surface line-cold" stroke-width="2"><title>pipeline threads: 4 → 8: +4.9% ± 8.8</title></circle>
+<line x1="985.5" y1="206" x2="1058.3" y2="206" class="line-cold" stroke-width="2"><title>scan batch, MiB: 2310 → 1024: +7.9% ± 8.8</title></line>
+<circle cx="1021.9" cy="206.0" r="4" class="surface line-cold" stroke-width="2"><title>scan batch, MiB: 2310 → 1024: +7.9% ± 8.8</title></circle>
+<line x1="949.2" y1="230" x2="1022.0" y2="230" class="line-cold" stroke-width="2"><title>scan batch, MiB: 2310 → 4096: -0.9% ± 8.8</title></line>
+<circle cx="985.6" cy="230.0" r="4" class="surface line-cold" stroke-width="2"><title>scan batch, MiB: 2310 → 4096: -0.9% ± 8.8</title></circle>
+<line x1="821.4" y1="254" x2="894.2" y2="254" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 2: -31.9% ± 8.8</title></line>
+<circle cx="857.8" cy="254.0" r="4.5" class="fill-cold"><title>host block, MiB: 1 → 2: -31.9% ± 8.8</title></circle>
+<line x1="788.2" y1="278" x2="861.0" y2="278" class="line-cold" stroke-width="2"><title>host block, MiB: 1 → 4: -40.0% ± 8.8</title></line>
+<circle cx="824.6" cy="278.0" r="4.5" class="fill-cold"><title>host block, MiB: 1 → 4: -40.0% ± 8.8</title></circle>
+<line x1="940.5" y1="302" x2="1001.2" y2="302" class="line-cold" stroke-width="2"><title>merge batch, MiB: 2310 → 1024: -4.5% ± 7.4</title></line>
+<circle cx="970.8" cy="302.0" r="4" class="surface line-cold" stroke-width="2"><title>merge batch, MiB: 2310 → 1024: -4.5% ± 7.4</title></circle>
+<line x1="952.1" y1="326" x2="1013.4" y2="326" class="line-cold" stroke-width="2"><title>hardware decompression: false → true: -1.6% ± 7.4</title></line>
+<circle cx="982.7" cy="326.0" r="4" class="surface line-cold" stroke-width="2"><title>hardware decompression: false → true: -1.6% ± 7.4</title></circle>
+<line x1="942.3" y1="350" x2="1003.0" y2="350" class="line-cold" stroke-width="2"><title>scan-manager threads: 8 → 18: -4.1% ± 7.4</title></line>
+<circle cx="972.7" cy="350.0" r="4" class="surface line-cold" stroke-width="2"><title>scan-manager threads: 8 → 18: -4.1% ± 7.4</title></circle>
+<line x1="949.9" y1="374" x2="1011.2" y2="374" class="line-cold" stroke-width="2"><title>task-creator threads: 2 → 4: -2.2% ± 7.4</title></line>
+<circle cx="980.5" cy="374.0" r="4" class="surface line-cold" stroke-width="2"><title>task-creator threads: 2 → 4: -2.2% ± 7.4</title></circle>
+<line x1="963.8" y1="398" x2="1025.1" y2="398" class="line-cold" stroke-width="2"><title>late dimension join: false → true: +1.2% ± 7.4</title></line>
+<circle cx="994.4" cy="398.0" r="4" class="surface line-cold" stroke-width="2"><title>late dimension join: false → true: +1.2% ± 7.4</title></circle>
+<path d="M742.0 540H1072.0M742.0 540v6M824.5 540v6M907.0 540v6M989.5 540v6M1072.0 540v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="742.0" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−60</text>
+<text x="824.5" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−40</text>
+<text x="907.0" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">−20</text>
+<text x="989.5" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">0</text>
+<text x="1072.0" y="560.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">+20</text>
+</svg>

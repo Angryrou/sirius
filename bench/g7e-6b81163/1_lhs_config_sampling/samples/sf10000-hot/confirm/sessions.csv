@@ -1,0 +1,5 @@
+run,pipeline_threads,host_block,cache_eviction,partition_size,merge_batch,join_memory,gpu_spill,spill_compress_from
+control-start,4,1,lru,2GB,1GB,8GB,80/60,64Mi
+candidate-1,4,4,idle,8GB,1GB,8GB,80/60,8Mi
+candidate-2,4,4,idle,8GB,1GB,8GB,80/60,8Mi
+control-end,4,1,lru,2GB,1GB,8GB,80/60,64Mi

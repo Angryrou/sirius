@@ -1,0 +1,17 @@
+layer,setting,value,published,hot_pct,hot_ci95,first_pct,first_ci95
+session,pipeline_threads,6,4,-1.05,0.94,4.51,8.83
+session,pipeline_threads,8,4,-1.75,0.94,4.87,8.83
+session,scan_batch,1024,2310,1.69,0.94,7.85,8.83
+session,scan_batch,4096,2310,2.56,0.94,-0.95,8.83
+session,host_block,2,1,2.75,0.94,-31.94,8.83
+session,host_block,4,1,8.15,0.94,-39.97,8.83
+session,concat_batch,1024,2310,-0.27,0.79,-4.53,7.36
+session,hw_decompression,true,false,-0.53,0.79,-1.64,7.43
+session,scan_manager_threads,18,8,-2.06,0.79,-4.08,7.36
+session,task_creator_threads,4,2,-0.95,0.79,-2.17,7.43
+session,late_dimension_join,true,false,0.07,0.79,1.19,7.43
+sql,evaluator,nvrtc_jit,ast_interpret,-0.48,0.16,,
+sql,hash_partition,1024,2310,0.68,0.21,,
+sql,hash_partition,4096,2310,0.32,0.27,,
+sql,join_budget,8192/8192,18478/18478,0.20,0.37,,
+sql,join_budget,32768/24576,18478/18478,0.74,0.22,,

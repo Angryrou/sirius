@@ -1,48 +1,115 @@
-# Latin hypercube sampling of the configuration space
+# Config sampling: SF1000, SF3000 and SF10000 hot
 
-**Status: planned; no runs yet.**
+**Status: LHS v2 is complete, 2026-12-28. All three scales are sampled and confirmed; no candidate is
+adopted yet.** [`results/ktls-lhs-v2/`](results/ktls-lhs-v2/README.md) has the final timings next to
+London's December 16 results.
 Part of #3054 (configure Sirius for a given workload, dataset and hardware).
 
-The [guide reproduction](../0_reproduce_20261216_guide_13470d33/README.md) measures one point per
-cell: the guide's YAML. This study samples the configuration space around it, so that
-defaults and the guide YAMLs can be judged against the space rather than against one
-point.
+Which settings make each hot cell faster than the published configuration, on the same engine and
+machine? Each scale was sampled with a Latin hypercube. Its best configuration then ran all 22
+queries against the published one.
 
-## Design
+## Results
 
-**Space.** The knobs the guide YAMLs set, plus the ones the reproductions showed matter:
+Q1–Q22 in seconds, averaged over the repeated passes. The [final page](results/ktls-lhs-v2/README.md)
+lists single passes, so its numbers differ a little. No candidate needs an engine change.
 
-| Knob | Range | Why |
-| --- | --- | --- |
-| `executor.scan_manager.rest_n_reactors` | 2–16 | S3 read concurrency: the CPU-budget YAML uses 4, balanced 8 |
-| `executor.scan_manager.rest.max_connections` | 64–512 | CPU-budget 128, balanced 512 |
-| `executor.scan_manager.num_threads` | 4–16 | Scan-metadata pool: CPU-budget 8, balanced 16 |
-| `executor.scan_manager.max_readahead_scans` | unset, 4–32 | Balanced sets 16 |
-| `executor.pipeline.num_threads` | 2–8 | GPU pipeline executors |
-| `executor.task_creator.num_threads` | 1–4 | |
-| `operator_params.scan_task_batch_size` | 512 MiB–4 GiB | Balanced sets 2 GiB |
-| `executor.scan_manager.httpfs_external_file_cache` | false, true | Hot re-fetches Parquet metadata when false (#3187) |
-| `executor.scan_manager.cache.eviction` | lru, idle | Hot keeps data in the host cache |
+| Scale | Published | Candidate | Hot | First pass, from S3 | Where the gain comes from |
+| --- | ---: | ---: | ---: | ---: | --- |
+| [SF1000](results/sf1000-hot/README.md) | 46.4 | 43.1 | **−7.1%** | not compared | Every query plans and starts faster |
+| [SF3000](results/sf3000-hot/README.md) | 285.1 | 174.0 | **−39.0%** | −6.4% | Eight queries no longer read S3 again |
+| [SF10000](results/sf10000-hot/README.md) | 1,544.6 | 1,171.4 | **−24.2%** | −25.8% | Q18 and Q9 spill far less to disk |
 
-**Sampler.** A Latin hypercube with a fixed seed over the numeric knobs; categorical knobs
-are stratified so that each value appears equally often. A sample is one YAML: the
-cell's guide YAML with the sample's keys set.
+Each page has a plot of every query, the split of the time, and what the sampling showed.
 
-**Protocol.** The shared runner in [`../core/`](../core), with a `study.py` that maps a
-sample id to `config/samples/<id>.yaml`. Each sample runs cold and hot with 2
-iterations, as the guide does. Two additions come from the `ee5c1d40` variance study:
-- one unmeasured pass per dataset prefix before timing, because the first pass over a
-  prefix after it sits idle reads at about half rate;
-- NIC counters sampled at 1 Hz, to separate network from engine.
+1. **Each scale has its own limit, so each needs its own configuration.** At SF1000 every query's data
+   fits the cache, at SF3000 the size of the cache decides, and at SF10000 it is spilling.
+2. **A setting can help one scale and hurt another.** Host blocks of 4 MiB cost 8% at SF1000 and 37%
+   at SF3000, but save 7% at SF10000.
+3. **The footer cache and 96 DuckDB threads are in all three candidates.** They only shorten
+   planning. That matters most in short queries and in the first pass.
+4. **Not every query gains at SF10000.** Q2, Q11, Q16, Q21 and Q22 take 35 s longer together. At
+   SF1000 every query is faster, and at SF3000 none is more than 2% slower.
 
-**Outputs.** `config/samples/*.yaml`, `samples.csv` (sample id and knob values), the run
-records under `results/`, and a main-effects table per knob and cell.
+What each candidate changes; a dash means it keeps the published value:
 
-**Budget.** At SF1000 a sample takes about 30 minutes (cold 20, hot 10). 32 samples take
-about 16 GPU hours per scale factor.
+| Setting | SF1000 | SF3000 | SF10000 |
+| --- | ---: | ---: | ---: |
+| Pipeline threads | 4 → 8 | 4 → 8 | – |
+| Scan-manager threads | 8 → 18 | – | – |
+| Task-creator threads | 2 → 4 | – | – |
+| Host memory | – | 200 → 224 GiB | – |
+| Cache starts evicting at | – | 80 → 95% | – |
+| Host memory spills from / to | – | 90 / 80 → 98 / 96% | – |
+| Prefetch reserve | – | 5 → 1% | – |
+| Host block | – | – | 1 → 4 MiB |
+| Cache eviction | – | – | `lru` → `idle` |
+| Hash partition | – | – | 2 → 8 GB |
+| Compress spilled batches from | – | – | 64 → 8 MiB |
+| Footer cache | off → on | off → on | off → on |
+| DuckDB threads | 24 → 96 | 24 → 96 | 24 → 96 |
 
-## Open questions
+## Open decisions
 
-- Which scale factors: SF1000 alone first, or SF1000 and SF10000.
-- Whether pinned joins the sampled profiles.
-- Whether 2 iterations are enough, given the ~3% drift between sessions.
+1. **Whether to adopt the candidates,** SF1000 hot first.
+2. **Whether to propose the engine patch.** At SF1000 hot, a local patch and a libcudf option bring
+   the candidate to 36.5 s, 21.3% below the published time. The patched engine has not run at the
+   other scales. [`LHS-V2.md`](LHS-V2.md) has the cause and the measurements.
+
+Not covered: the cold cells and the S3 network settings, which stayed at their published values.
+
+## How it was measured
+
+One process per query. Its first pass reads everything from S3 with the machine's file caches
+dropped, and the passes after it are hot.
+
+| | SF1000 | SF3000 | SF10000 |
+| --- | ---: | ---: | ---: |
+| Settings sampled | 11 | 9 | 9 |
+| Configurations sampled | 18, each with 9 SQL variants | 18 | 12 |
+| Published configuration, repeated | 2 | 2 | 2 |
+| Order | one configuration after the other | one query after the other | one query after the other |
+| Sampling time | 5.7 h | 5.3 h | 13.2 h |
+| Confirming the published configuration, runs × hot passes | 2 × 3 | 2 × 2 | 2 × 1 |
+| Confirming the candidate, runs × hot passes | 1 × 3 | 2 × 2 | 2 × 1 |
+
+- **At SF3000 and SF10000, all configurations of a query run back to back** in random order. The
+  speed of S3 drifts over hours, and this way they meet about the same speed.
+- **The published configuration runs first and last,** which shows any drift that is left.
+- **An effect is net of the other settings** and has a 95% interval. It counts only if the interval
+  excludes zero.
+- **A pass counts** if the query ran on the GPU and its answer matches the published
+  configuration's. Rows that tie may differ.
+- **Time limits:** at SF3000 and SF10000, twice the published time and at least 60 s. A pass that
+  reaches its limit is recorded.
+
+## Folders
+
+| Path | Contents |
+| --- | --- |
+| [`results/sf1000-hot/`](results/sf1000-hot), [`sf3000-hot/`](results/sf3000-hot), [`sf10000-hot/`](results/sf10000-hot) | One cell each: its page, `candidate.yaml` and `candidate.sql`, `passes.csv` (sampling), `confirm.csv` (full runs), `effects.csv` and the figures |
+| [`results/ktls-lhs-v2/`](results/ktls-lhs-v2) | The final result: one configuration per scale, every pass and query, and the run manifest. It needs no other folder |
+| [`results/probes/`](results/probes) | The single-query probes behind [`LHS-V2.md`](LHS-V2.md) |
+| [`samples/<cell>/`](samples) | The configurations of each cell and the order they ran in |
+| [`cells.py`](cells.py) | The cells: published YAML, settings, values, and the follow-up runs. A new cell starts here |
+| [`sampler.py`](sampler.py) → [`run.py`](run.py) → [`breakdown.py`](breakdown.py) → [`analyze.py`](analyze.py) | Draw the samples, run them, split each pass into its parts, fit the effects and draw the figures |
+| [`counters.py`](counters.py), [`plots.py`](plots.py) | Network, disk, memory and GPU once a second; the drawing code |
+
+## Run a cell
+
+The engine is the shared pin, built as in the [benchmark guide](../README.md#run-a-cell). From the
+repository root:
+
+```bash
+study=bench/g7e-6b81163/1_lhs_config_sampling
+pixi run python $study/run.py --cell sf10000-hot \
+  --source-dir /mnt/sirius-data/worktrees/pin-6b81163-main-20261221 \
+  --input s3://YOUR_SAME_REGION_BUCKET/datasets/tpch_sf10000_regenerated/ \
+  --output /path/to/new-run
+python3 $study/breakdown.py /path/to/new-run --cell sf10000-hot
+python3 $study/analyze.py --cell sf10000-hot
+```
+
+`--cell sf10000-hot/confirm` runs the published configuration and the candidate twice each; SF1000
+and SF3000 have the same cell. An interrupted run resumes where it stopped. The tests need no GPU:
+`python3 $study/test_sampling.py`.

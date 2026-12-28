@@ -1,0 +1,11 @@
+run,pass,role,sql
+lru,1,fill,q01
+lru,2,score,q01
+idle,1,fill,q01
+idle,2,score,q01
+idle-8-threads,1,fill,q01
+idle-8-threads,2,score,q01
+idle-merge-2gb,1,fill,q01
+idle-merge-2gb,2,score,q01
+idle-block-1mib,1,fill,q01
+idle-block-1mib,2,score,q01

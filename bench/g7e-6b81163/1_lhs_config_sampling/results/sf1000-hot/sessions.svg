@@ -1,0 +1,288 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="696" viewBox="0 0 1100 696" font-family="system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+<style>.surface{fill:#ffffff}.ring{stroke:#ffffff}.ink{fill:#191919}.muted{fill:#666666}.tick{fill:#262626}.spine{stroke:#262626}.axis{stroke:#c2c2c2}.fill-cold{fill:#257de0}.line-cold{stroke:#257de0}.fill-hot{fill:#f47230}.line-hot{stroke:#f47230}.fill-key{fill:#666666}.line-key{stroke:#666666}@media (prefers-color-scheme: dark){.surface{fill:#191919}.ring{stroke:#191919}.ink{fill:#efefef}.muted{fill:#9c9c9c}.tick{fill:#d0d0d0}.spine{stroke:#d0d0d0}.axis{stroke:#474747}.fill-cold{fill:#338ced}.line-cold{stroke:#338ced}.fill-hot{fill:#e76624}.line-hot{stroke:#e76624}.fill-key{fill:#9c9c9c}.line-key{stroke:#9c9c9c}}</style>
+<rect class="surface" width="1100" height="696" rx="6"/>
+<text x="20.0" y="32.0" class="ink" font-size="19" text-anchor="start" font-weight="600">SF1000 hot: how fast could each session be?</text>
+<text x="20.0" y="56.0" class="muted" font-size="14" text-anchor="start">Q1–Q22 time per session. Cherry-picked takes each query's fastest SQL config; that includes 2–3 points of luck.</text>
+<path d="M27 91l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="40.0" y="98.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">cherry-picked best</text>
+<circle cx="207.20000000000002" cy="98" r="5" class="fill-hot"/>
+<text x="221.2" y="98.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">published SQL</text>
+<circle cx="351.4" cy="98" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<text x="365.4" y="98.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">each other SQL config</text>
+<line x1="382.0" y1="136" x2="382.0" y2="630" class="line-key" stroke-width="1.25"/>
+<text x="388.0" y="132.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">default 46.7 s</text>
+<text x="900.0" y="132.0" class="muted" font-size="14" text-anchor="start" dy="0.35em">cherry-picked vs default</text>
+<text x="154.0" y="158.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s09</text>
+<circle cx="316.1" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="259.4" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="298.6" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="305.6" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="308.4" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="288.7" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="292.4" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="296.7" cy="158" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="281.8" cy="158" r="5" class="fill-hot"/>
+<path d="M198.9 151l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="158.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">43.5 s   −6.8%</text>
+<text x="154.0" y="182.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s18</text>
+<circle cx="403.8" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="337.6" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="387.7" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="324.2" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="354.0" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="383.6" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="389.2" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="373.9" cy="182" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="349.9" cy="182" r="5" class="fill-hot"/>
+<path d="M253.8 175l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="182.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">44.5 s   −4.8%</text>
+<text x="154.0" y="206.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s05</text>
+<circle cx="364.5" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="390.7" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="335.9" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="392.9" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="399.3" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="350.3" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="383.1" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="364.1" cy="206" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="338.4" cy="206" r="5" class="fill-hot"/>
+<path d="M255.9 199l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="206.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">44.5 s   −4.7%</text>
+<text x="154.0" y="230.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">default (first)</text>
+<circle cx="361.0" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="396.2" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="406.7" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="367.5" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="392.1" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="386.3" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="379.7" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="398.5" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="405.9" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="455.5" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="365.1" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="398.7" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="415.9" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="346.3" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="409.5" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="369.3" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="375.2" cy="230" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="381.6" cy="230" r="5" class="fill-hot"/>
+<path d="M278.0 223l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="230.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">44.9 s   −3.9%</text>
+<text x="154.0" y="254.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">default (last)</text>
+<circle cx="397.7" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="388.7" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="388.9" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="442.7" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="373.6" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="400.0" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="381.7" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="337.5" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="379.0" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="397.8" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="368.1" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="417.5" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="389.1" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="392.4" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="345.8" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="360.6" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="399.3" cy="254" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="382.5" cy="254" r="5" class="fill-hot"/>
+<path d="M281.2 247l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="254.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">44.9 s   −3.8%</text>
+<text x="154.0" y="278.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s03</text>
+<circle cx="416.8" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="421.0" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="378.3" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="443.2" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="397.1" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="406.3" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="365.7" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="395.2" cy="278" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="427.9" cy="278" r="5" class="fill-hot"/>
+<path d="M300.5 271l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="278.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">45.3 s   −3.0%</text>
+<text x="154.0" y="302.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s10</text>
+<circle cx="398.0" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="394.5" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="369.1" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="419.1" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="417.8" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="381.2" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="393.4" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="362.2" cy="302" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="385.7" cy="302" r="5" class="fill-hot"/>
+<path d="M310.0 295l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="302.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">45.4 s   −2.7%</text>
+<text x="154.0" y="326.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s08</text>
+<circle cx="419.1" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="420.2" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="373.1" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="403.1" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="392.8" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="405.0" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="395.1" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="415.5" cy="326" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="394.7" cy="326" r="5" class="fill-hot"/>
+<path d="M321.2 319l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="326.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">45.6 s   −2.3%</text>
+<text x="154.0" y="350.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s17</text>
+<circle cx="460.9" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="456.4" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="464.6" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="480.2" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="419.4" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="512.3" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="445.9" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="475.5" cy="350" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="419.4" cy="350" r="5" class="fill-hot"/>
+<path d="M339.4 343l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="350.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">45.9 s   −1.6%</text>
+<text x="154.0" y="374.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s13</text>
+<circle cx="428.5" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="498.7" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="493.6" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="478.9" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="487.8" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="468.3" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="457.7" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="479.7" cy="374" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="461.8" cy="374" r="5" class="fill-hot"/>
+<path d="M352.2 367l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="374.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">46.2 s   −1.1%</text>
+<text x="154.0" y="398.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s04</text>
+<circle cx="428.4" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="456.3" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="422.3" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="453.6" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="421.9" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="431.0" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="445.5" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="457.8" cy="398" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="425.3" cy="398" r="5" class="fill-hot"/>
+<path d="M352.6 391l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="398.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">46.2 s   −1.1%</text>
+<text x="154.0" y="422.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s06</text>
+<circle cx="456.7" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="406.8" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="453.0" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="466.2" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="468.9" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="452.5" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="450.2" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="419.7" cy="422" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="421.4" cy="422" r="5" class="fill-hot"/>
+<path d="M362.9 415l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="422.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">46.4 s   −0.7%</text>
+<text x="154.0" y="446.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s01</text>
+<circle cx="462.3" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="447.5" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="493.5" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="490.4" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="480.9" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="440.9" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="485.5" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="448.4" cy="446" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="462.5" cy="446" r="5" class="fill-hot"/>
+<path d="M381.5 439l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="446.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">46.7 s   +0.0%</text>
+<text x="154.0" y="470.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s16</text>
+<circle cx="497.6" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="452.4" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="491.5" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="457.5" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="485.9" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="433.3" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="469.7" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="460.8" cy="470" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="444.5" cy="470" r="5" class="fill-hot"/>
+<path d="M391.6 463l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="470.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">46.9 s   +0.4%</text>
+<text x="154.0" y="494.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s02</text>
+<circle cx="511.9" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="520.3" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="537.5" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="541.4" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="521.0" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="509.8" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="530.8" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="502.5" cy="494" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="503.4" cy="494" r="5" class="fill-hot"/>
+<path d="M417.3 487l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="494.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">47.3 s   +1.3%</text>
+<text x="154.0" y="518.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s15</text>
+<circle cx="527.7" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="584.2" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="574.0" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="577.1" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="545.9" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="552.2" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="517.2" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="569.4" cy="518" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="560.4" cy="518" r="5" class="fill-hot"/>
+<path d="M456.6 511l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="518.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">48.0 s   +2.8%</text>
+<text x="154.0" y="542.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s12</text>
+<circle cx="611.4" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="577.5" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="573.7" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="573.1" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="598.2" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="591.8" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="561.6" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="561.5" cy="542" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="559.6" cy="542" r="5" class="fill-hot"/>
+<path d="M476.6 535l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="542.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">48.3 s   +3.5%</text>
+<text x="154.0" y="566.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s14</text>
+<circle cx="609.2" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="669.1" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="619.3" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="629.3" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="605.2" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="605.8" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="578.8" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="593.4" cy="566" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="574.5" cy="566" r="5" class="fill-hot"/>
+<path d="M501.6 559l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="566.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">48.8 s   +4.5%</text>
+<text x="154.0" y="590.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s11</text>
+<circle cx="564.4" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="632.2" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="616.9" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="552.3" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="583.0" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="572.3" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="578.3" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="593.2" cy="590" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="553.1" cy="590" r="5" class="fill-hot"/>
+<path d="M503.7 583l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="590.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">48.8 s   +4.5%</text>
+<text x="154.0" y="614.0" class="ink" font-size="14" text-anchor="end" dy="0.35em">s07</text>
+<circle cx="748.6" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="728.7" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="709.7" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="810.1" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="656.6" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="647.4" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="647.0" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="626.3" cy="614" r="3.5" class="line-key" fill="none" stroke-width="1.25"/>
+<circle cx="723.1" cy="614" r="5" class="fill-hot"/>
+<path d="M545.8 607l7 7l-7 7l-7-7z" class="fill-cold"/>
+<text x="900.0" y="614.0" class="ink" font-size="14" text-anchor="start" dy="0.35em">49.5 s   +6.1%</text>
+<text x="170.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">43</text>
+<text x="227.5" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">44</text>
+<text x="285.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">45</text>
+<text x="342.5" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">46</text>
+<text x="400.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">47</text>
+<text x="457.5" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">48</text>
+<text x="515.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">49</text>
+<text x="572.5" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">50</text>
+<text x="630.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">51</text>
+<text x="687.5" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">52</text>
+<text x="745.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">53</text>
+<text x="802.5" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">54</text>
+<text x="860.0" y="658.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">55</text>
+<path d="M170.0 638H860.0M170.0 638v6M227.5 638v6M285.0 638v6M342.5 638v6M400.0 638v6M457.5 638v6M515.0 638v6M572.5 638v6M630.0 638v6M687.5 638v6M745.0 638v6M802.5 638v6M860.0 638v6" class="spine" fill="none" stroke-width="1.25"/>
+<text x="515.0" y="680.0" class="tick" font-size="14" text-anchor="middle" dy="0.35em">Seconds</text>
+</svg>
