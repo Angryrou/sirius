@@ -67,5 +67,5 @@ with the same answers.
 - **"Cache starts evicting at" changes three keys together.** Spilling must start above the cache's
   limit, or a full cache would push query data to disk.
 
-[`passes.csv`](passes.csv) has every pass, with the time split into planning, setup, scans, other
+[`sampling.csv`](sampling.csv) has every sampled pass, with the time split into planning, setup, scans, other
 tasks and idle, and the bytes read from S3 and spilled.

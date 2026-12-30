@@ -1,12 +1,12 @@
 # LHS v2: sample where the gap is
 
-**Status, 2026-12-28: complete for the hot cells. [`results/ktls-lhs-v2/`](results/ktls-lhs-v2/README.md)
-has the final timings and [`README.md`](README.md) the findings of every scale.** SF3000 hot and
+**Status, 2026-12-28: complete for the hot cells. [The final page](README.md)
+has the timings and [the overview](../../README.md) the findings of every scale.** SF3000 hot and
 SF10000 hot were parts B and C. S3 tuning (part A) is on hold, because S3 speed is unstable.
 Whether to sample SF1000 hot again on a patched engine (part D) is open. The probes below are done,
 including a run on a locally patched engine. Part of #3054.
 
-[Version 1](results/sf1000-hot/README.md) sampled 11 settings at SF1000 hot and found 3.7%. This
+[Version 1](sf1000-hot/README.md) sampled 11 settings at SF1000 hot and found 3.7%. This
 plan starts from the hardware instead: measure what the machine can do, see how far each cell is
 from it, and sample only the settings that act on that gap.
 
@@ -30,7 +30,7 @@ What the hardware delivers without the engine:
 | Host memory, reading | 205 GB/s |
 | Local disk, read / write | 3.6 / 1.8 GB/s |
 
-What each cell needs from its busiest path ([`gaps.csv`](results/probes/gaps.csv), December 21 runs;
+What each cell needs from its busiest path ([`gaps.csv`](probes/gaps.csv), December 21 runs;
 cold times are the mean of all iterations):
 
 | Cell | Q1–Q22 (s) | Data over that path | Time at the limit (s) | What the engine reaches | Planning and setup (s) |
@@ -58,7 +58,7 @@ at SF3000 cold) nor GPU memory (21% busy at SF1000 hot) is a limit.
 
 **All 22 queries, 2026-12-25, on a patched engine.** Two rounds, the second in reverse order. Each
 time is the sum of the per-query medians of three passes, and all 880 answers match
-([`confirm.csv`](results/sf1000-hot/confirm.csv), test 2):
+([`confirm.csv`](sf1000-hot/confirm.csv), test 2):
 
 | Engine | Configuration | Round 1 (s) | Round 2 (s) | Change | GPU busy |
 | --- | --- | ---: | ---: | ---: | ---: |
@@ -80,7 +80,7 @@ time is the sum of the per-query medians of three passes, and all 880 answers ma
 **Which part does what,** on five queries:
 
 Q1, Q6, Q9, Q14 and Q21, median of three passes. Answers matched in every pass
-([`probes.csv`](results/probes/probes.csv)).
+([`probes.csv`](probes/probes.csv)).
 
 | Change | Five-query sum | Rounds |
 | --- | ---: | ---: |
@@ -142,11 +142,11 @@ The first value is the published one.
 | `SET parquet_metadata_cache` | false, true | planning time |
 
 **B. SF3000 hot: keep the data in the cache. Done:** 285.1 → 174.0 s, with
-[a larger cache](results/sf3000-hot/README.md). It ran on all 22 queries, not only on the 12 that
+[a larger cache](sf3000-hot/README.md). It ran on all 22 queries, not only on the 12 that
 read S3 again.
 
 **C. SF10000: spill less. Done:** 1,544.6 → 1,171.4 s, with
-[larger partitions, compressed spills, `idle` eviction and 4 MiB blocks](results/sf10000-hot/README.md).
+[larger partitions, compressed spills, `idle` eviction and 4 MiB blocks](sf10000-hot/README.md).
 It ran on all 22 queries, first pass and hot.
 
 **D. SF1000 hot, on the patched engine.** Thread counts, scan batch, block size and copy
@@ -186,7 +186,7 @@ counters show 34–68%.
 ## How it runs
 
 Parts B and C ran query by query, with all configurations of a query back to back
-([method](README.md#how-it-was-measured)). Part A should do the same, because S3 speed drifts by up
+([method](../../README.md#how-it-was-measured)). Part A should do the same, because S3 speed drifts by up
 to 35% between passes. Part D can keep v1's order, because SF1000 hot does not read S3.
 
 ## Decided so far

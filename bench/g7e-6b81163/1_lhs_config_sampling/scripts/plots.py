@@ -7,12 +7,12 @@ effects()    what each sampled value does
 sessions()   what per-query SQL adds to each session configuration (LHS v3)
 They follow the viewer's light or dark colour scheme and show values on hover.
 """
-from pathlib import Path
 import sys
 from xml.sax.saxutils import escape
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "0_reproduce_20261216_guide_13470d33/scripts"))
+from settings import STUDY
+
+sys.path.insert(0, str(STUDY / "scripts"))
 from plot_sf_results import DY, FONT, ROLES, text  # noqa: E402
 
 WIDTH, MARGIN = 1100, 20

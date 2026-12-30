@@ -2,13 +2,16 @@
 """CPU-only checks of the samples, the YAML and SQL made from them, and the driver's
 handling of failed passes."""
 from collections import Counter
+from contextlib import redirect_stdout
 import csv
 import hashlib
+from io import StringIO
 from itertools import combinations, product
 import json
 import math
 import os
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 import tempfile
@@ -20,9 +23,15 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
-import menu  # noqa: E402
+import analyze_v2  # noqa: E402
+import analyze_v3  # noqa: E402
 import run  # noqa: E402
-from cells import CELLS, FOLLOW_UPS, MENUS  # noqa: E402
+from cells import CELLS  # noqa: E402
+from lhs_v2 import FOLLOW_UPS, SAMPLING  # noqa: E402
+from lhs_v3 import MENUS, PICKED  # noqa: E402
+from settings import ROOT  # noqa: E402
+
+SAMPLES = ROOT / "samples"
 
 
 class Samples(unittest.TestCase):
@@ -35,14 +44,14 @@ class Samples(unittest.TestCase):
             )
             written = sorted(p.relative_to(folder) for p in Path(folder).rglob("*.csv"))
             kept = sorted(
-                p.relative_to(HERE / "samples")
-                for p in (HERE / "samples").rglob("*.csv")
-                if p.name != "picks.csv"  # menu.py writes these from the results
+                p.relative_to(SAMPLES)
+                for p in (SAMPLES).rglob("*.csv")
+                if p.name != "picks.csv"  # analyze_v3.py writes these from the results
             )
             self.assertEqual(written, kept)
             for path in kept:
                 self.assertEqual(
-                    (HERE / "samples" / path).read_text(),
+                    (SAMPLES / path).read_text(),
                     (Path(folder) / path).read_text(),
                     path,
                 )
@@ -68,7 +77,9 @@ class Samples(unittest.TestCase):
 
     def test_a_follow_up_changes_only_the_settings_it_names(self):
         for name, (runs, _) in FOLLOW_UPS.items():
-            published = run.read(name.split("/")[0], "sessions.csv")[0]
+            published = run.read(name.rsplit("/", 1)[0] + "/sampling", "sessions.csv")[
+                0
+            ]
             for row in run.read(name, "sessions.csv"):
                 changes = runs[row.pop("run")]
                 for key, value in row.items():
@@ -84,7 +95,7 @@ class Samples(unittest.TestCase):
 
 class Menus(unittest.TestCase):
     def test_every_session_tries_the_same_sql(self):
-        for name in MENUS:
+        for name in [f"lhs-v3/{scale}/sampling" for scale in MENUS]:
             sql = [r["sql"] for r in run.read(name, "sql.csv")]
             for session in run.read(name, "sessions.csv"):
                 scored = Counter(
@@ -110,21 +121,21 @@ class Menus(unittest.TestCase):
             for s, a, x in rows
             if q != 21 or a + x in ("ax", "by")  # too few to tell the settings apart
         ]
-        found = menu.effects(passes, sql, [("one", "b"), ("two", "y")])
+        found = analyze_v3.effects(passes, sql, [("one", "b"), ("two", "y")])
         self.assertAlmostEqual(math.exp(found[1]["one", "b"][0]), 0.5)
         self.assertAlmostEqual(math.exp(found[1]["two", "y"][0]), 1.5)
         self.assertEqual(found[21], {})
 
     def test_no_query_skips_the_sessions_own_sql(self):
-        for name in MENUS:
+        for name in [f"lhs-v3/{scale}/sampling" for scale in MENUS]:
             own = next(r for r in run.read(name, "sql.csv") if r["sql"] == "q00")
             for query in range(1, 23):
                 self.assertTrue(CELLS[name].runs(query, own))
 
     def test_picks_run_with_their_own_sql(self):
-        for name in [f"{m}-confirm" for m in MENUS if f"{m}-confirm" in CELLS]:
+        for name in [f"lhs-v3/{scale}/confirm" for scale in PICKED]:
             sql = {r.pop("sql"): r for r in run.read(name, "sql.csv")}
-            picks = run.read(CELLS[name].picks, "picks.csv")
+            picks = run.read(name, "picks.csv")
             for row in run.read(name, "schedule.csv"):
                 mine = {k: str(v[0]) for k, v in CELLS[name].sql.items()}
                 for p in picks:
@@ -155,7 +166,7 @@ class Settings(unittest.TestCase):
         return doc, published
 
     def test_sf1000_control_is_the_published_yaml(self):
-        doc, published = self.control("sf1000-hot")
+        doc, published = self.control("lhs-v2/sf1000-hot/sampling")
         self.assertEqual(
             doc.pop("operator_params"),
             {
@@ -171,9 +182,9 @@ class Settings(unittest.TestCase):
         self.assertEqual(doc, published)
 
     def test_larger_controls_are_the_published_yaml(self):
-        for name in ("sf3000-hot", "sf10000-hot"):
+        for name in ("lhs-v2/sf3000-hot/sampling", "lhs-v2/sf10000-hot/sampling"):
             doc, published = self.control(name)
-            if name == "sf10000-hot":  # sampled from the engine's default
+            if "sf10000" in name:  # sampled from the engine's default
                 self.assertEqual(
                     doc["compression"].pop("spill_min_batch_bytes"), "64Mi"
                 )
@@ -181,7 +192,7 @@ class Settings(unittest.TestCase):
 
     def test_published_sql_uses_the_derived_sizes(self):
         self.assertEqual(
-            run.statements(run.read("sf1000-hot", "sql.csv")[0])[1:],
+            run.statements(run.read("lhs-v2/sf1000-hot/sampling", "sql.csv")[0])[1:],
             [
                 "SET hash_partition_bytes = 2421926461",
                 "SET max_build_hash_table_bytes = 19375411688",
@@ -190,7 +201,7 @@ class Settings(unittest.TestCase):
         )
 
     def test_startup_memory_does_not_follow_the_block_size(self):
-        for name in ("sf3000-hot", "sf10000-hot"):
+        for name in ("lhs-v2/sf3000-hot/sampling", "lhs-v2/sf10000-hot/sampling"):
             for row in run.read(name, "sessions.csv"):
                 doc = yaml.safe_load(run.config(CELLS[name], row))["sirius"]
                 host = doc["memory"]["host"]
@@ -206,10 +217,48 @@ class Settings(unittest.TestCase):
                 self.assertGreaterEqual(allowed[query, "score"], 60)
 
 
+class Analyses(unittest.TestCase):
+    """The published tables and figures are what the analyses make of the passes."""
+
+    def rebuild(self, module, version, analyze):
+        with tempfile.TemporaryDirectory() as folder:
+            kept, made = ROOT / f"results/ktls-{version}", Path(folder)
+            shutil.copytree(kept, made, dirs_exist_ok=True)
+            before = {p: p.stat().st_mtime_ns for p in made.rglob("*.*")}
+            where = lambda name: made / name.split("/")[1]  # noqa: E731
+            with mock.patch.object(module, "results", where), redirect_stdout(
+                StringIO()
+            ):
+                analyze(made)
+            written = [p for p in before if p.stat().st_mtime_ns != before[p]]
+            for path in written:
+                same = (kept / path.relative_to(made)).read_bytes()
+                self.assertEqual(path.read_bytes(), same, path.name)
+            self.assertEqual(len(before), len(list(made.rglob("*.*"))))
+            return len(written)
+
+    def test_lhs_v2(self):
+        def analyze(made):
+            for scale in SAMPLING:
+                analyze_v2.analyze(scale)
+
+        self.assertEqual(self.rebuild(analyze_v2, "lhs-v2", analyze), 16)
+
+    def test_lhs_v3(self):
+        def analyze(made):
+            for scale in MENUS:
+                with mock.patch.object(sys, "argv", ["", "--scale", scale]):
+                    analyze_v3.main()
+            with mock.patch.object(analyze_v3, "OUT", made):
+                analyze_v3.figure()
+
+        self.assertEqual(self.rebuild(analyze_v3, "lhs-v3", analyze), 7)
+
+
 class Published(unittest.TestCase):
     """results/ktls-lhs-v2 agrees with itself and with the confirmation cells."""
 
-    folder = HERE / "results/ktls-lhs-v2"
+    folder = ROOT / "results/ktls-lhs-v2"
 
     def rows(self, name):
         with (self.folder / name).open() as stream:
@@ -238,7 +287,7 @@ class Published(unittest.TestCase):
             ):
                 data = (self.folder / file).read_bytes()
                 self.assertEqual(hashlib.sha256(data).hexdigest(), digest)
-            name = f"sf{row['scale_factor']}-hot/confirm"
+            name = f"lhs-v2/sf{row['scale_factor']}-hot/confirm"
             candidate = run.read(name, "sessions.csv")[1]
             self.assertEqual(
                 yaml.safe_load(run.config(CELLS[name], candidate)),

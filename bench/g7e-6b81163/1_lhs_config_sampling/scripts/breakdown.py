@@ -1,13 +1,13 @@
 #!/usr/bin/env python3
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""Turn a finished run into results/CELL/passes.csv: one row per pass, with where its
-time went and what it moved.
+"""Turn a finished run into a table of its passes: where each one's time went and what it
+moved.
 
-    python3 bench/g7e-6b81163/1_lhs_config_sampling/breakdown.py RUN --cell sf3000-hot
+    python3 bench/g7e-6b81163/1_lhs_config_sampling/scripts/breakdown.py RUN --cell lhs-v2/sf3000-hot/sampling
 
-A follow-up run such as sf3000-hot/confirm goes to results/sf3000-hot/confirm.csv, with the
-round and the configuration of each pass, and the runs of LHS v3 to results/ktls-lhs-v3/. More
-than one RUN of the same cell are its rounds. The seconds of a pass are split in order:
+The table of lhs-v2/sf3000-hot/confirm is results/ktls-lhs-v2/sf3000-hot/confirm.csv. Follow-up
+runs also have the round of each pass, and those of LHS v2 its configuration. More than one
+RUN of the same cell are its rounds. The seconds of a pass are split in order:
 planning (until the engine starts), setup (until the first task), scan (at least one scan
 task running), other tasks only, and idle
 (no task running, including the time to return the answer). The task times come from the
@@ -26,10 +26,10 @@ import re
 from statistics import mean
 import sys
 
-from cells import CELLS
+from cells import CELLS, results
+from settings import ROOT
 
-HERE = Path(__file__).resolve().parent
-sys.path.insert(0, str(HERE.parent / "core"))
+sys.path.insert(0, str(ROOT.parent / "core"))
 from collect import answer  # noqa: E402
 
 # Queries that cut a sorted list, and may keep any of the rows tied at the cut: the
@@ -168,7 +168,7 @@ def worker(folder):
 
 
 def follow_up(row):
-    """A row of a follow-up run. Pass 0 reads everything from S3; the others are hot."""
+    """A row of a follow-up run of LHS v2. Pass 0 reads everything from S3; the others are hot."""
     names = {"control-start": "published", "control-end": "published"}
     names.update({"candidate-1": "candidate", "candidate-2": "candidate"})
     return {
@@ -245,15 +245,12 @@ def main():
         rows.append(
             {k: round(v, 3) if isinstance(v, float) else v for k, v in row.items()}
         )
-    target, columns = HERE / "results" / args.cell / "passes.csv", COLUMNS
-    base, _, kind = args.cell.partition("/")
-    if kind.startswith("v3"):
-        kind = "confirm" if kind.endswith("confirm") else "sampling"
-        columns = ["round", *COLUMNS] if kind == "confirm" else COLUMNS
-        target = HERE / f"results/ktls-lhs-v3/{base.split('-')[0]}-{kind}.csv"
-    elif CELLS[args.cell].follow_up:
-        target, columns = target.parent.with_suffix(".csv"), FOLLOW_UP
-        rows = [follow_up(row) for row in rows]
+    version, _, step = args.cell.split("/")
+    target, columns = results(args.cell) / f"{step}.csv", COLUMNS
+    if step != "sampling" and version == "lhs-v2":
+        columns, rows = FOLLOW_UP, [follow_up(row) for row in rows]
+    elif step != "sampling":
+        columns = ["round", *COLUMNS]
     target.parent.mkdir(parents=True, exist_ok=True)
     with target.open("w", newline="") as stream:
         writer = csv.DictWriter(stream, columns, "", "ignore", lineterminator="\n")

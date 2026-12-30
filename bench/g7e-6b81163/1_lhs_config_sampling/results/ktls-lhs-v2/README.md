@@ -30,4 +30,4 @@ SF1000 ran on December 25, SF3000 on December 27 and SF10000 on December 28. The
 
 The manifest records the engine and harness revisions, selected pass, config and session hashes, dataset fingerprints and the checksums of the locally retained logs and Quent archives. All 10,683 archived files were checked before publication. In the CSVs, `candidate` is the tuned configuration and `published` is London's preset.
 
-How the configurations were found: [SF1000](../sf1000-hot/README.md), [SF3000](../sf3000-hot/README.md) and [SF10000](../sf10000-hot/README.md).
+How the configurations were found: [SF1000](sf1000-hot/README.md), [SF3000](sf3000-hot/README.md) and [SF10000](sf10000-hot/README.md). [`DESIGN.md`](DESIGN.md) has the measurements that chose the settings to sample.

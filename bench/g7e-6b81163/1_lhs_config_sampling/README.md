@@ -18,9 +18,9 @@ lists single passes, so its numbers differ a little. No candidate needs an engin
 
 | Scale | Published | Candidate | Hot | First pass, from S3 | Where the gain comes from |
 | --- | ---: | ---: | ---: | ---: | --- |
-| [SF1000](results/sf1000-hot/README.md) | 46.4 | 43.1 | **−7.1%** | not compared | Every query plans and starts faster |
-| [SF3000](results/sf3000-hot/README.md) | 285.1 | 174.0 | **−39.0%** | −6.4% | Eight queries no longer read S3 again |
-| [SF10000](results/sf10000-hot/README.md) | 1,544.6 | 1,171.4 | **−24.2%** | −25.8% | Q18 and Q9 spill far less to disk |
+| [SF1000](results/ktls-lhs-v2/sf1000-hot/README.md) | 46.4 | 43.1 | **−7.1%** | not compared | Every query plans and starts faster |
+| [SF3000](results/ktls-lhs-v2/sf3000-hot/README.md) | 285.1 | 174.0 | **−39.0%** | −6.4% | Eight queries no longer read S3 again |
+| [SF10000](results/ktls-lhs-v2/sf10000-hot/README.md) | 1,544.6 | 1,171.4 | **−24.2%** | −25.8% | Q18 and Q9 spill far less to disk |
 
 Each page has a plot of every query, the split of the time, and what the sampling showed.
 
@@ -56,7 +56,7 @@ What each candidate changes; a dash means it keeps the published value:
 1. **Whether to adopt the candidates,** SF1000 hot first.
 2. **Whether to propose the engine patch.** At SF1000 hot, a local patch and a libcudf option bring
    the candidate to 36.5 s, 21.3% below the published time. The patched engine has not run at the
-   other scales. [`LHS-V2.md`](LHS-V2.md) has the cause and the measurements.
+   other scales. [`DESIGN.md`](results/ktls-lhs-v2/DESIGN.md) has the cause and the measurements.
 
 Not covered: the cold cells and the S3 network settings, which stayed at their published values.
 
@@ -87,35 +87,55 @@ dropped, and the passes after it are hot.
 
 ## Folders
 
+`samples/` holds what to run and `results/` what came out. Both are sorted by study version, then
+scale, then step:
+
+```text
+samples/lhs-v2/sf10000-hot/   sampling/  finalists/  confirm/
+samples/lhs-v3/sf10000-hot/   sampling/  confirm/
+results/ktls-lhs-v2/          README.md  configs/  sf1000-hot/  sf3000-hot/  sf10000-hot/  probes/
+results/ktls-lhs-v3/          README.md  configs/  sf1000-hot/  sf3000-hot/  sf10000-hot/
+scripts/
+```
+
 | Path | Contents |
 | --- | --- |
-| [`results/sf1000-hot/`](results/sf1000-hot), [`sf3000-hot/`](results/sf3000-hot), [`sf10000-hot/`](results/sf10000-hot) | One cell each: its page, `candidate.yaml` and `candidate.sql`, `passes.csv` (sampling), `confirm.csv` (full runs), `effects.csv` and the figures |
-| [`results/ktls-lhs-v2/`](results/ktls-lhs-v2) | The final result: one configuration per scale, every pass and query, and the run manifest. It needs no other folder |
-| [`results/ktls-lhs-v3/`](results/ktls-lhs-v3) | Many SQL configurations inside the best sessions of v2, and the real run of the best possible session |
-| [`results/probes/`](results/probes) | The single-query probes behind [`LHS-V2.md`](LHS-V2.md) |
-| [`samples/<cell>/`](samples) | The configurations of each cell and the order they ran in |
-| [`cells.py`](cells.py) | The cells: published YAML, settings, values, and the follow-up runs. A new cell starts here |
-| [`sampler.py`](sampler.py) → [`run.py`](run.py) → [`breakdown.py`](breakdown.py) → [`analyze.py`](analyze.py) | Draw the samples, run them, split each pass into its parts, fit the effects and draw the figures |
-| [`menu.py`](menu.py) | LHS v3: what each SQL setting does to each query, and the SQL to confirm |
-| [`counters.py`](counters.py), [`plots.py`](plots.py) | Network, disk, memory and GPU once a second; the drawing code |
+| [`results/ktls-lhs-v2/`](results/ktls-lhs-v2/README.md) | One configuration per scale: the final timings, every pass and query, and the run manifest |
+| `results/ktls-lhs-v2/sf<N>-hot/` | How each scale's configuration was found: its page, figures, `sampling.csv`, `effects.csv`, `confirm.csv`, `candidate.yaml` and `candidate.sql` |
+| [`results/ktls-lhs-v2/DESIGN.md`](results/ktls-lhs-v2/DESIGN.md) | Why these settings were sampled, with the single-query probes in `probes/` |
+| [`results/ktls-lhs-v3/`](results/ktls-lhs-v3/README.md) | Per-query SQL in the best sessions of v2: the timings, each query's SQL, and one folder of tables per scale |
+| [`samples/`](samples) | Per cell: the sessions (`sessions.csv`), the SQL settings (`sql.csv`) and the order they ran in |
+
+SF1000's sampling was version 1 of the study. Its result is part of LHS v2, so it is filed there.
+
+| Script | What it does |
+| --- | --- |
+| [`lhs_v2.py`](scripts/lhs_v2.py), [`lhs_v3.py`](scripts/lhs_v3.py) | The cells of each version: which settings and values to sample, and the follow-up runs. A new cell starts here |
+| [`settings.py`](scripts/settings.py), [`cells.py`](scripts/cells.py) | How each setting changes the YAML or the SQL; every cell by name |
+| [`sampler.py`](scripts/sampler.py) → [`run.py`](scripts/run.py) → [`breakdown.py`](scripts/breakdown.py) | Draw the samples, run them, split each pass into its parts |
+| [`analyze_v2.py`](scripts/analyze_v2.py), [`analyze_v3.py`](scripts/analyze_v3.py) | Fit the effects, draw the figures and, for v3, choose each query's SQL |
+| [`regression.py`](scripts/regression.py), [`plots.py`](scripts/plots.py), [`counters.py`](scripts/counters.py) | The fit; the drawing code; network, disk, memory and GPU once a second |
 
 ## Run a cell
 
-The engine is the shared pin, built as in the [benchmark guide](../README.md#run-a-cell). From the
-repository root:
+A cell is named `VERSION/SCALE/STEP`, like its folder in `samples/`. The engine is the shared pin,
+built as in the [benchmark guide](../README.md#run-a-cell). From the repository root:
 
 ```bash
 study=bench/g7e-6b81163/1_lhs_config_sampling
-pixi run python $study/run.py --cell sf10000-hot \
+pixi run python $study/scripts/run.py --cell lhs-v2/sf10000-hot/sampling \
   --source-dir /mnt/sirius-data/worktrees/pin-6b81163-main-20261221 \
   --input s3://YOUR_SAME_REGION_BUCKET/datasets/tpch_sf10000_regenerated/ \
   --output /path/to/new-run
-python3 $study/breakdown.py /path/to/new-run --cell sf10000-hot
-python3 $study/analyze.py --cell sf10000-hot
+python3 $study/scripts/breakdown.py /path/to/new-run --cell lhs-v2/sf10000-hot/sampling
+python3 $study/scripts/analyze_v2.py --scale sf10000-hot
 ```
 
-`--cell sf10000-hot/confirm` runs the published configuration and the candidate twice each; SF1000
-and SF3000 have the same cell. LHS v3 has two cells per scale: `sf3000-hot/v3` tries the SQL
-configurations, `menu.py --cell sf3000-hot/v3 --picks` chooses each query's SQL, `sampler.py` turns
-it into samples, and `sf3000-hot/v3-confirm` runs it. An interrupted run resumes where it stopped. The tests need no GPU:
-`python3 $study/test_sampling.py`.
+An interrupted run resumes where it stopped. The other steps run the same way:
+
+- **`lhs-v2/<scale>/confirm`** runs the published configuration and the candidate twice each.
+- **`lhs-v3/<scale>/sampling`** tries the SQL configurations. Afterwards
+  `analyze_v3.py --scale <scale> --picks` chooses each query's SQL, and `sampler.py` turns the
+  choice into the samples of `lhs-v3/<scale>/confirm`.
+
+The tests need no GPU: `python3 $study/scripts/test_sampling.py`.

@@ -22,7 +22,7 @@ nearly fixed time per query.
   4.4 s, and the time with no task running from 0.6 to 0.1 s. Scans stay at 34–35 s.
 - **Only the engine patch shortens the scans:** to 31.3 s, and to 27.8 s with libcudf's copy
   threshold. That configuration takes 36.5 s in total (−21.3%). It is a local build, and whether to
-  propose it is open ([details](../../LHS-V2.md#what-the-probes-showed-at-sf1000-hot)).
+  propose it is open ([details](../DESIGN.md#what-the-probes-showed-at-sf1000-hot)).
 
 [`confirm.csv`](confirm.csv) has both full runs behind these figures (December 25, three passes per
 query and round, all answers the same).
@@ -86,7 +86,7 @@ For each session, the fastest SQL configuration of every query, added up:
 ## Why SF1000 hot first
 
 - **It repeats.** The second hot iteration took 46.6, 46.7 and 47.1 s in three runs. SF1000
-  cold varies by up to 35% ([variance study](../../../0_reproduce_20261216_guide_13470d33/VARIANCE.md)).
+  cold varies by up to 35% ([variance study](../../../../0_reproduce_20261216_guide_13470d33/VARIANCE.md)).
 - **It barely touches S3**, so the S3 settings can stay fixed.
 - **It has room.** A table scan is running for 35 of its 48 s. With tables pinned in host
   memory, the same queries take 24 s.
@@ -167,7 +167,8 @@ Every pass sets all SQL settings, so nothing carries over from the pass before.
 | **Distinct configurations measured** | **180** |
 | Scored passes over Q1–Q22 | 198 |
 
-[`sampler.py`](../../sampler.py) writes them to [`samples/sf1000-hot/`](../../samples/sf1000-hot), with a fixed seed:
+[`sampler.py`](../../../scripts/sampler.py) writes them to
+[`samples/lhs-v2/sf1000-hot/sampling/`](../../../samples/lhs-v2/sf1000-hot/sampling), with a fixed seed:
 
 - **Session layer.** A Latin hypercube over the buckets. Each value of a three-bucket setting
   runs in 6 sessions and each value of a two-bucket setting in 9. Every pair of values from two
@@ -216,4 +217,4 @@ as a result, and the session goes on.
 - Q13 is the one query that triggers the spill monitor at SF1000 hot. It takes only 1.5 of the
   47 s, so the spill settings stay fixed here.
 - SF3000 and SF10000 need other settings than this candidate
-  ([overview](../../README.md#results)). Each scale gets its own configuration.
+  ([overview](../../../README.md#results)). Each scale gets its own configuration.

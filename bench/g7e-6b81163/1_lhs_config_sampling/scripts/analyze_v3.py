@@ -2,17 +2,18 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
 """LHS v3: what each SQL setting does to each query, and the best SQL for every query.
 
-    python3 bench/g7e-6b81163/1_lhs_config_sampling/menu.py --cell sf3000-hot/v3 [--picks]
-    python3 bench/g7e-6b81163/1_lhs_config_sampling/menu.py --figure
+    python3 bench/g7e-6b81163/1_lhs_config_sampling/scripts/analyze_v3.py --scale sf3000-hot [--picks]
+    python3 bench/g7e-6b81163/1_lhs_config_sampling/scripts/analyze_v3.py --figure
 
-Reads samples/CELL/sql.csv and results/ktls-lhs-v3/SF-sampling.csv, and writes there:
+Reads samples/lhs-v3/SCALE/sampling/ and results/ktls-lhs-v3/SCALE/sampling.csv, and
+writes beside the latter:
 
-    SF-effects.csv    per query and value, the change of the hot time in percent, net of the
-                      session and of the other settings, with its 95% interval
-    SF-sessions.csv   per session, the Q1-Q22 time with its own SQL, with the best single
-                      SQL configuration, and with the fastest one of every query
+    effects.csv    per query and value, the change of the hot time in percent, net of the
+                   session and of the other settings, with its 95% interval
+    sessions.csv   per session, the Q1-Q22 time with its own SQL, with the best single SQL
+                   configuration, and with the fastest one of every query
 
---picks also writes samples/CELL/picks.csv, the SQL settings to confirm. `fastest` takes
+--picks also writes samples/lhs-v3/SCALE/confirm/picks.csv, the SQL to confirm. `fastest` takes
 each query's fastest pass in the best session, luck included. `clear` changes a setting
 only where the gain, over all sessions, is at least 1.5 times its 95% half-width: about
 three standard errors, so that some 200 comparisons give about one false gain. Standard
@@ -23,15 +24,15 @@ library only.
 import argparse
 import csv
 import math
-from pathlib import Path
 from statistics import mean
 
-from analyze import fit
-from cells import CELLS, MENUS, PICKED
+from cells import CELLS, results, samples
+from lhs_v3 import MENUS, PICKED
 import plots
+from regression import fit
+from settings import ROOT
 
-HERE = Path(__file__).resolve().parent
-OUT = HERE / "results/ktls-lhs-v3"
+OUT = ROOT / "results/ktls-lhs-v3"
 QUERIES = range(1, 23)
 CLEAR = 1.5
 
@@ -83,7 +84,7 @@ def confirmed(scale):
     """The best sum of `fastest` against v2's configuration, in percent: the lower of the
     first two passes, each averaged over the rounds."""
     total = {}
-    for p in read(OUT / f"{scale}-confirm.csv"):
+    for p in read(OUT / scale / "confirm.csv"):
         if p["pass"] in ("1", "2"):
             passes = total.setdefault(p["run"], {"1": 0, "2": 0})
             passes[p["pass"]] += float(p["seconds"])
@@ -93,16 +94,16 @@ def confirmed(scale):
 
 def figure():
     groups = []
-    for cell, (best, *_) in PICKED.items():
-        scale, own = cell.split("-")[0], next(iter(CELLS[cell].follow_up))
+    for scale, (best, *_) in PICKED.items():
+        own = next(iter(CELLS[f"lhs-v3/{scale}/sampling"].follow_up))
         rows = []
-        for r in read(OUT / f"{scale}-sessions.csv"):
+        for r in read(OUT / scale / "sessions.csv"):
             keys = "own_sql_s best_single_sql_s fastest_per_query_s".split()
             name = "v2 configuration" if r["session"] == own else r["session"]
             real = confirmed(scale) if r["session"] == best else None
             rows.append((name, tuple(float(r[k]) for k in keys), real))
         rows.sort(key=lambda row: row[0] != "v2 configuration")
-        groups.append((scale.upper(), rows))
+        groups.append((scale.split("-")[0].upper(), rows))
     svg = plots.sessions(
         "What SQL settings add to a session configuration (Q1–Q22, hot)",
         [
@@ -125,18 +126,18 @@ def figure():
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     group = parser.add_mutually_exclusive_group(required=True)
-    group.add_argument("--cell", choices=MENUS)
+    group.add_argument("--scale", choices=MENUS)
     group.add_argument("--figure", action="store_true")
     parser.add_argument("--picks", action="store_true")
     args = parser.parse_args()
     if args.figure:
         return figure()
-    cell, scale = CELLS[args.cell], args.cell.split("-")[0]
-    folder = HERE / "samples" / args.cell
-    sql = {row["sql"]: row for row in read(folder / "sql.csv")}
+    name = f"lhs-v3/{args.scale}/sampling"
+    cell, folder = CELLS[name], results(name)
+    sql = {row["sql"]: row for row in read(samples(name) / "sql.csv")}
     passes = [
         p
-        for p in read(OUT / f"{scale}-sampling.csv")
+        for p in read(folder / "sampling.csv")
         if p["role"] == "score" and p["status"] == "ok"
     ]
     columns = [(k, str(v)) for k, values in cell.sql.items() for v in values[1:]]
@@ -144,7 +145,7 @@ def main():
 
     per_query = effects(passes, sql, columns)
     write(
-        OUT / f"{scale}-effects.csv",
+        folder / "effects.csv",
         "query setting value default change_pct low_pct high_pct".split(),
         [
             [
@@ -173,7 +174,7 @@ def main():
         best[run] = total, fastest
     rows.sort(key=lambda row: float(row[3]))
     header = "session own_sql_s best_single_sql_s fastest_per_query_s best_single_sql"
-    write(OUT / f"{scale}-sessions.csv", header.split(), rows)
+    write(folder / "sessions.csv", header.split(), rows)
     for row in rows:
         print(*row)
 
@@ -193,7 +194,7 @@ def main():
     if args.picks:
         fastest = best[rows[0][0]][1]
         write(
-            folder / "picks.csv",
+            samples(f"lhs-v3/{args.scale}/confirm") / "picks.csv",
             ["pick", "query", *own],
             [["fastest", q, *(sql[fastest[q][1]][k] for k in own)] for q in QUERIES]
             + [["clear", q, *clear[q].values()] for q in QUERIES],

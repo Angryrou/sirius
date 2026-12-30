@@ -2,8 +2,9 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
 """Run the sampled configurations of a cell on the pinned engine.
 
-    pixi run python bench/g7e-6b81163/1_lhs_config_sampling/run.py --cell sf3000-hot \
-      --source-dir ENGINE --input s3://YOUR_SAME_REGION_BUCKET/datasets/tpch_sf3000_regenerated/ \
+    pixi run python bench/g7e-6b81163/1_lhs_config_sampling/scripts/run.py \
+      --cell lhs-v2/sf3000-hot/sampling --source-dir ENGINE \
+      --input s3://YOUR_SAME_REGION_BUCKET/datasets/tpch_sf3000_regenerated/ \
       --output NEW_OR_UNFINISHED_RUN [--runs s01,s02] [--queries 1,9]
 
 Each run of samples/CELL/sessions.csv is one YAML. Each query gets its own process, which
@@ -24,11 +25,12 @@ import subprocess
 import sys
 import time
 
-HERE = Path(__file__).resolve().parent
-CORE = HERE.parent / "core"
-sys.path[:0] = [str(CORE), str(HERE.parents[1] / "common")]
-import counters  # noqa: E402
-from cells import CELLS, SQL, STUDY, YAML, put  # noqa: E402
+from cells import CELLS, samples
+import counters
+from settings import ROOT, SQL, STUDY, YAML, put
+
+CORE = ROOT.parent / "core"
+sys.path[:0] = [str(CORE), str(ROOT.parents[1] / "common")]
 
 SPILL = "/opt/dlami/nvme/spill"  # as in the published YAML
 SESSION_SQL = STUDY / "config/session/sf1000-10000.sql"
@@ -39,7 +41,7 @@ COLUMNS = (
 
 
 def read(cell, name):
-    with (HERE / "samples" / cell / name).open() as stream:
+    with (samples(cell) / name).open() as stream:
         return list(csv.DictReader(stream))
 
 
@@ -123,8 +125,8 @@ def preflight(args, parser, name):
     record = args.output / "provenance.json"
     if not record.exists():
         files = [*CORE.glob("*.py")]
-        files += [HERE / f"{n}.py" for n in ("cells", "sampler", "counters", "run")]
-        files += (HERE / "samples" / name).glob("*.csv")
+        files += Path(__file__).parent.glob("*.py")
+        files += samples(name).glob("*.csv")
         runner.save(
             record,
             {

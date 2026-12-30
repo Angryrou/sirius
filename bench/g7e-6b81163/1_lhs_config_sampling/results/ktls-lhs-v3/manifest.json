@@ -78,7 +78,7 @@
   "result_date": "2026-12-29",
   "runs": {
     "g7e-6b81163-lhs-v3-sf1000-hot-20261228": {
-      "cell": "sf1000-hot/v3",
+      "cell": "lhs-v3/sf1000-hot/sampling",
       "files_sha256": {
         "cells.py": "bdf2d053e6fe80fe25ce3e3552672c0f2c2640db07887a50b3af6241a31bdbde",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -96,10 +96,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf1000-hot/v3",
       "started_utc": "2026-12-28T22:53:47.866356+00:00"
     },
     "g7e-6b81163-lhs-v3-sf1000-hot-confirm-20261229": {
-      "cell": "sf1000-hot/v3-confirm",
+      "cell": "lhs-v3/sf1000-hot/confirm",
       "files_sha256": {
         "cells.py": "66f721ee349d0cf79f74a59bf2bc26c88127fcf3ace633727aaa52dfd29447e7",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -117,10 +118,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf1000-hot/v3-confirm",
       "started_utc": "2026-12-29T03:58:55.087369+00:00"
     },
     "g7e-6b81163-lhs-v3-sf10000-hot-20261229": {
-      "cell": "sf10000-hot/v3",
+      "cell": "lhs-v3/sf10000-hot/sampling",
       "files_sha256": {
         "cells.py": "2ab66de1396e754d306522346a8dfc8916e5f052854e94802ba46e255d8f284f",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -138,10 +140,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf10000-hot/v3",
       "started_utc": "2026-12-29T05:29:03.464382+00:00"
     },
     "g7e-6b81163-lhs-v3-sf10000-hot-confirm-20261229": {
-      "cell": "sf10000-hot/v3-confirm",
+      "cell": "lhs-v3/sf10000-hot/confirm",
       "files_sha256": {
         "cells.py": "84ba780eb31e09468602c78cf2e55c728ebbf8046820d1c1e9609ba5d818f515",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -159,10 +162,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf10000-hot/v3-confirm",
       "started_utc": "2026-12-29T14:46:32.987849+00:00"
     },
     "g7e-6b81163-lhs-v3-sf10000-hot-confirm2-20261229": {
-      "cell": "sf10000-hot/v3-confirm",
+      "cell": "lhs-v3/sf10000-hot/confirm",
       "files_sha256": {
         "cells.py": "84ba780eb31e09468602c78cf2e55c728ebbf8046820d1c1e9609ba5d818f515",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -180,10 +184,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf10000-hot/v3-confirm",
       "started_utc": "2026-12-29T18:02:31.628203+00:00"
     },
     "g7e-6b81163-lhs-v3-sf3000-hot-20261228": {
-      "cell": "sf3000-hot/v3",
+      "cell": "lhs-v3/sf3000-hot/sampling",
       "files_sha256": {
         "cells.py": "3c951425e39663ea1ea44dcaea9a0e93c9ba2da9d5e2d0796fcd2537896c1073",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -201,10 +206,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf3000-hot/v3",
       "started_utc": "2026-12-28T23:20:14.773020+00:00"
     },
     "g7e-6b81163-lhs-v3-sf3000-hot-confirm-20261229": {
-      "cell": "sf3000-hot/v3-confirm",
+      "cell": "lhs-v3/sf3000-hot/confirm",
       "files_sha256": {
         "cells.py": "2ab66de1396e754d306522346a8dfc8916e5f052854e94802ba46e255d8f284f",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -222,10 +228,11 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf3000-hot/v3-confirm",
       "started_utc": "2026-12-29T04:28:07.365993+00:00"
     },
     "g7e-6b81163-lhs-v3-sf3000-hot-confirm2-20261229": {
-      "cell": "sf3000-hot/v3-confirm",
+      "cell": "lhs-v3/sf3000-hot/confirm",
       "files_sha256": {
         "cells.py": "84ba780eb31e09468602c78cf2e55c728ebbf8046820d1c1e9609ba5d818f515",
         "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
@@ -243,6 +250,7 @@
         "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
         "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
       },
+      "recorded_cell_name": "sf3000-hot/v3-confirm",
       "started_utc": "2026-12-29T17:00:50.585051+00:00"
     }
   },

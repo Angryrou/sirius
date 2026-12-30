@@ -26,7 +26,7 @@ Both changes are against the v2 configuration in the same run. Adding up each qu
 
 ![Hot time of every session configuration with its own SQL, the best single SQL and the fastest SQL per query](sessions.svg)
 
-The row names are v2's sample numbers. Their settings are listed for [SF3000](../../samples/sf3000-hot/v3/sessions.csv), where `s10` is the v2 configuration, and for [SF10000](../../samples/sf10000-hot/v3/sessions.csv), where `best` is.
+The row names are v2's sample numbers. Their settings are listed for [SF3000](../../samples/lhs-v3/sf3000-hot/sampling/sessions.csv), where `s10` is the v2 configuration, and for [SF10000](../../samples/lhs-v3/sf10000-hot/sampling/sessions.csv), where `best` is.
 
 1. **The session configuration decides, not the SQL.** At SF3000 the other three sessions stay slower than v2's even with the fastest SQL for every query. At SF10000 the three sessions are about 3% apart, which is within the noise.
 2. **`parquet_footer_statistics = false` helps short queries, but only per query.** It shortens planning: Q2 by 14% and Q16, Q7 and Q22 by 7–8% at SF1000, Q2 by 10% and Q11 by 8% at SF3000. The planner then also knows less about table sizes, and Q21 takes 1.5 times as long at SF1000 and more than 3 times at SF3000. So it must stay on for a session that shares one SQL configuration.
@@ -50,10 +50,10 @@ All data came from same-region S3 using kTLS. SF3000 and SF10000 used a 1 TiB lo
 
 | File | Contents |
 | --- | --- |
-| `sf<N>-sampling.csv` | Every sampled pass, with its time split into phases and the bytes it moved |
-| `sf<N>-sessions.csv` | Per session: its own SQL, the best single SQL and the fastest SQL per query |
-| `sf<N>-effects.csv` | Per query and setting: the change of the hot time and its 95% interval |
-| `sf<N>-confirm.csv` | Every pass of the real runs, in the same form as the sampling |
+| `sf<N>-hot/sampling.csv` | Every sampled pass, with its time split into phases and the bytes it moved |
+| `sf<N>-hot/sessions.csv` | Per session: its own SQL, the best single SQL and the fastest SQL per query |
+| `sf<N>-hot/effects.csv` | Per query and setting: the change of the hot time and its 95% interval |
+| `sf<N>-hot/confirm.csv` | Every pass of the real runs, in the same form as the sampling |
 | `configs/sf<N>-fastest-sql.sql` | The SQL of each query in the starred runs |
 
 In the CSVs, `lhs-v2` or `candidate` is the v2 configuration and `fastest` the starred run. SF1000 and SF3000 also have rows named `clear`, a second set of picks that changes a setting only where its gain was well above the noise. Its SQL is in `configs/sf<N>-clear-sql.sql`. The manifest records the engine and harness revisions, config and SQL hashes, dataset fingerprints and the checksums of the locally retained logs.

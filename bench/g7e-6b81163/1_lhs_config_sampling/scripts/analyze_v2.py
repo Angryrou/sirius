@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""What every sampled value does to a cell, and the cell's figures.
+"""LHS v2: what every sampled value does to a scale, and the figures of its page.
 
-    python3 bench/g7e-6b81163/1_lhs_config_sampling/analyze.py [--cell sf3000-hot]
+    python3 bench/g7e-6b81163/1_lhs_config_sampling/scripts/analyze_v2.py [--scale sf3000-hot]
 
-Reads samples/CELL and results/CELL/passes.csv, and writes to results/CELL:
+Reads samples/lhs-v2/SCALE/sampling/ and results/ktls-lhs-v2/SCALE/sampling.csv, and
+writes beside the latter:
 
     effects.csv, effects.svg   the change each value makes, net of the other settings
     q18.svg                    Q18's time by its two spill settings, where they were sampled
@@ -14,7 +15,7 @@ Reads samples/CELL and results/CELL/passes.csv, and writes to results/CELL:
     latency-first-pass.svg     the same for the pass that reads everything from S3
     breakdown.svg              where the time goes in each configuration
 
-The last three compare the full runs in results/CELL/confirm.csv.
+The last three compare the full runs in confirm.csv.
 
 YAML settings: least squares on the logarithm of a run's Q1-Q22 sum, so each effect is
 net of the others. Where every run has one set of SQL settings, those are fitted with
@@ -24,18 +25,13 @@ value inside each run, averaged over the runs. Intervals are 95%. Standard libra
 import argparse
 import csv
 import math
-from pathlib import Path
 from statistics import mean, stdev
 
-from cells import CELLS
+from cells import CELLS, results, samples
+from lhs_v2 import SAMPLING
 import plots
+from regression import fit, t95
 
-HERE = Path(__file__).resolve().parent
-# Two-sided 95% points of Student's t for 1, 2, ... degrees of freedom.
-T95 = (
-    "12.71 4.30 3.18 2.78 2.57 2.45 2.36 2.31 2.26 2.23 "
-    "2.20 2.18 2.16 2.14 2.13 2.12 2.11 2.10 2.09 2.09"
-).split()
 NAMES = {
     "pipeline_threads": "pipeline threads",
     "task_creator_threads": "task-creator threads",
@@ -60,8 +56,8 @@ NAMES = {
     "planning": "footer cache/threads",
 }
 
-# Cell -> the (engine, configuration) pairs of confirm.csv to show beside the published
-# one, with a label. The first is the cell's candidate.
+# Scale -> the (engine, configuration) pairs of confirm.csv to show beside the published
+# one, with a label. The first is the scale's candidate.
 PUBLISHED = "6b81163", "published"
 REPORT = {
     "sf1000-hot": [
@@ -79,40 +75,8 @@ REPORT = {
 
 
 def read(path):
-    with (HERE / path).open() as stream:
+    with path.open() as stream:
         return list(csv.DictReader(stream))
-
-
-def inverse(matrix):
-    n = len(matrix)
-    rows = [list(r) + [float(i == j) for j in range(n)] for i, r in enumerate(matrix)]
-    for i in range(n):
-        pivot = max(range(i, n), key=lambda k: abs(rows[k][i]))
-        rows[i], rows[pivot] = rows[pivot], rows[i]
-        rows[i] = [v / rows[i][i] for v in rows[i]]
-        for k in range(n):
-            if k != i:
-                rows[k] = [a - rows[k][i] * b for a, b in zip(rows[k], rows[i])]
-    return [r[n:] for r in rows]
-
-
-def t95(freedom):
-    return float(T95[min(freedom, len(T95)) - 1])
-
-
-def fit(runs, columns, y):
-    """Each column's effect on y and its 95% interval, net of the others."""
-    x = [[1.0] + [float(s[c] == v) for c, v in columns] for s in runs.values()]
-    target = [y[run] for run in runs]
-    n = len(x[0])
-    cov = inverse([[sum(r[i] * r[j] for r in x) for j in range(n)] for i in range(n)])
-    moment = [sum(r[i] * t for r, t in zip(x, target)) for i in range(n)]
-    beta = [sum(a * b for a, b in zip(row, moment)) for row in cov]
-    rest = [t - sum(a * b for a, b in zip(r, beta)) for r, t in zip(x, target)]
-    freedom = len(x) - n
-    variance = sum(e * e for e in rest) / freedom
-    wide = t95(freedom)
-    return [(beta[i], wide * math.sqrt(variance * cov[i][i])) for i in range(1, n)]
 
 
 def percent(runs, columns, seconds):
@@ -222,13 +186,10 @@ def confirmed(rows, columns):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument(
-        "--cell", choices=CELLS, help="default: every cell with results"
-    )
+    parser.add_argument("--scale", choices=SAMPLING, help="default: all")
     args = parser.parse_args()
-    for name in [args.cell] if args.cell else CELLS:
-        if (HERE / "results" / name / "passes.csv").exists():
-            analyze(name)
+    for scale in [args.scale] if args.scale else SAMPLING:
+        analyze(scale)
 
 
 def without(queries):
@@ -236,14 +197,15 @@ def without(queries):
     return f"Q1–Q22 without {left_out}" if queries else "Q1–Q22"
 
 
-def analyze(name):
-    cell, results = CELLS[name], HERE / "results" / name
-    runs = {r["run"]: r for r in read(f"samples/{name}/sessions.csv")}
-    sql = {r["sql"]: r for r in read(f"samples/{name}/sql.csv")}
-    passes = read(f"results/{name}/passes.csv")
+def analyze(scale):
+    name = f"lhs-v2/{scale}/sampling"
+    cell, folder = CELLS[name], results(name)
+    runs = {r["run"]: r for r in read(samples(name) / "sessions.csv")}
+    sql = {r["sql"]: r for r in read(samples(name) / "sql.csv")}
+    passes = read(folder / "sampling.csv")
     failed = [p for p in passes if p["status"] != "ok"]
     for p in failed:
-        print(f"{name}: {p['run']} Q{p['query']} {p['role']} {p['status']}")
+        print(f"{scale}: {p['run']} Q{p['query']} {p['role']} {p['status']}")
     # The effects leave out a query that any configuration failed, so that every sum
     # holds the same queries.
     apart = sorted({int(p["query"]) for p in failed})
@@ -255,7 +217,7 @@ def analyze(name):
 
     kept = [p for p in passes if int(p["query"]) not in apart]
     rows = effects(cell, runs, sql, kept)
-    with (results / "effects.csv").open("w", newline="") as stream:
+    with (folder / "effects.csv").open("w", newline="") as stream:
         writer = csv.writer(stream, lineterminator="\n")
         writer.writerow(
             "layer setting value published hot_pct hot_ci95 first_pct first_ci95".split()
@@ -263,7 +225,7 @@ def analyze(name):
         for row in rows:
             writer.writerow([f"{v:.2f}" if isinstance(v, float) else v for v in row])
     place = f"SF{cell.sf} hot, g7e.8xlarge"
-    (results / "effects.svg").write_text(
+    (folder / "effects.svg").write_text(
         plots.effects(
             f"What each setting does at {place}",
             [
@@ -283,17 +245,17 @@ def analyze(name):
         )
     )
     hot = totals(kept, "score")
-    print(name, without(apart))
+    print(scale, without(apart))
     shown = [(s, r) for (r, q), s in hot.items() if q == "q00" or cell.order == "query"]
     print("  hot sums:", ", ".join(f"{r} {s:.1f}" for s, r in sorted(shown)))
     for row in rows:
         print("  ", *[f"{v:+.1f}" if isinstance(v, float) else v for v in row])
-    if (results / "confirm.csv").exists():
-        figures(name, place, passes)
+    if (folder / "confirm.csv").exists():
+        figures(scale, folder, place, passes)
     if "spill_compress_from" in cell.session:
-        (results / "q18.svg").write_text(q18(place, runs, passes))
+        (folder / "q18.svg").write_text(q18(place, runs, passes))
     if "cache_limit" in cell.session:
-        (results / "cache.svg").write_text(cache(place, runs, passes))
+        (folder / "cache.svg").write_text(cache(place, runs, passes))
 
 
 def q18(place, runs, passes):
@@ -345,12 +307,11 @@ def cache(place, runs, passes):
     )
 
 
-def figures(name, place, passes):
+def figures(scale, folder, place, passes):
     """The full runs of confirm.csv, against the published configuration."""
-    results = HERE / "results" / name
-    full = read(f"results/{name}/confirm.csv")
+    full = read(folder / "confirm.csv")
     confirm = [r for r in full if r["pass"] != "0"]
-    engine, chosen, label = REPORT[name][0]
+    engine, chosen, label = REPORT[scale][0]
     # The published time drifts a little from day to day, so compare within one test.
     tests = {
         r["test"]
@@ -360,7 +321,7 @@ def figures(name, place, passes):
     same = confirmed([r for r in confirm if r["test"] in tests], ["seconds"])
     before, after = same[PUBLISHED], same[engine, chosen]
     pairs = {q: (before[q][0], after[q][0]) for q in sorted(before)}
-    (results / "latency.svg").write_text(
+    (folder / "latency.svg").write_text(
         plots.latency(
             f"{place}: every query, published against {label}",
             ["Bars: the full runs. Dots: the sampled configurations."],
@@ -373,7 +334,7 @@ def figures(name, place, passes):
     if cold:
         same = confirmed(cold, ["seconds"])
         before, after = same[PUBLISHED], same[engine, chosen]
-        (results / "latency-first-pass.svg").write_text(
+        (folder / "latency-first-pass.svg").write_text(
             plots.latency(
                 f"{place}: the first pass, which reads everything from S3",
                 ["Bars: the full runs. Dots: the sampled configurations."],
@@ -384,11 +345,11 @@ def figures(name, place, passes):
         )
     columns = "planning_s setup_s scan_s other_s idle_s".split()
     parts, bars = confirmed(confirm, columns), []
-    for engine, configuration, label in [(*PUBLISHED, "published"), *REPORT[name]]:
+    for engine, configuration, label in [(*PUBLISHED, "published"), *REPORT[scale]]:
         queries = parts[engine, configuration].values()
         total = [sum(v[i] for v in queries) for i in range(len(columns))]
         bars.append((label, [total[0] + total[1], *total[2:]]))
-    (results / "breakdown.svg").write_text(
+    (folder / "breakdown.svg").write_text(
         plots.breakdown(
             f"{place}: where the Q1–Q22 time goes",
             ["Seconds over all 22 queries, split by what was running."],

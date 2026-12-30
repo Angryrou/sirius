@@ -92,6 +92,6 @@ footer cache and 96 DuckDB threads. Seconds, first pass / hot:
 - **A 2 GB merge batch does about as well.** The published 1 GB was kept, because one pass each
   cannot tell them apart.
 
-[`passes.csv`](passes.csv) has every sampled pass and [`finalists.csv`](finalists.csv) the runs
+[`sampling.csv`](sampling.csv) has every sampled pass and [`finalists.csv`](finalists.csv) the runs
 above, with the time split into planning, setup, scans, other tasks and idle, and the bytes read
 from S3 and spilled.

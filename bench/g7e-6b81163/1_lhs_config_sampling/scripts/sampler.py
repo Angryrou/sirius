@@ -2,10 +2,10 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
 """Draw the configurations of a cell with a Latin hypercube over bucketed settings.
 
-    python3 bench/g7e-6b81163/1_lhs_config_sampling/sampler.py [--cell sf3000-hot] [--output DIR]
+    python3 bench/g7e-6b81163/1_lhs_config_sampling/scripts/sampler.py [--cell lhs-v2/sf3000-hot/sampling] [--output DIR]
 
-cells.py lists the settings and buckets. Writes these files to DIR/<cell> (default
-samples/ beside this file) and prints the counts, for one cell or for all:
+lhs_v2.py and lhs_v3.py list the settings and buckets. Writes these files to DIR/<cell>
+(default: samples/ of this study) and prints the counts, for one cell or for all:
 
     sessions.csv   one row of YAML settings per run; control-start and control-end are the
                    published YAML
@@ -22,9 +22,9 @@ from math import prod
 from pathlib import Path
 import random
 
-from cells import CELLS
+from cells import CELLS, samples
+from settings import ROOT
 
-HERE = Path(__file__).resolve().parent
 QUERIES = range(1, 23)
 
 
@@ -130,9 +130,9 @@ def menu(cell, rng):
     return runs, schedule, names, order, 0.0
 
 
-def picked(cell, rng):
+def picked(name, cell, rng):
     """The candidate's SQL for every query, against each query's own picks."""
-    with (HERE / "samples" / cell.picks / "picks.csv").open() as stream:
+    with (samples(name) / "picks.csv").open() as stream:
         rows = list(csv.DictReader(stream))
     own = tuple(str(v[0]) for v in cell.sql.values())
     chosen = {("candidate", q): own for q in QUERIES}
@@ -153,13 +153,13 @@ def picked(cell, rng):
     return runs, schedule, names, order, 0.0
 
 
-def draw(cell):
+def draw(name, cell):
     """The runs, their passes, the SQL names, the run order and how even the spread is."""
     rng = random.Random(cell.seed)
     if cell.menu:
         return menu(cell, rng)
     if cell.picks:
-        return picked(cell, rng)
+        return picked(name, cell, rng)
     combos = list(product(*cell.sql.values()))  # the published combination is first
     names = {c: f"q{i:02d}" for i, c in enumerate(combos)}
     published = [buckets[0] for buckets in cell.session.values()]
@@ -210,11 +210,11 @@ def write(path, header, rows):
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
     parser.add_argument("--cell", choices=CELLS, help="default: all")
-    parser.add_argument("--output", type=Path, default=HERE / "samples")
+    parser.add_argument("--output", type=Path, default=ROOT / "samples")
     args = parser.parse_args()
     for name in [args.cell] if args.cell else CELLS:
         cell, folder = CELLS[name], args.output / name
-        runs, schedule, sql, order, score = draw(cell)
+        runs, schedule, sql, order, score = draw(name, cell)
         folder.mkdir(parents=True, exist_ok=True)
         write(
             folder / "sessions.csv",
