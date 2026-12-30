@@ -68,7 +68,7 @@ def limits(cell):
         return {(q, role): s for q in range(1, 23) for role, s in cell.limits.items()}
     with cell.published_times.open() as stream:
         rows = list(csv.DictReader(stream))
-    columns = {"fill": "iteration1_s", "score": "iteration2_s"}
+    columns = {"fill": "iteration1_s", "warm": "iteration2_s", "score": "iteration2_s"}
     return {
         (int(r["query"]), role): max(60, round(2 * float(r[column])))
         for r in rows
@@ -155,6 +155,15 @@ def wait_for_gpu(limit_s=120):
         time.sleep(1)
 
 
+def clear_spill(since):
+    """Remove the spill files a process left behind: they add up until the runner finds
+    too little free space. Only one process at a time can use the GPU, so files newer
+    than its start are its own."""
+    for path in Path(SPILL).glob("batch_*.cucascade"):
+        if path.stat().st_mtime >= since:
+            path.unlink()
+
+
 def fresh(folder):
     """The first of folder-1, folder-2, ... that does not exist yet."""
     n = 1
@@ -172,15 +181,19 @@ def run_query(runner, args, sf, run, query, yaml_path, passes, sql, allowed, sav
         attempt += 1
         wait_for_gpu()
         runner.ITERATIONS = len(todo)
-        record = runner.run_worker(
-            sf,
-            "hot",
-            [query],
-            yaml_path,
-            output_root=fresh(args.output / run / f"q{query:02d}"),
-            pass_sql=[statements(sql[p["sql"]]) for p in todo],
-            pass_timeouts_s=[allowed[query, p["role"]] for p in todo],
-        )
+        started = time.time()
+        try:
+            record = runner.run_worker(
+                sf,
+                "hot",
+                [query],
+                yaml_path,
+                output_root=fresh(args.output / run / f"q{query:02d}"),
+                pass_sql=[statements(sql[p["sql"]]) for p in todo],
+                pass_timeouts_s=[allowed[query, p["role"]] for p in todo],
+            )
+        finally:
+            clear_spill(started)
         worker = Path(record["directory"])
         journal, values = events(worker), timings(worker)
         configured = verify_config(worker, yaml_path)
@@ -277,7 +290,13 @@ def main():
     ]
     with counters.recorded(args.output, SPILL):
         for i, (run, query) in enumerate(todo, 1):
-            rows, sample = [], (cell.sf, run, query, yamls[run], schedule[run], sql)
+            passes = [
+                p
+                for p in schedule[run]
+                if p.get("query") in (None, str(query))
+                and cell.runs(query, sql[p["sql"]])
+            ]
+            rows, sample = [], (cell.sf, run, query, yamls[run], passes, sql)
             try:
                 run_query(runner, args, *sample, allowed, rows.append)
             except Exception as error:  # not finished: a later start runs it again

@@ -1,0 +1,15 @@
+sql,evaluator,hash_partition,join_budget,mark_join_ratio,filter_keep,inlist_size,runtime_sizes,footer_statistics,planning
+p00,ast_interpret,2310,18478/18478,8,0.9,0.125,false,true,true/96
+p01,ast_interpret,4096,8192/8192,2,0.5,0.125,false,false,true/96
+p02,ast_interpret,2310,18478/18478,0,0.9,0,true,false,true/96
+p03,nvrtc_jit,4096,18478/18478,0,0.9,0.125,false,false,true/96
+p04,nvrtc_jit,4096,18478/18478,8,0.9,0,false,true,true/96
+p05,ast_interpret,4096,18478/18478,2,0.5,0,false,false,true/96
+p06,nvrtc_jit,4096,8192/8192,0,0.5,0,true,false,true/96
+p07,ast_interpret,2310,8192/8192,0,0.9,0.125,false,true,true/96
+p08,nvrtc_jit,2310,18478/18478,8,0.5,0.125,false,false,true/96
+p09,ast_interpret,2310,8192/8192,8,0.9,0.125,true,false,true/96
+p10,nvrtc_jit,4096,8192/8192,2,0.9,0.125,true,true,true/96
+p11,nvrtc_jit,2310,8192/8192,2,0.9,0,false,false,true/96
+p12,ast_interpret,2310,18478/18478,8,0.9,0.125,false,false,true/96
+p13,nvrtc_jit,2310,18478/18478,8,0.9,0.125,false,false,true/96

@@ -1,0 +1,8 @@
+sql,sql_partition,sql_join,runtime_sizes,footer_statistics,planning
+q00,8GB,8GB,false,true,true/96
+q01,8GB,16GB,false,true,true/96
+q02,4GB,16GB,false,false,true/96
+q03,2GB,8GB,false,false,true/96
+q04,4GB,8GB,true,true,true/96
+q05,2GB,16GB,true,true,true/96
+q06,8GB,8GB,true,false,true/96

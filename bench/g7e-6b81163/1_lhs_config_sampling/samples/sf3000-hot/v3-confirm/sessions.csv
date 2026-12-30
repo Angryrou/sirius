@@ -1,0 +1,4 @@
+run,pipeline_threads,host_block,cache_limit,host_memory,prefetch_reserve,partition_size,merge_batch,join_memory
+candidate,8,1,95,224,1,2GB,1GB,8GB
+fastest,8,1,95,224,1,2GB,1GB,8GB
+clear,8,1,95,224,1,2GB,1GB,8GB

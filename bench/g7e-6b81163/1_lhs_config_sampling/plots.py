@@ -1,9 +1,10 @@
 # Copyright 2026, Sirius Contributors. SPDX-License-Identifier: Apache-2.0
-"""The three figures of a cell, as static SVGs in the style of study 0.
+"""The figures of a cell, as static SVGs in the style of study 0.
 
 latency()    every query under two configurations, and how far the samples spread
 breakdown()  where the Q1-Q22 time goes in each configuration
 effects()    what each sampled value does
+sessions()   what per-query SQL adds to each session configuration (LHS v3)
 They follow the viewer's light or dark colour scheme and show values on hover.
 """
 from pathlib import Path
@@ -347,3 +348,71 @@ def groups(title, notes, heading, names, series, points, limit):
     return page(
         bottom + 34 + 19 * max(n.count("\n") + 1 for n in names), title, notes, body
     )
+
+
+def sessions(title, notes, groups, names):
+    """groups: [(heading, [(session, (seconds with its own SQL, with the best single SQL,
+    with the fastest SQL of every query), change of the real run in percent or None)])].
+    The first session of a group is its reference."""
+    top, step, left, right = 126 + 20 * len(notes), 26, 220, 760
+    values = [
+        100 * (v / rows[0][1][0] - 1)
+        for _, rows in groups
+        for _, seconds, _ in rows
+        for v in seconds
+    ]
+    unit = step_for(max(values) - min(values), 8)
+    low, high = (int(unit * f) for f in (min(values) // unit, -(-max(values) // unit)))
+    x = lambda v: left + (v - low) / (high - low) * (right - left)  # noqa: E731
+    columns, y0 = (850, 950, 1060), 84 + 20 * len(notes)
+    body, at = [], MARGIN
+    marks = (
+        lambda cx, y, tip: dot(cx, y, 5, "fill-key ring", tip),
+        lambda cx, y, tip: dot(
+            cx, y, 7, "line-key", tip, ' fill="none" stroke-width="1.75"'
+        ),
+        lambda cx, y, tip: dot(cx, y, 5, "fill-cold ring", tip),
+        lambda cx, y, tip: (
+            f'<path d="M{cx:.1f} {y - 8:.1f}l8 8l-8 8l-8-8z" class="line-hot" fill="none" '
+            f'stroke-width="2" stroke-linejoin="round"><title>{escape(tip)}</title></path>'
+        ),
+    )
+    for mark, name in zip(marks, names):
+        body += [
+            mark(at + 8, y0 - 26, name),
+            text(at + 22, y0 - 26, name, "ink", extra=DY),
+        ]
+        at += 48 + 7.0 * len(name)
+    for cx, head in zip(columns, ("own SQL", "best single", "fastest")):
+        body.append(text(cx, y0 + 12, f"{head}, s", anchor="end", extra=DY))
+    y, lines = top, []
+    for heading, rows in groups:
+        body.append(text(MARGIN, y, heading, "ink", 15, extra=DY + BOLD))
+        first = y
+        for session, seconds, real in rows:
+            y += step
+            body.append(text(left - 14, y, session, "ink", anchor="end", extra=DY))
+            for i, (cx, v) in enumerate(zip(columns, seconds)):
+                change = 100 * (v / rows[0][1][0] - 1)
+                tip = f"{heading}, {session}, {names[i]}: {v:,.1f} s, {change:+.1f}%"
+                body.append(marks[i](x(change), y, tip))
+                label = f"{v:,.1f}" if v < 1000 else f"{v:,.0f}"
+                body.append(text(cx, y, label, "ink", anchor="end", extra=DY))
+            if real is not None:
+                tip = f"{heading}, {session}, {names[3]}: {real:+.1f}%"
+                body.append(marks[3](x(real), y, tip))
+        lines.append(
+            f'<line x1="{x(0):.1f}" y1="{first + 12}" x2="{x(0):.1f}" y2="{y + 12}" class="axis"/>'
+        )
+        y += step + 10
+    body += axis(x, low, high, y - 14, unit, sign=True)
+    body.append(
+        text(
+            (left + right) / 2,
+            y + 28,
+            "Change against the v2 configuration (%)",
+            "ink",
+            anchor="middle",
+        )
+    )
+    return page(y + 46, title, notes, [*lines, *body])

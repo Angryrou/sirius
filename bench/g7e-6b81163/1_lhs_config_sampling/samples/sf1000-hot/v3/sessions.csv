@@ -1,0 +1,2 @@
+run,pipeline_threads,scan_batch,host_block,concat_batch,hw_decompression,scan_manager_threads,task_creator_threads,late_dimension_join
+best,8,2310,1,2310,false,18,4,false

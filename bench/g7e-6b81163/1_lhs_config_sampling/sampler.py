@@ -108,9 +108,58 @@ def follow_up(cell, names):
     return runs, schedule, names, order, 0.0
 
 
+def menu(cell, rng):
+    """Every run tries the same sampled SQL configurations, in its own random order. The
+    first pass fills the cache. Where nvrtc_jit is sampled, a second one loads its
+    kernels. The candidate's own SQL settings run twice, to show the noise."""
+    _, rows = hypercube(cell.sql, rng, cell.menu, cell.starts)
+    own = tuple(v[0] for v in cell.sql.values())
+    combos = [own, *(c for c in (tuple(r.values()) for r in rows) if c != own)]
+    names = {c: f"q{i:02d}" for i, c in enumerate(combos)}
+    before = [("fill", own)] + [("warm", c) for c in combos if "nvrtc_jit" in c][:1]
+    default = {k: v[0] for k, v in cell.session.items()}
+    runs, schedule, order = [], [], []
+    for run, changes in cell.follow_up.items():
+        runs.append((run, [{**default, **changes}[k] for k in cell.session], []))
+        scored = [("score", c) for c in rng.sample([own, *combos], len(combos) + 1)]
+        passes = enumerate([*before, *scored], 1)
+        schedule += [(run, n, role, names[c]) for n, (role, c) in passes]
+    for query in QUERIES:
+        mixed = rng.sample(list(cell.follow_up), len(cell.follow_up))
+        order += [(query, i, run) for i, run in enumerate(mixed, 1)]
+    return runs, schedule, names, order, 0.0
+
+
+def picked(cell, rng):
+    """The candidate's SQL for every query, against each query's own picks."""
+    with (HERE / "samples" / cell.picks / "picks.csv").open() as stream:
+        rows = list(csv.DictReader(stream))
+    own = tuple(str(v[0]) for v in cell.sql.values())
+    chosen = {("candidate", q): own for q in QUERIES}
+    for row in rows:
+        if row["pick"] in cell.follow_up:
+            chosen[row["pick"], int(row["query"])] = tuple(row[k] for k in cell.sql)
+    names = {c: f"p{i:02d}" for i, c in enumerate(dict.fromkeys(chosen.values()))}
+    default = {k: v[0] for k, v in cell.session.items()}
+    runs, schedule, order = [], [], []
+    for run, changes in cell.follow_up.items():
+        runs.append((run, [{**default, **changes}[k] for k in cell.session], []))
+        for query in QUERIES:
+            for n, role in enumerate(("fill", *["score"] * cell.scored_passes), 1):
+                schedule.append((run, n, role, names[chosen[run, query]], query))
+    for query in QUERIES:
+        mixed = rng.sample(list(cell.follow_up), len(cell.follow_up))
+        order += [(query, i, run) for i, run in enumerate(mixed, 1)]
+    return runs, schedule, names, order, 0.0
+
+
 def draw(cell):
     """The runs, their passes, the SQL names, the run order and how even the spread is."""
     rng = random.Random(cell.seed)
+    if cell.menu:
+        return menu(cell, rng)
+    if cell.picks:
+        return picked(cell, rng)
     combos = list(product(*cell.sql.values()))  # the published combination is first
     names = {c: f"q{i:02d}" for i, c in enumerate(combos)}
     published = [buckets[0] for buckets in cell.session.values()]
@@ -177,13 +226,16 @@ def main():
             ["sql", *cell.sql],
             [[label, *c] for c, label in sql.items()],
         )
-        write(folder / "schedule.csv", ["run", "pass", "role", "sql"], schedule)
+        header = ["run", "pass", "role", "sql", "query"][: len(schedule[0])]
+        write(folder / "schedule.csv", header, schedule)
         if order:
             write(folder / "order.csv", ["query", "position", "run"], order)
 
         start, fill, hot = cell.seconds
-        scored = sum(role == "score" for _, _, role, _ in schedule)
-        others = len(schedule) - scored - len(runs)
+        passes = len(schedule) / (len(QUERIES) if cell.picks else 1)
+        scored = sum(row[2] == "score" for row in schedule) * passes / len(schedule)
+        scored = round(scored)
+        others = passes - scored - len(runs)
         seconds = len(runs) * (start + fill) + (scored + others) * hot
         if cell.follow_up:
             hours = f"{seconds / 3600:.1f} h over all queries"

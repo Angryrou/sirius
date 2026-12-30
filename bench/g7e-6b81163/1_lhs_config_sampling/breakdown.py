@@ -6,8 +6,10 @@ time went and what it moved.
     python3 bench/g7e-6b81163/1_lhs_config_sampling/breakdown.py RUN --cell sf3000-hot
 
 A follow-up run such as sf3000-hot/confirm goes to results/sf3000-hot/confirm.csv, with the
-round and the configuration of each pass. The seconds of a pass are split in order: planning (until the engine starts), setup
-(until the first task), scan (at least one scan task running), other tasks only, and idle
+round and the configuration of each pass, and the runs of LHS v3 to results/ktls-lhs-v3/. More
+than one RUN of the same cell are its rounds. The seconds of a pass are split in order:
+planning (until the engine starts), setup (until the first task), scan (at least one scan
+task running), other tasks only, and idle
 (no task running, including the time to return the answer). The task times come from the
 engine's Quent events, S3 bytes and GPU use from the counters of counters.py, and spilled
 bytes from the engine's [spill_io] log lines. Standard library only.
@@ -187,6 +189,8 @@ class Counters:
         self.received = [int(r["rx_bytes"]) for r in rows]
         self.busy = {}
         for line in (folder / "gpu.dmon").read_text().splitlines():
+            if "#" in line:  # a header, or a line cut off where a later start appended
+                continue
             cells = line.split()
             if len(cells) >= 8 and cells[0].isdigit() and cells[-5] != "-":
                 when = datetime.strptime(cells[0] + cells[1], "%Y%m%d%H:%M:%S")
@@ -207,17 +211,19 @@ class Counters:
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__.split("\n\n")[0])
-    parser.add_argument("folder", type=Path)
+    parser.add_argument("folders", type=Path, nargs="+", metavar="RUN")
     parser.add_argument("--cell", choices=CELLS, required=True)
     args = parser.parse_args()
-    with (args.folder / "passes.csv").open() as stream:
-        passes = list(csv.DictReader(stream))
-    folders = [p.parent for p in args.folder.glob("*/q*/runs/**/events.jsonl")]
+    passes, folders, counters = [], [], {}
+    for n, folder in enumerate(args.folders, 1):
+        with (folder / "passes.csv").open() as stream:
+            passes += [{"round": n, **row} for row in csv.DictReader(stream)]
+        folders += [p.parent for p in folder.glob("*/q*/runs/**/events.jsonl")]
+        counters[n] = Counters(folder)
     details = {}
     with Pool(4) as pool:
         for part in pool.imap_unordered(worker, map(str, folders)):
             details.update(part)
-    counters = Counters(args.folder)
 
     def answered(p):
         """The rows in any order, or what ties leave of them."""
@@ -227,20 +233,25 @@ def main():
     right = {p["query"]: answered(p) for p in reversed(passes) if p["status"] == "ok"}
     rows = []
     for p in passes:
-        row = {c: p.get(c, "") for c in COLUMNS}
+        row = {c: p.get(c, "") for c in ["round", *COLUMNS]}
         if p["status"] == "ok":
             if answered(p) != right[p["query"]]:
                 row["status"] = "wrong-answer"
             begin = int(p["begin_ns"])
             end = begin + int(float(p["seconds"]) * GB)
-            values = [*details[begin][0], *counters.use(begin, end)]
+            values = [*details[begin][0], *counters[p["round"]].use(begin, end)]
             names = COLUMNS[7:12] + ["to_host_gb", "to_disk_gb", "retries"]
             row.update(zip([*names, "s3_gb", "gpu_busy_pct"], values))
         rows.append(
             {k: round(v, 3) if isinstance(v, float) else v for k, v in row.items()}
         )
     target, columns = HERE / "results" / args.cell / "passes.csv", COLUMNS
-    if CELLS[args.cell].follow_up:
+    base, _, kind = args.cell.partition("/")
+    if kind.startswith("v3"):
+        kind = "confirm" if kind.endswith("confirm") else "sampling"
+        columns = ["round", *COLUMNS] if kind == "confirm" else COLUMNS
+        target = HERE / f"results/ktls-lhs-v3/{base.split('-')[0]}-{kind}.csv"
+    elif CELLS[args.cell].follow_up:
         target, columns = target.parent.with_suffix(".csv"), FOLLOW_UP
         rows = [follow_up(row) for row in rows]
     target.parent.mkdir(parents=True, exist_ok=True)

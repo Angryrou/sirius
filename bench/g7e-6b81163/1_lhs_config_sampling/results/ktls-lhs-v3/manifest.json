@@ -1,0 +1,299 @@
+{
+  "answer_check": "Every answer of a scale is the same in the sampling and in the runs of the picks; rows that tie may differ. No independent CPU check.",
+  "archives": {
+    "g7e-6b81163-lhs-v3-sf1000-hot-20261228.tar.zst": {
+      "bytes": 262304756,
+      "payloads": 1307,
+      "sha256": "39e1defba063e7447f969c0ed70a393540b784d945cc586cde2431836cb40b15"
+    },
+    "g7e-6b81163-lhs-v3-sf1000-hot-confirm-20261229.tar.zst": {
+      "bytes": 143477241,
+      "payloads": 2717,
+      "sha256": "17aba8a3acddfd4b42457d1236b0318e77ddb31d619d6f071afe743c8e65f491"
+    },
+    "g7e-6b81163-lhs-v3-sf10000-hot-20261229.tar.zst": {
+      "bytes": 2857229752,
+      "payloads": 3067,
+      "sha256": "2df28e09599efa8ad3d91d350bbb24aefb1ba4941bb4dba6526fd87a70ef70d5"
+    },
+    "g7e-6b81163-lhs-v3-sf10000-hot-confirm-20261229.tar.zst": {
+      "bytes": 633062141,
+      "payloads": 1770,
+      "sha256": "6bcddbe40dae9daacc31beee615a82b799ec54383e8db62034408dc1736404ae"
+    },
+    "g7e-6b81163-lhs-v3-sf10000-hot-confirm2-20261229.tar.zst": {
+      "bytes": 631648176,
+      "payloads": 1770,
+      "sha256": "055dd8baa4b6c0fc69fa9e65d4b33e11779d89d7dc523c744db3aac9bd981dea"
+    },
+    "g7e-6b81163-lhs-v3-sf3000-hot-20261228.tar.zst": {
+      "bytes": 2164239584,
+      "payloads": 4958,
+      "sha256": "4724a204e2a8fd5f5042d5050bb0779e3a2bff77b27f58e5ed007a7172569630"
+    },
+    "g7e-6b81163-lhs-v3-sf3000-hot-confirm-20261229.tar.zst": {
+      "bytes": 407554139,
+      "payloads": 2717,
+      "sha256": "fb9a2e0d906e5e2bd45e4df6dec7bf9da535af1dd82f8c7fdc409065e3750c80"
+    },
+    "g7e-6b81163-lhs-v3-sf3000-hot-confirm2-20261229.tar.zst": {
+      "bytes": 407647515,
+      "payloads": 2717,
+      "sha256": "2e40da161632a6dd245b313a0006bebb6069c8fd53506f6985e8e3b135880d13"
+    }
+  },
+  "binaries_sha256": {
+    "libsirius.so.0.0.0": "0c29871ae47579a862740bb5b83c85877d5c9b7d9c84940d69060ca3120a54c0",
+    "sirius.duckdb_extension": "52e01adcf06d20f28e0f1e26a0e8775a90ef2edbff3d504be2c85139a32b7db9"
+  },
+  "dataset_manifests": {
+    "1000": {
+      "parquet_files": 90,
+      "sha256": "93cc85daf86c89541ff0f282f80c2e79af327437f2079ca79c299bf037bc70cb"
+    },
+    "10000": {
+      "parquet_files": 868,
+      "sha256": "fc76e458817dda84de3144b1afdd81c8423edd1c3769e763ed025b0caffd36dd"
+    },
+    "3000": {
+      "parquet_files": 263,
+      "sha256": "1f94dcd153879cf059c8d91cf760e2463621e6a32037a7e969f8965fbc61f2c8"
+    }
+  },
+  "december_16": {
+    "engine_commit": "13470d33b90ec4f23063854fa9dd5f47139c513c",
+    "region": "eu-west-2",
+    "source": "bench/g7e/results/guide-ktls-20261216/iteration-sums.csv"
+  },
+  "enable_external_file_cache": false,
+  "engine_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+  "hardware": "g7e.8xlarge",
+  "harness_commit": "6b81163c89e792ccf6366e16c0f3bbbfb12bf7fd",
+  "harness_sha256": {
+    "performance_test.py": "b3c0c9a7de36f1494fff4ed8cbcdd7d7c12959e8247d02d8f7a8a8f5f7fffcf2"
+  },
+  "profile": "hot",
+  "query_timeout_s": "Twice the published time of the same pass, at least 60 s; a fixed limit at SF1000",
+  "region": "us-west-2",
+  "result_date": "2026-12-29",
+  "runs": {
+    "g7e-6b81163-lhs-v3-sf1000-hot-20261228": {
+      "cell": "sf1000-hot/v3",
+      "files_sha256": {
+        "cells.py": "bdf2d053e6fe80fe25ce3e3552672c0f2c2640db07887a50b3af6241a31bdbde",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "5a4607c39d44a20f44be8332afdd9e2ef2fb12f8e177f9abb63b26dcf624affc",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "c45d08de20ed4d9d6819ea9b0821b504456f7115cc351286afcd9cc8ad562a12",
+        "sampler.py": "0f337874485a9e15336a7455c7847dfd6806602bdae04f3724cc2ac045ec1c11",
+        "schedule.csv": "e68943eee687ae564817679baf7a0d31edbe4cfe474bfc614dc9ee8e479fbb1c",
+        "sessions.csv": "37f738b7cc74e42aaba4aa5304b5dc5700857a7165cc597cf533be1950c4888e",
+        "sql.csv": "70d7708139d6fe45bb43ac1276c15cfba1324a450b4074c621e0162e25f0db07",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-28T22:53:47.866356+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf1000-hot-confirm-20261229": {
+      "cell": "sf1000-hot/v3-confirm",
+      "files_sha256": {
+        "cells.py": "66f721ee349d0cf79f74a59bf2bc26c88127fcf3ace633727aaa52dfd29447e7",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "3261fde3aa278aa0b610dae33564fccdf5366c80dc1a8e05b8cba2e0586b50f5",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "a7a62fad06517325c6ca891880875d96484f04ceb802eeebc60a2b9a37a87b55",
+        "sampler.py": "44d641701a488441bfdf58accf124e03e0979e7783668dc3237a34652fc69f9b",
+        "schedule.csv": "b2cb5fd8d1acd7ebefdd5afd3148f4ef3d5663bddc211790db4d681bd4efe7fb",
+        "sessions.csv": "81e80f3c21e70b3257b487d8ecedde61ecbf461378fe1a2f115f25226592fdbf",
+        "sql.csv": "ba59b035be853e52a79c36b1a5b2ea85f7a106daf5d30438f93207bd776dbcaf",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-29T03:58:55.087369+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf10000-hot-20261229": {
+      "cell": "sf10000-hot/v3",
+      "files_sha256": {
+        "cells.py": "2ab66de1396e754d306522346a8dfc8916e5f052854e94802ba46e255d8f284f",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "505e20d6f1aa6c780d5757f984f6d4303c64a3b74a174cb06031e81e4e086be2",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "6cfa6e4966e4934b2157cdfb168991425c4103ae60e814e0b30ec40eb6dc8c91",
+        "sampler.py": "44d641701a488441bfdf58accf124e03e0979e7783668dc3237a34652fc69f9b",
+        "schedule.csv": "a4b54c7d6eb94cadc889fc3ca7c7227fadf072ac1e333db2f3d7986decad42cd",
+        "sessions.csv": "c549e24eb1efa68c9c91d29daf72f91a47a3869a714d0cb8e60e5525d0d37bb3",
+        "sql.csv": "4884dcf2e0705a267cba967dc46a46a789987489d923a5f80a1ea31f7eb05d72",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-29T05:29:03.464382+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf10000-hot-confirm-20261229": {
+      "cell": "sf10000-hot/v3-confirm",
+      "files_sha256": {
+        "cells.py": "84ba780eb31e09468602c78cf2e55c728ebbf8046820d1c1e9609ba5d818f515",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "4343637ad92a092c0ac3e7745407fdf8fa89cb4458e3c4c54331ef0d31194ce9",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "6cfa6e4966e4934b2157cdfb168991425c4103ae60e814e0b30ec40eb6dc8c91",
+        "sampler.py": "95d278be67c48caf9f79cb7281af9c257a3d934e9b3c66dc2cd14f8bfe4f0f49",
+        "schedule.csv": "dff0c5d89c0c907757b7f4318d13514784078599bed98992a71086c08f12d48d",
+        "sessions.csv": "d9b01af255d76a60696c79f3510dcb01fc03699c76bf2215965c3d44db8f3d1f",
+        "sql.csv": "cd4f16a7e4a4a55c9112156338467329121c48bb5eaad2c101ebe141a630bf3e",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-29T14:46:32.987849+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf10000-hot-confirm2-20261229": {
+      "cell": "sf10000-hot/v3-confirm",
+      "files_sha256": {
+        "cells.py": "84ba780eb31e09468602c78cf2e55c728ebbf8046820d1c1e9609ba5d818f515",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "4343637ad92a092c0ac3e7745407fdf8fa89cb4458e3c4c54331ef0d31194ce9",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "6cfa6e4966e4934b2157cdfb168991425c4103ae60e814e0b30ec40eb6dc8c91",
+        "sampler.py": "95d278be67c48caf9f79cb7281af9c257a3d934e9b3c66dc2cd14f8bfe4f0f49",
+        "schedule.csv": "dff0c5d89c0c907757b7f4318d13514784078599bed98992a71086c08f12d48d",
+        "sessions.csv": "d9b01af255d76a60696c79f3510dcb01fc03699c76bf2215965c3d44db8f3d1f",
+        "sql.csv": "cd4f16a7e4a4a55c9112156338467329121c48bb5eaad2c101ebe141a630bf3e",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-29T18:02:31.628203+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf3000-hot-20261228": {
+      "cell": "sf3000-hot/v3",
+      "files_sha256": {
+        "cells.py": "3c951425e39663ea1ea44dcaea9a0e93c9ba2da9d5e2d0796fcd2537896c1073",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "a9bfac4995725ef8a1aa2f5358be6b3e40577eb2a09e60ef6a8e889f0687e2ce",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "c45d08de20ed4d9d6819ea9b0821b504456f7115cc351286afcd9cc8ad562a12",
+        "sampler.py": "0f337874485a9e15336a7455c7847dfd6806602bdae04f3724cc2ac045ec1c11",
+        "schedule.csv": "fde6835408765eb19d8f63c2e31d75b4d59f50dedbc3f5bc68d08461d7178be7",
+        "sessions.csv": "4d4da323b62365e227fc1c6a910c4410bd48b1ec38f0ff10035e7a79d328ceb9",
+        "sql.csv": "fdb6153213276a4b15b090c112cd81f60d1e0679e1484d6b7515d7be67c6ed53",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-28T23:20:14.773020+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf3000-hot-confirm-20261229": {
+      "cell": "sf3000-hot/v3-confirm",
+      "files_sha256": {
+        "cells.py": "2ab66de1396e754d306522346a8dfc8916e5f052854e94802ba46e255d8f284f",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "1cec473ac8da780b315d53c32246abb65e2f343f20f31fa9cea522e2f8128b5a",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "6cfa6e4966e4934b2157cdfb168991425c4103ae60e814e0b30ec40eb6dc8c91",
+        "sampler.py": "44d641701a488441bfdf58accf124e03e0979e7783668dc3237a34652fc69f9b",
+        "schedule.csv": "2eb0ae3bf52bf3e6275dd210936463f835369c59415d3f86f728fa263843a7b4",
+        "sessions.csv": "260307e4b5aa47ee022ca8546258a68a1fa6e5fb73da8b72f5dc1a5b536e4ec8",
+        "sql.csv": "ce8c1818f2c7a6a5e35a6632fd0f1311d30a6f7b94254716098a57832fc7b07b",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-29T04:28:07.365993+00:00"
+    },
+    "g7e-6b81163-lhs-v3-sf3000-hot-confirm2-20261229": {
+      "cell": "sf3000-hot/v3-confirm",
+      "files_sha256": {
+        "cells.py": "84ba780eb31e09468602c78cf2e55c728ebbf8046820d1c1e9609ba5d818f515",
+        "collect.py": "a22848b6c3656042f8ed47a6d47ef82e3411684eabe2e3002d309d7710dfb967",
+        "counters.py": "6dbb8a74081315d78b4a71993cb180a909788fbea523b65f11294448074f0e2a",
+        "ktls_guard.py": "c3354e8171e82ac6ee4d94a70068eb05eb1d5df0584c9ed99dd1b2e6dc3d2a95",
+        "order.csv": "1cec473ac8da780b315d53c32246abb65e2f343f20f31fa9cea522e2f8128b5a",
+        "replay.py": "3cd23dd84327f5019733409c61f0b1f06e38b0a4a7c9c0cd1a3646331de2b959",
+        "run.py": "6cfa6e4966e4934b2157cdfb168991425c4103ae60e814e0b30ec40eb6dc8c91",
+        "sampler.py": "95d278be67c48caf9f79cb7281af9c257a3d934e9b3c66dc2cd14f8bfe4f0f49",
+        "schedule.csv": "2eb0ae3bf52bf3e6275dd210936463f835369c59415d3f86f728fa263843a7b4",
+        "sessions.csv": "260307e4b5aa47ee022ca8546258a68a1fa6e5fb73da8b72f5dc1a5b536e4ec8",
+        "sql.csv": "ce8c1818f2c7a6a5e35a6632fd0f1311d30a6f7b94254716098a57832fc7b07b",
+        "supervisor.py": "24069416d494fcd1d3cf3ae6fb53b0efae0237d9a6e0ec3f8fcd37ac1b6744ba",
+        "test_reproduction.py": "a9d89eeda96c84f43f1c3208b3e1f1ca0c3654e7a7259f8947631630ce529516",
+        "validation.py": "18326f0387b4b25f083d86be5d0db5c153c4d38e99fa1a559f24c43be06f0a9a",
+        "worker.py": "34ba941f9f9b6fc52c0d4f97779e9a02832c0e6128b3c615dd445b4a0aab6669"
+      },
+      "started_utc": "2026-12-29T17:00:50.585051+00:00"
+    }
+  },
+  "selected": [
+    {
+      "config": "configs/sf1000-hot.yaml",
+      "config_sha256": "779836f93d080c01364e0c1640e97f309420728740166745af2ae21ac45b93c1",
+      "configuration": "fastest-sql",
+      "correct_queries": 22,
+      "disk_spill_enabled": false,
+      "iteration": 2,
+      "profile": "hot",
+      "rounds": 1,
+      "scale_factor": 1000,
+      "sql": "configs/sf1000-fastest-sql.sql",
+      "sql_sha256": "6657ba6b5afbe92920273a27d2e917c7ba23973458fe45fe8b6ebe79f9ac1a10",
+      "started_utc": "2026-12-29T03:58:55.087369+00:00",
+      "sum_s": 42.220123
+    },
+    {
+      "config": "configs/sf3000-hot.yaml",
+      "config_sha256": "7b2c4d832fc83f45d0254c03e3e16be8e411e1a387119f48a20361c1b201dfa5",
+      "configuration": "fastest-sql",
+      "correct_queries": 22,
+      "disk_spill_enabled": true,
+      "iteration": 2,
+      "profile": "hot",
+      "rounds": 2,
+      "scale_factor": 3000,
+      "sql": "configs/sf3000-fastest-sql.sql",
+      "sql_sha256": "f4fecc8b034caaedd7c26a0567aad7fbd30012101d16b6fa037ce7802e173c89",
+      "started_utc": "2026-12-29T04:28:07.365993+00:00",
+      "sum_s": 168.257596
+    },
+    {
+      "config": "configs/sf10000-hot.yaml",
+      "config_sha256": "482bde99ddb0e0998d1d5df0b7027bb697a275f4706819210ed2c35b9d303ab7",
+      "configuration": "fastest-sql",
+      "correct_queries": 22,
+      "disk_spill_enabled": true,
+      "iteration": 1,
+      "profile": "hot",
+      "rounds": 2,
+      "scale_factor": 10000,
+      "sql": "configs/sf10000-fastest-sql.sql",
+      "sql_sha256": "5477debe40ff2b43af7d90b0c4e9d8eee3fc8db941b1fbecd6a4b14a19beaa8f",
+      "started_utc": "2026-12-29T14:46:32.987849+00:00",
+      "sum_s": 1199.207802
+    }
+  ],
+  "selection": "The lower of the first two passes, each averaged over the rounds",
+  "validated_timings": 1056,
+  "worker_count": 286
+}

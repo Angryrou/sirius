@@ -1,8 +1,10 @@
 # Config sampling: SF1000, SF3000 and SF10000 hot
 
-**Status: LHS v2 is complete, 2026-12-28. All three scales are sampled and confirmed; no candidate is
-adopted yet.** [`results/ktls-lhs-v2/`](results/ktls-lhs-v2/README.md) has the final timings next to
-London's December 16 results.
+**Status: LHS v2 and v3 are complete, 2026-12-29. All three scales are sampled and confirmed; no
+candidate is adopted yet.** [`results/ktls-lhs-v2/`](results/ktls-lhs-v2/README.md) has the final
+timings next to London's December 16 results. [`results/ktls-lhs-v3/`](results/ktls-lhs-v3/README.md)
+shows what is left if every query gets its own SQL settings: about 2% at SF1000 and less that is
+certain at the larger scales.
 Part of #3054 (configure Sirius for a given workload, dataset and hardware).
 
 Which settings make each hot cell faster than the published configuration, on the same engine and
@@ -89,10 +91,12 @@ dropped, and the passes after it are hot.
 | --- | --- |
 | [`results/sf1000-hot/`](results/sf1000-hot), [`sf3000-hot/`](results/sf3000-hot), [`sf10000-hot/`](results/sf10000-hot) | One cell each: its page, `candidate.yaml` and `candidate.sql`, `passes.csv` (sampling), `confirm.csv` (full runs), `effects.csv` and the figures |
 | [`results/ktls-lhs-v2/`](results/ktls-lhs-v2) | The final result: one configuration per scale, every pass and query, and the run manifest. It needs no other folder |
+| [`results/ktls-lhs-v3/`](results/ktls-lhs-v3) | Many SQL configurations inside the best sessions of v2, and the real run of the best possible session |
 | [`results/probes/`](results/probes) | The single-query probes behind [`LHS-V2.md`](LHS-V2.md) |
 | [`samples/<cell>/`](samples) | The configurations of each cell and the order they ran in |
 | [`cells.py`](cells.py) | The cells: published YAML, settings, values, and the follow-up runs. A new cell starts here |
 | [`sampler.py`](sampler.py) → [`run.py`](run.py) → [`breakdown.py`](breakdown.py) → [`analyze.py`](analyze.py) | Draw the samples, run them, split each pass into its parts, fit the effects and draw the figures |
+| [`menu.py`](menu.py) | LHS v3: what each SQL setting does to each query, and the SQL to confirm |
 | [`counters.py`](counters.py), [`plots.py`](plots.py) | Network, disk, memory and GPU once a second; the drawing code |
 
 ## Run a cell
@@ -111,5 +115,7 @@ python3 $study/analyze.py --cell sf10000-hot
 ```
 
 `--cell sf10000-hot/confirm` runs the published configuration and the candidate twice each; SF1000
-and SF3000 have the same cell. An interrupted run resumes where it stopped. The tests need no GPU:
+and SF3000 have the same cell. LHS v3 has two cells per scale: `sf3000-hot/v3` tries the SQL
+configurations, `menu.py --cell sf3000-hot/v3 --picks` chooses each query's SQL, `sampler.py` turns
+it into samples, and `sf3000-hot/v3-confirm` runs it. An interrupted run resumes where it stopped. The tests need no GPU:
 `python3 $study/test_sampling.py`.

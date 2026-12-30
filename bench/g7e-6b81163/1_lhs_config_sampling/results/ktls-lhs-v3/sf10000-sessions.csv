@@ -1,0 +1,4 @@
+session,own_sql_s,best_single_sql_s,fastest_per_query_s,best_single_sql
+s06,1170.261,1170.261,1120.052,q00
+best,1193.459,1155.339,1131.190,q01
+s11,1208.671,1197.253,1151.754,q01

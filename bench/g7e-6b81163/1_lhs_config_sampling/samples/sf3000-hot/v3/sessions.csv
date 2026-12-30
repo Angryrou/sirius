@@ -1,0 +1,5 @@
+run,pipeline_threads,host_block,cache_limit,host_memory,prefetch_reserve,partition_size,merge_batch,join_memory
+s10,8,1,95,224,1,2GB,1GB,8GB
+s07,4,1,95,224,5,2GB,2GB,8GB
+s04,8,1,90,224,5,2GB,2GB,8GB
+s02,8,1,90,200,1,2GB,2GB,8GB

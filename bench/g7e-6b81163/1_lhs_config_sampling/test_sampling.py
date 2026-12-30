@@ -4,8 +4,10 @@ handling of failed passes."""
 from collections import Counter
 import csv
 import hashlib
-from itertools import combinations
+from itertools import combinations, product
 import json
+import math
+import os
 from pathlib import Path
 import subprocess
 import sys
@@ -18,8 +20,9 @@ import yaml
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
+import menu  # noqa: E402
 import run  # noqa: E402
-from cells import CELLS, FOLLOW_UPS  # noqa: E402
+from cells import CELLS, FOLLOW_UPS, MENUS  # noqa: E402
 
 
 class Samples(unittest.TestCase):
@@ -34,6 +37,7 @@ class Samples(unittest.TestCase):
             kept = sorted(
                 p.relative_to(HERE / "samples")
                 for p in (HERE / "samples").rglob("*.csv")
+                if p.name != "picks.csv"  # menu.py writes these from the results
             )
             self.assertEqual(written, kept)
             for path in kept:
@@ -76,6 +80,71 @@ class Samples(unittest.TestCase):
             pairs = run.order(name, sessions, sessions, list(range(1, 23)))
             self.assertEqual(len(pairs), len(set(pairs)))
             self.assertEqual(len(pairs), 22 * len(sessions))
+
+
+class Menus(unittest.TestCase):
+    def test_every_session_tries_the_same_sql(self):
+        for name in MENUS:
+            sql = [r["sql"] for r in run.read(name, "sql.csv")]
+            for session in run.read(name, "sessions.csv"):
+                scored = Counter(
+                    r["sql"]
+                    for r in run.read(name, "schedule.csv")
+                    if r["run"] == session["run"] and r["role"] == "score"
+                )
+                # The session's own SQL runs twice, to show the noise.
+                self.assertEqual(scored, {q: 1 + (q == "q00") for q in sql})
+
+    def test_effects_are_net_of_the_session_and_the_other_settings(self):
+        rows = list(product(("s1", "s2"), ("a", "b"), ("x", "y")))
+        sql = {f"{a}{x}": {"one": a, "two": x} for a, x in product("ab", "xy")}
+        cost = {"s2": 2.0, "b": 0.5, "y": 1.5}
+        passes = [
+            {
+                "run": s,
+                "sql": a + x,
+                "query": q,
+                "seconds": 10 * cost.get(s, 1) * cost.get(a, 1) * cost.get(x, 1),
+            }
+            for q in range(1, 23)
+            for s, a, x in rows
+            if q != 21 or a + x in ("ax", "by")  # too few to tell the settings apart
+        ]
+        found = menu.effects(passes, sql, [("one", "b"), ("two", "y")])
+        self.assertAlmostEqual(math.exp(found[1]["one", "b"][0]), 0.5)
+        self.assertAlmostEqual(math.exp(found[1]["two", "y"][0]), 1.5)
+        self.assertEqual(found[21], {})
+
+    def test_no_query_skips_the_sessions_own_sql(self):
+        for name in MENUS:
+            own = next(r for r in run.read(name, "sql.csv") if r["sql"] == "q00")
+            for query in range(1, 23):
+                self.assertTrue(CELLS[name].runs(query, own))
+
+    def test_picks_run_with_their_own_sql(self):
+        for name in [f"{m}-confirm" for m in MENUS if f"{m}-confirm" in CELLS]:
+            sql = {r.pop("sql"): r for r in run.read(name, "sql.csv")}
+            picks = run.read(CELLS[name].picks, "picks.csv")
+            for row in run.read(name, "schedule.csv"):
+                mine = {k: str(v[0]) for k, v in CELLS[name].sql.items()}
+                for p in picks:
+                    if (p["pick"], p["query"]) == (row["run"], row["query"]):
+                        mine = {k: p[k] for k in mine}
+                self.assertEqual(sql[row["sql"]], mine)
+
+
+class Spill(unittest.TestCase):
+    def test_only_files_of_this_process_are_removed(self):
+        with tempfile.TemporaryDirectory() as folder, mock.patch.object(
+            run, "SPILL", folder
+        ):
+            old, new = (Path(folder) / f"batch_{n}.cucascade" for n in ("old", "new"))
+            other = Path(folder) / "other.txt"
+            for path, when in ((old, 100), (new, 300), (other, 300)):
+                path.touch()
+                os.utime(path, (when, when))
+            run.clear_spill(200)
+            self.assertEqual(set(Path(folder).iterdir()), {old, other})
 
 
 class Settings(unittest.TestCase):

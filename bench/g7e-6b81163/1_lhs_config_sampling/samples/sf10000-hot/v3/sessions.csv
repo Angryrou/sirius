@@ -1,0 +1,4 @@
+run,pipeline_threads,host_block,cache_eviction,partition_size,merge_batch,join_memory,gpu_spill,spill_compress_from
+best,4,4,idle,8GB,1GB,8GB,80/60,8Mi
+s06,8,4,idle,8GB,2GB,8GB,80/60,8Mi
+s11,8,4,lru,8GB,1GB,8GB,80/60,8Mi

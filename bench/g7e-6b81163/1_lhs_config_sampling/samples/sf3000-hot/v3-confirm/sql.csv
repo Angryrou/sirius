@@ -1,0 +1,16 @@
+sql,evaluator,sql_partition,sql_join,runtime_sizes,footer_statistics,planning
+p00,ast_interpret,2GB,8GB,false,true,true/96
+p01,nvrtc_jit,8GB,8GB,false,true,true/96
+p02,ast_interpret,2GB,16GB,false,false,true/96
+p03,ast_interpret,8GB,16GB,true,false,true/96
+p04,nvrtc_jit,2GB,16GB,false,true,true/96
+p05,ast_interpret,8GB,8GB,false,false,true/96
+p06,nvrtc_jit,4GB,16GB,true,false,true/96
+p07,nvrtc_jit,2GB,8GB,true,false,true/96
+p08,ast_interpret,4GB,16GB,false,true,true/96
+p09,nvrtc_jit,4GB,8GB,false,false,true/96
+p10,ast_interpret,2GB,8GB,true,true,true/96
+p11,nvrtc_jit,2GB,8GB,false,true,true/96
+p12,ast_interpret,2GB,8GB,false,false,true/96
+p13,ast_interpret,8GB,8GB,false,true,true/96
+p14,nvrtc_jit,2GB,8GB,false,false,true/96
